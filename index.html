@@ -1,0 +1,1094 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f2f7">
+<title>Fitova</title>
+<meta name="claude:search" content="Fitova: приложение для ведения проекта от идеи до гарантии по плейбуку. Паспорт проекта, этапы с чек-листами и решением владельца, реестры рисков, изменений и запросов, календарь сроков FIDIC, недельный отчёт и протокол совещания. Крупный интерфейс в стиле iPhone, работает офлайн.">
+<style>
+/*
+VOICE: спокойный помощник, как Настройки на iPhone, крупно и без лишнего
+IDEA: папка проекта, где всё лежит в одном месте и само считается
+PICTURE: карточки статуса проекта и список ближайших сроков
+COLOUR and TYPE: системный серый фон, белые группы, синий iOS, системный шрифт 19px
+LAYOUT: одна колонка до 760px, сгруппированные списки, нижние листы для правки
+*/
+:root{--bg:#f2f2f7;--card:#fff;--ink:#000;--sub:#6c6c70;--sep:#d1d1d6;--fill:#e9e9ee;--blue:#007aff;--green:#248a3d;--greenb:#34c759;--orange:#c93400;--orangeb:#ff9500;--red:#d70015;--redb:#ff3b30;--shadow:0 1px 2px rgba(0,0,0,.06);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#000;--card:#1c1c1e;--ink:#fff;--sub:#a1a1a6;--sep:#38383a;--fill:#2c2c2e;--blue:#0a84ff;--green:#30d158;--greenb:#30d158;--orange:#ff9f0a;--orangeb:#ff9f0a;--red:#ff453a;--redb:#ff453a;--shadow:none;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#000;--card:#1c1c1e;--ink:#fff;--sub:#a1a1a6;--sep:#38383a;--fill:#2c2c2e;--blue:#0a84ff;--green:#30d158;--greenb:#30d158;--orange:#ff9f0a;--orangeb:#ff9f0a;--red:#ff453a;--redb:#ff453a;--shadow:none;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue);text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(40px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding-top:env(safe-area-inset-top)}
+.nav .in{max-width:760px;margin:0 auto;display:flex;align-items:center;min-height:56px;padding:0 8px;gap:8px}
+.back{display:flex;align-items:center;gap:2px;min-height:48px;padding:0 10px;border:0;background:none;color:var(--blue);font-size:19px;cursor:pointer;border-radius:10px}
+.back svg{width:14px;height:22px}
+.nav .t{flex:1;text-align:center;font-weight:600;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:60px}
+h1{font-size:34px;line-height:1.1;margin:8px 4px 6px;font-weight:700;letter-spacing:.2px;text-wrap:balance}
+.lead{color:var(--sub);margin:0 4px 18px;font-size:18px}
+h2{font-size:15px;font-weight:400;color:var(--sub);text-transform:none;margin:26px 16px 8px}
+h3{font-size:22px;margin:24px 4px 10px}
+.group{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+.row{color:inherit;display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 16px;border:0;width:100%;text-align:left;background:none;cursor:pointer;position:relative}
+.row+.row::before,.row+.fld::before,.fld+.row::before,.fld+.fld::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--sep);transform:scaleY(.5);transform-origin:top}
+.row:active{background:var(--fill)}
+.row .tx{flex:1}
+.row .tx b{display:block;font-weight:500}
+.row .tx small{display:block;color:var(--sub);font-size:16px;margin-top:2px}
+.chev{color:var(--sub);font-size:24px;line-height:1}
+.ico{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;color:#fff;font-size:17px;font-weight:700;flex:none}
+.cnt{color:var(--sub);font-size:17px}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:15px;font-weight:600;white-space:nowrap;background:var(--fill);color:var(--sub)}
+.pill.g{background:color-mix(in srgb,var(--greenb) 18%,transparent);color:var(--green)}
+.pill.o{background:color-mix(in srgb,var(--orangeb) 20%,transparent);color:var(--orange)}
+.pill.r{background:color-mix(in srgb,var(--redb) 16%,transparent);color:var(--red)}
+.pill.b{background:color-mix(in srgb,var(--blue) 15%,transparent);color:var(--blue)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{background:var(--card);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.tile small{color:var(--sub);font-size:15px;display:block}
+.tile b{display:block;font-size:clamp(22px,6vw,28px);line-height:1.15;margin:4px 0 2px;font-weight:700;font-variant-numeric:tabular-nums}
+.tile span{font-size:15px;color:var(--sub)}
+.bar{height:10px;border-radius:5px;background:var(--fill);overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;background:var(--greenb);border-radius:5px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border-radius:14px;border:0;background:var(--blue);color:#fff;font-weight:600;font-size:19px;cursor:pointer;padding:10px 16px;text-align:center}
+.btn.sec{background:var(--card);color:var(--blue);box-shadow:var(--shadow)}
+.btn.gr{background:var(--greenb);color:#fff}
+.btn.or{background:var(--orangeb);color:#fff}
+.btn.rd{background:var(--redb);color:#fff}
+.btn.ghost{background:none;color:var(--red);box-shadow:none}
+.btn:active{opacity:.75}
+.btns{display:grid;gap:10px;margin-top:14px}
+.btns.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.fld{display:block;padding:10px 16px 12px;position:relative}
+.fld>span{display:block;font-size:15px;color:var(--sub);margin-bottom:4px}
+.fld input,.fld select,.fld textarea{width:100%;border:0;background:var(--fill);border-radius:10px;padding:12px;font-size:19px;min-height:50px;appearance:none;-webkit-appearance:none}
+.fld textarea{min-height:96px;resize:vertical;line-height:1.4}
+.fld select{background-image:linear-gradient(45deg,transparent 50%,var(--sub) 50%),linear-gradient(135deg,var(--sub) 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px;background-repeat:no-repeat;padding-right:40px}
+.fld .val{font-size:19px;padding:4px 0;font-variant-numeric:tabular-nums}
+.fld .hint{font-size:15px;color:var(--sub);margin-top:6px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{flex:1 1 auto;min-height:48px;border-radius:12px;border:2px solid transparent;background:var(--fill);padding:8px 14px;cursor:pointer;font-size:17px}
+.seg button.on{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,var(--card));color:var(--blue);font-weight:600}
+.chk{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;cursor:pointer;position:relative;width:100%;border:0;background:none;text-align:left}
+.chk+.chk::before{content:"";position:absolute;top:0;left:62px;right:0;height:1px;background:var(--sep);transform:scaleY(.5)}
+.box{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--sep);display:grid;place-items:center;margin-top:-2px}
+.chk.on .box{background:var(--greenb);border-color:var(--greenb)}
+.box svg{width:18px;height:18px;opacity:0}
+.chk.on .box svg{opacity:1}
+.chk .tx{flex:1}
+.chk .tx small{display:block;color:var(--sub);font-size:15px}
+.chk.on .tx b{color:var(--sub);font-weight:400}
+.chk .tx b{font-weight:400}
+.note{background:var(--card);border-radius:14px;padding:14px 16px;color:var(--sub);font-size:17px;box-shadow:var(--shadow)}
+.note.warn{background:color-mix(in srgb,var(--orangeb) 16%,var(--card));color:var(--ink)}
+.empty{text-align:center;color:var(--sub);padding:28px 16px}
+.out{width:100%;min-height:340px;border:0;border-radius:14px;background:var(--card);padding:16px;font:16px/1.5 -apple-system,system-ui,sans-serif;box-shadow:var(--shadow);resize:vertical}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden;font-size:16px}
+th,td{padding:10px 8px;text-align:center;border-bottom:1px solid var(--sep)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--sub);font-size:14px}
+.scroll{overflow-x:auto;border-radius:14px}
+.step{display:flex;gap:12px;padding:12px 16px;position:relative;align-items:flex-start}
+.step+.step::before{content:"";position:absolute;top:0;left:16px;right:0;height:1px;background:var(--sep);transform:scaleY(.5)}
+.dot{flex:none;width:14px;height:14px;border-radius:50%;background:var(--sep);margin-top:6px}
+.dot.g{background:var(--greenb)}.dot.o{background:var(--orangeb)}.dot.r{background:var(--redb)}.dot.b{background:var(--blue)}
+.step .tx{flex:1}
+.step .tx small{display:block;color:var(--sub);font-size:15px}
+.step input{border:0;background:var(--fill);border-radius:10px;padding:8px 10px;font-size:17px;min-height:44px}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.4);display:flex;align-items:flex-end;justify-content:center}
+.sheet .pn{background:var(--bg);width:100%;max-width:760px;max-height:94vh;overflow:auto;border-radius:16px 16px 0 0;padding:0 16px calc(24px + env(safe-area-inset-bottom));animation:up .25s ease-out}
+@media (min-width:800px){.sheet{align-items:center}.sheet .pn{border-radius:16px;max-height:90vh}}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet .pn{animation:none}}
+.sh{position:sticky;top:0;background:var(--bg);display:flex;align-items:center;justify-content:space-between;min-height:58px;z-index:1}
+.sh b{font-size:17px}
+.sh button{border:0;background:none;color:var(--blue);font-size:19px;min-height:48px;padding:0 6px;cursor:pointer}
+.sh button.ok{font-weight:600}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);background:rgba(30,30,30,.92);color:#fff;padding:14px 22px;border-radius:14px;z-index:30;font-size:17px;max-width:90vw;text-align:center}
+.foot{text-align:center;color:var(--sub);font-size:15px;margin-top:28px}
+.mt{margin-top:14px}
+.big{font-size:22px;font-weight:600}
+@media (max-width:420px){h1{font-size:30px}.tile b{font-size:22px}}
+</style>
+</head>
+<body>
+<div class="nav"><div class="in" id="nav"></div></div>
+<main class="wrap" id="app"><h1>Fitova</h1><p class="lead">Загрузка…</p></main>
+<input type="file" id="file" accept=".json,application/json" hidden>
+<script>
+{
+const VER = '1.0.0';
+const KEY = 'playbook.v1';
+
+/* ---------- Данные плейбука ---------- */
+const STAGES = [
+ {id:'s01', n:'0–1', t:'Инициация и задание', goal:'Понять, что нужно владельцу, и записать это в задании до того, как наняты проектировщики.', res:'Подписанный паспорт, задание на проект, бюджет, укрупнённый график и реестр рисков.', items:[
+  ['Управление','Паспорт подписан владельцем, лимиты решений руководителя проекта утверждены.'],
+  ['Управление','Согласовано, кто что утверждает и в каком формате отчёт владельцу.'],
+  ['Содержание','Задание на проект утверждено: функции, площади, класс отделки, особые требования.'],
+  ['Содержание','Записано, что в проект не входит.'],
+  ['Содержание','Объект обследован: обмеры, существующие сети, ограничения здания.'],
+  ['Сроки','Укрупнённый график до сдачи с вехами каждого этапа.'],
+  ['Сроки','Внешние даты учтены: аренда, покупка, переезд, сезон.'],
+  ['Финансы','Бюджет с резервом утверждён, оценка по аналогам за квадратный метр сделана.'],
+  ['Финансы','График финансирования по месяцам согласован с владельцем.'],
+  ['Заинтересованные стороны','Карта сторон: владелец, пользователи, управляющая компания здания, девелопер, власти, соседи.'],
+  ['Заинтересованные стороны','Правила здания и требования девелопера к отделке получены.'],
+  ['Ресурсы','Команда заказчика назначена, решено, каких консультантов нанимаем и как.'],
+  ['Риски','Реестр рисков открыт, десять главных рисков с владельцами.'],
+  ['Риски','Список нужных разрешений и сроки их получения выяснены.'],
+  ['Риски','Права на объект и ограничения проверены юристом.']]},
+ {id:'s23', n:'2–3', t:'Проектирование', goal:'Превратить задание в полный проект, по которому подрядчики дадут твёрдую цену.', res:'Концепция с подписью владельца, скоординированный рабочий проект, спецификации, ведомость объёмов работ и смета.', items:[
+  ['Управление','Договоры с проектировщиками подписаны: объём, этапы, число итераций правок, ответственность за ошибки.'],
+  ['Управление','Порядок согласования чертежей: кто смотрит, сколько дней, кто подписывает.'],
+  ['Содержание','Концепция утверждена владельцем подписью, а не устно.'],
+  ['Содержание','Разделы скоординированы между собой: архитектура, конструкции, инженерные сети, интерьер. Коллизии сняты.'],
+  ['Содержание','Спецификации материалов и оборудования готовы, ключевые образцы утверждены.'],
+  ['Содержание','Пакет для тендера полный: чертежи, спецификации, ведомость объёмов работ.'],
+  ['Сроки','График выдачи проектной документации соблюдается.'],
+  ['Сроки','Позиции с долгим сроком поставки выявлены, их заказ запланирован заранее.'],
+  ['Финансы','Смета на каждой стадии: на концепции точность около ±20%, на рабочем проекте около ±10%.'],
+  ['Финансы','Оптимизация стоимости проведена, отклонения от бюджета утверждены владельцем.'],
+  ['Заинтересованные стороны','Согласования управляющей компании и девелопера получены, документы поданы в органы.'],
+  ['Заинтересованные стороны','Будущие пользователи посмотрели планировки и подтвердили их.'],
+  ['Ресурсы','Технадзор и сметчик назначены к началу тендера.'],
+  ['Риски','Проект проверен независимым специалистом, замечания закрыты.'],
+  ['Риски','Требования пожарной безопасности и органов проверены до тендера, а не после.']]},
+ {id:'s4', n:'4', t:'Закупки и тендер', goal:'Выбрать подрядчиков и поставщиков по честному сравнению и подписать договоры, в которых понятно, кто за что отвечает.', res:'Подписанные договоры, гарантии и страховки, утверждённый график платежей.', items:[
+  ['Управление','Стратегия закупок выбрана: один генподрядчик или пакеты, номинированные поставщики, прямые закупки заказчика.'],
+  ['Управление','Правила тендера и состав комиссии утверждены до рассылки.'],
+  ['Содержание','Тендерный пакет полный: инструкции, проект договора, чертежи, спецификации, ведомость объёмов, график, формы предложения.'],
+  ['Содержание','Ответы на вопросы участников разосланы всем одинаково и в одно время.'],
+  ['Сроки','Тендерный график, срок действия предложений и срок мобилизации записаны.'],
+  ['Финансы','Предложения приведены к одной базе: исключения, допущения и ошибки в ведомостях учтены.'],
+  ['Финансы','Техническая и коммерческая оценка сведены в одну матрицу с весами, выбор обоснован письменно.'],
+  ['Финансы','Итоговая цена укладывается в бюджет или превышение утверждено владельцем.'],
+  ['Финансы','График платежей, аванс, удержания и порядок оценки выполнения записаны в договоре.'],
+  ['Заинтересованные стороны','Участники прошли предварительный отбор: опыт, финансы, лицензии, страховки, рекомендации.'],
+  ['Заинтересованные стороны','Переговоры оформлены протоколами, итог вошёл в договор.'],
+  ['Ресурсы','Ключевой персонал подрядчика назван в договоре, замена только с согласия заказчика.'],
+  ['Риски','Распределение рисков в договоре проверено юристом.'],
+  ['Риски','Гарантия исполнения и гарантия аванса получены до выплаты аванса.'],
+  ['Риски','Страхование строительных рисков и ответственности оформлено.']]},
+ {id:'s5', n:'5', t:'Мобилизация и строительство', goal:'Построить то, что в договоре, в срок и в бюджет, и иметь на каждую неделю ясную картину.', res:'Работы выполнены, скрытые работы приняты актами, изменения оформлены, платежи и прогноз стоимости актуальны.', items:[
+  ['Управление','Стартовое совещание проведено: роли, каналы переписки, нумерация документов, ритм совещаний.'],
+  ['Управление','План качества, план безопасности и план логистики подрядчика утверждены.'],
+  ['Содержание','Процедура согласований работает: материалы, образцы, рабочие чертежи подрядчика, со сроком ответа.'],
+  ['Содержание','Запросы подрядчика (RFI) получают ответ в срок, ответы в реестре.'],
+  ['Содержание','Скрытые работы принимаются актом до закрытия: инженерные сети, гидроизоляция, закладные, основание полов.'],
+  ['Содержание','Макеты и эталонные участки (mock-up) приняты до массовых работ.'],
+  ['Сроки','Базовый график подрядчика утверждён: логика связей, критический путь, ресурсы.'],
+  ['Сроки','Каждую неделю есть план на три недели вперёд, отставание по критическому пути разобрано.'],
+  ['Сроки','Поставки с долгим сроком отслеживаются отдельно до прихода на объект.'],
+  ['Финансы','Ежемесячная оценка выполнения и платёж по графику договора.'],
+  ['Финансы','Прогноз итоговой стоимости обновляется каждый месяц: договор, утверждённые изменения, ожидаемые изменения, претензии, резерв.'],
+  ['Заинтересованные стороны','Владелец получает отчёт, управляющая компания и соседи предупреждены о шумных работах.'],
+  ['Заинтересованные стороны','Инспекции органов по этапам заказаны и пройдены.'],
+  ['Ресурсы','Численность и техника подрядчика совпадают с планом, ежедневный отчёт подрядчика приходит.'],
+  ['Риски','Реестр рисков пересматривается раз в две недели.'],
+  ['Риски','Инструктажи, допуски на опасные работы и разбор каждого происшествия.'],
+  ['Риски','Договорные уведомления отправляются в срок, даты в календаре.']]},
+ {id:'s6', n:'6', t:'Испытания, приёмка и сдача', goal:'Принять объект работающим, с разрешениями и полным комплектом документов, и передать в эксплуатацию.', res:'Акт приёмки (в FIDIC: Taking-Over Certificate), список незавершённых работ с датами, исполнительная документация.', items:[
+  ['Управление','План сдачи и критерии «готово» согласованы заранее, состав комиссии назначен.'],
+  ['Содержание','Подрядчик провёл свой осмотр и закрыл замечания до приглашения заказчика.'],
+  ['Содержание','Осмотр заказчика по комнатам, замечания на плане с фото, ответственным и сроком.'],
+  ['Содержание','Испытания и пусконаладка систем проведены и подписаны: вентиляция, электрика, вода, пожарные системы, автоматика.'],
+  ['Содержание','Инспекции органов пройдены, сертификаты и разрешения на эксплуатацию получены.'],
+  ['Сроки','План закрытия замечаний с датами, дата акта приёмки зафиксирована.'],
+  ['Финансы','Изменения и претензии посчитаны и согласованы или записаны как спорные.'],
+  ['Финансы','Судьба удержаний и гарантий по договору решена: по типовому FIDIC половина удержаний возвращается после акта приёмки.'],
+  ['Заинтересованные стороны','Персонал эксплуатации обучен, пользователи заселены по плану.'],
+  ['Заинтересованные стороны','Ключи, карты доступа и пароли систем переданы по акту.'],
+  ['Ресурсы','Получены исполнительные чертежи, инструкции по эксплуатации, гарантийные письма поставщиков, запас отделочных материалов.'],
+  ['Риски','Страхование объекта перешло на владельца в день приёмки.'],
+  ['Риски','Незавершённые работы перечислены в акте с датами, а не обещаны устно.']]},
+ {id:'s7', n:'7', t:'Гарантийный период и закрытие', goal:'Не потерять гарантии, закрыть финансы и записать уроки.', res:'Дефекты закрыты, итоговый расчёт подписан, архив передан, отчёт о закрытии у владельца.', items:[
+  ['Управление','Порядок заявок на дефекты: кто сообщает, куда, срок реакции подрядчика.'],
+  ['Управление','Обход объекта раз в месяц и после каждой серьёзной жалобы.'],
+  ['Содержание','Дефекты гарантийного периода в реестре и закрыты с фото.'],
+  ['Содержание','Финальный осмотр за месяц до конца гарантии.'],
+  ['Сроки','Дата окончания гарантии в календаре с напоминанием за 60 дней.'],
+  ['Финансы','Итоговый расчёт с подрядчиком подписан, вторая половина удержаний и гарантии возвращены только после закрытия дефектов.'],
+  ['Финансы','Итоговая стоимость проекта сравнена с бюджетом, причины отклонений записаны.'],
+  ['Заинтересованные стороны','Отзыв пользователей собран, отчёт о закрытии у владельца.'],
+  ['Ресурсы','Архив проекта передан эксплуатации: чертежи, договоры, переписка, гарантии, контакты поставщиков.'],
+  ['Риски','Претензии и споры урегулированы или переданы юристам с полным досье.'],
+  ['Риски','Уроки проекта записаны и перенесены в этот плейбук.']]}
+];
+const TYPES = ['Отделка (fit-out)','Офис','Частная резиденция','Переезд компании','Новое строительство','Другое'];
+const TYPEADD = {
+ 'Отделка (fit-out)':[['s01','Разрешения управляющей компании и девелопера получены.'],['s5','Общие зоны защищены.'],['s5','Часы шумных работ согласованы с управляющей компанией.'],['s5','Скрытые работы проверены до закрытия потолков.']],
+ 'Офис':[['s01','Связь и ИТ учтены в задании.'],['s01','Сроки аренды и бесплатный период на отделку учтены в графике.'],['s4','Мебель выбрана и заказана с учётом срока поставки.'],['s6','Переезд сотрудников проведён по плану.']],
+ 'Частная резиденция':[['s01','Требования приватности записаны.'],['s23','Образцы и макеты утверждены владельцем.'],['s4','Длинные зарубежные поставки заказаны заранее.'],['s6','Объект передан в управление семейному офису.']],
+ 'Переезд компании':[['s01','Временный офис на период работ найден.'],['s01','Визы и юрлица оформлены вовремя.'],['s6','ИТ перенесены без остановки работы.'],['s6','График переезда по отделам выполнен.']],
+ 'Новое строительство':[['s01','Изыскания проведены.'],['s23','Разрешение на строительство получено.'],['s6','Объект введён в эксплуатацию.'],['s6','Системы приняты поэтапно.']],
+ 'Другое':[]
+};
+const ROLES = ['Владелец','Спонсор','Руководитель проекта','Проектировщик','Технадзор','Сметчик','Подрядчик','Юрист'];
+const FORMS = ['FIDIC Red 2017','FIDIC Yellow 2017','FIDIC Red 1999','FIDIC Yellow 1999','Свой договор'];
+const ST_OPEN = 'Открыт', ST_CLOSED = 'Закрыт';
+
+/* Реестры: k ключ, t название, one короткое имя записи, c префикс номера, lead кто ведёт, look когда смотрим, due срок по умолчанию в днях */
+const REG = [
+ {k:'decisions',t:'Решения заказчика',one:'Решение',c:'РШ',what:'Что решено, кем, когда, на каком основании',lead:'Руководитель проекта',look:'Каждую неделю',due:0,col:'#5856d6',
+  f:[['text','Что решено','ta'],['by','Кто решил','person'],['basis','Основание','ta']]},
+ {k:'risks',t:'Риски',one:'Риск',c:'Р',what:'Риск, вероятность и влияние по шкале 1–5, ответ, владелец',lead:'Руководитель проекта',look:'Раз в две недели',due:14,col:'#ff3b30',
+  f:[['text','Риск','ta'],['p','Вероятность, от 1 до 5','n15'],['i','Влияние, от 1 до 5','n15'],['resp','Ответ на риск','sel:Снизить|Избежать|Передать|Принять'],['measure','Что делаем','ta']]},
+ {k:'changes',t:'Изменения',one:'Изменение',c:'И',what:'Причина, стоимость, влияние на срок, кто утвердил, номер распоряжения',lead:'Сметчик',look:'Каждую неделю',due:14,col:'#ff9500',
+  f:[['text','Что меняем и почему','ta'],['cost','Стоимость','money'],['days','Влияние на срок, дней','num'],['state','Состояние','sel:Ожидается|Утверждено|Спорное|Отклонено'],['by','Кто утвердил','person'],['order','Номер распоряжения','text']]},
+ {k:'rfi',t:'Запросы (RFI)',one:'Запрос',c:'RFI',what:'Вопрос, кому, срок ответа, ответ и ссылка на чертёж',lead:'Технадзор',look:'Каждую неделю',due:7,col:'#32ade6',
+  f:[['text','Вопрос','ta'],['to','Кому','person'],['answer','Ответ','ta'],['dwg','Чертёж','text']]},
+ {k:'approvals',t:'Согласования',one:'Согласование',c:'С',what:'Материал, образец или чертёж подрядчика, версия, решение, срок',lead:'Технадзор',look:'Каждую неделю',due:14,col:'#34c759',
+  f:[['text','Что согласуем','ta'],['kind','Вид','sel:Материал|Образец|Чертёж подрядчика'],['ver','Версия','text'],['dec','Решение','sel:На рассмотрении|Утверждено|С замечаниями|Отклонено']]},
+ {k:'letters',t:'Письма',one:'Письмо',c:'П',what:'Номер, дата, от кого, тема, нужен ли ответ и до какого числа',lead:'Руководитель проекта',look:'Каждый день',due:7,col:'#8e8e93',
+  f:[['text','Тема','ta'],['from','От кого','person'],['inno','Входящий номер','text'],['reply','Нужен ответ','sel:Да|Нет']]},
+ {k:'claims',t:'Уведомления и претензии',one:'Претензия',c:'УП',what:'Событие, дата, когда стало известно, договорные сроки, сумма и дни в споре',lead:'Руководитель проекта',look:'Каждую неделю',due:0,col:'#af52de',
+  f:[['text','Событие','ta'],['aware','Когда стало известно','date'],['clause','Пункт договора (Sub-Clause)','text'],['sum','Сумма в споре','money'],['days','Дни в споре','num'],['side','Кто заявляет','sel:Подрядчик|Заказчик']]},
+ {k:'defects',t:'Замечания и дефекты',one:'Замечание',c:'Д',what:'Место на плане, фото, ответственный, срок, фото после исправления',lead:'Технадзор',look:'Каждый день на сдаче',due:7,col:'#ff2d55',
+  f:[['text','Что не так','ta'],['place','Место на плане','text'],['resp','Ответственный','person'],['photo','Фото (где лежит)','text']]},
+ {k:'permits',t:'Разрешения и инспекции',one:'Разрешение',c:'Рз',what:'Орган, документ, дата подачи, статус, срок действия',lead:'Руководитель проекта',look:'Каждую неделю',due:30,col:'#007aff',
+  f:[['text','Документ','ta'],['org','Орган','text'],['sub','Дата подачи','date'],['state','Статус','sel:Готовим|Подано|Получено|Отказ'],['valid','Действует до','date']]},
+ {k:'longlead',t:'Долгие поставки',one:'Поставка',c:'ДП',what:'Позиция, поставщик, дата заказа, срок изготовления, дата на объекте по графику и по факту',lead:'Закупки',look:'Каждую неделю',due:0,col:'#a2845e',
+  f:[['text','Позиция','ta'],['sup','Поставщик','text'],['ord','Дата заказа','date'],['weeks','Срок изготовления, недель','num'],['plan','На объекте по графику','date'],['fact','На объекте по факту','date']]},
+ {k:'lessons',t:'Уроки',one:'Урок',c:'Ур',what:'Что случилось, что делать иначе, куда в плейбуке это добавить',lead:'Вся команда',look:'На каждом рубеже этапа',due:0,col:'#64d2ff',
+  f:[['text','Что случилось','ta'],['diff','Что делать иначе','ta'],['where','Куда в плейбуке','sel:'+STAGES.map(s=>'Этап '+s.n).join('|')]]}
+];
+const REGK = Object.fromEntries(REG.map(r=>[r.k,r]));
+
+/* FIDIC: сроки претензий */
+const F17 = [
+ {k:'notice',t:'Уведомление о претензии',d:28,from:'aware',fr:'с момента, когда узнали о событии'},
+ {k:'late',t:'Инженер сообщает, что уведомление опоздало',d:14,from:'notice',fr:'с получения уведомления',eng:1},
+ {k:'claim',t:'Полностью обоснованная претензия',d:84,from:'aware',fr:'с того же момента, что и уведомление'},
+ {k:'agree',t:'Инженер добивается согласия сторон',d:42,from:'claim',fr:'с получения обоснованной претензии',eng:1},
+ {k:'det',t:'Решение инженера, если согласия нет',d:42,from:'agree',fr:'после срока на согласование',eng:1,ifno:1},
+ {k:'nod',t:'Уведомление о несогласии с решением инженера',d:28,from:'det',fr:'с получения решения',ifno:1},
+ {k:'daab',t:'Передача спора в совет по спорам (DAAB)',d:42,from:'nod',fr:'с уведомления о несогласии',ifno:1},
+ {k:'daabdec',t:'Решение совета по спорам',d:84,from:'daab',fr:'с передачи спора',ifno:1},
+ {k:'nod2',t:'Несогласие с решением совета',d:28,from:'daabdec',fr:'с получения решения',ifno:1},
+ {k:'amic',t:'Мирное урегулирование до арбитража',d:28,from:'nod2',fr:'после второго уведомления о несогласии',ifno:1}
+];
+const F99 = [
+ {k:'notice',t:'Уведомление о претензии',d:28,from:'aware',fr:'с момента, когда узнали о событии'},
+ {k:'claim',t:'Полностью обоснованная претензия',d:42,from:'aware',fr:'с момента, когда узнали о событии'},
+ {k:'agree',t:'Ответ инженера',d:42,from:'claim',fr:'с получения обоснованной претензии',eng:1}
+];
+
+/* ---------- Утилиты ---------- */
+const $ = s => document.querySelector(s);
+const esc = v => String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-4);
+const pad = (n,l=2) => String(n).padStart(l,'0');
+const iso = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today = () => iso(new Date());
+const pd = s => { if(!s) return null; const [y,m,d]=s.split('-').map(Number); return new Date(y,m-1,d); };
+const addDays = (s,n) => { const d=pd(s); if(!d) return ''; d.setDate(d.getDate()+n); return iso(d); };
+const addMonths = (s,n) => { const d=pd(s); if(!d) return ''; d.setMonth(d.getMonth()+n); return iso(d); };
+const diff = (a,b) => Math.round((pd(b)-pd(a))/864e5);
+const MON = ['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const fd = s => { const d=pd(s); return d? d.getDate()+' '+MON[d.getMonth()]+' '+d.getFullYear() : 'не указано'; };
+const fdn = s => { const d=pd(s); return d? pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear() : '__'; };
+const num = v => { const n=parseFloat(String(v).replace(/\s/g,'').replace(',','.')); return isFinite(n)?n:0; };
+const money = (n,p) => { const v=Math.round(num(n)); return v.toLocaleString('ru-RU').replace(/\u202f|\u00a0/g,' ')+' '+((p&&p.pass.cur)||'₽'); };
+const plural = (n,a,b,c) => { n=Math.abs(n)%100; const m=n%10; return (n>10&&n<20)?c:m===1?a:(m>=2&&m<=4)?b:c; };
+const short = (n,p) => { const v=num(n), c=(p&&p.pass.cur)||'₽'; return v>=1e6? f1(v/1e6)+' млн '+c : v>=1e3? f1(v/1e3)+' тыс '+c : money(v,p); };
+const f1 = x => (Math.round(x*10)/10).toLocaleString('ru-RU');
+const days = n => n+' '+plural(n,'день','дня','дней');
+const week = s => { const d=pd(s); const t=new Date(d.getFullYear(),d.getMonth(),d.getDate()); t.setDate(t.getDate()+3-((t.getDay()+6)%7)); const w1=new Date(t.getFullYear(),0,4); return 1+Math.round(((t-w1)/864e5-3+((w1.getDay()+6)%7))/7); };
+const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+/* ---------- Хранение ---------- */
+let S = {v:1, projects:[], lastExport:''};
+let canStore = true;
+try { const raw = localStorage.getItem(KEY); if(raw) { const o=JSON.parse(raw); if(o && Array.isArray(o.projects)) S=o; } } catch(e) { canStore = false; }
+S.projects.forEach(fix);
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); canStore = true; } catch(e) { canStore = false; } }
+
+function blankProject(o){
+ const t = today();
+ return fix(Object.assign({id:uid(), created:t, name:'Новый проект', type:'Офис', pass:{goal:'',success:'',scope:'',out:'',budget:0,cur:'₽',resP:10,contracts:0,paid:0,limit:0,start:t,end:addMonths(t,6),wm:12,constraints:'',model:'Раздельно',form:'FIDIC Red 2017',assume:'',apprDate:'',team:ROLES.map(r=>({role:r,name:'',org:'',contact:''}))}}, o||{}));
+}
+function fix(p){
+ p.pass = p.pass||{}; p.pass.team = p.pass.team||[];
+ p.st = p.st||{}; STAGES.forEach(s=>{ p.st[s.id]=p.st[s.id]||{c:{},g:[]}; });
+ p.reg = p.reg||{}; p.seq = p.seq||{}; REG.forEach(r=>{ p.reg[r.k]=p.reg[r.k]||[]; p.seq[r.k]=p.seq[r.k]||p.reg[r.k].length; });
+ p.meet = p.meet||[]; p.md = p.md||null; p.lag = p.lag||0; p.rep = p.rep||{ask:''};
+ p.tender = p.tender||{w:[50,15,10,15,10],names:['Участник A','Участник B','Участник C'],sc:[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]};
+ p.notice = p.notice||{to:'the Engineer',claim:''};
+ return p;
+}
+
+/* ---------- Вычисления ---------- */
+const person = (p,role) => { const m=p.pass.team.find(x=>x.role===role); return m&&m.name ? m.name : role; };
+const teamNames = p => p.pass.team.filter(x=>x.name).map(x=>x.name+' ('+x.role.toLowerCase()+')');
+function stageItems(p,si){
+ const s = STAGES[si];
+ const a = s.items.map((x,i)=>({k:'i'+i,d:x[0],t:x[1]}));
+ (TYPEADD[p.type]||[]).forEach((x,i)=>{ if(x[0]===s.id) a.push({k:'t'+i,d:'По типу проекта',t:x[1]}); });
+ return a;
+}
+const lastGate = (p,si) => { const g=p.st[STAGES[si].id].g; return g[g.length-1]; };
+function curStage(p){ for(let i=0;i<STAGES.length;i++){ const g=lastGate(p,i); if(!g||g.v!=='go') return i; } return STAGES.length; }
+const stopped = p => STAGES.some((s,i)=>(p.st[s.id].g).some(g=>g.v==='stop'));
+function stageProgress(p,si){ const it=stageItems(p,si), c=p.st[STAGES[si].id].c; const done=it.filter(x=>c[x.k]).length; return {done,all:it.length}; }
+function scale(p){
+ const m = p.pass.start&&p.pass.end ? diff(p.pass.start,p.pass.end)/30.4 : 0;
+ if(m<=3) return {t:'Малый',h:'До 3 месяцев. Нужны паспорт, этапы 4–7, реестры решений, изменений и рисков, недельный отчёт.'};
+ if(m<=12) return {t:'Средний',h:'Всё, кроме отдельного реестра претензий.'};
+ return {t:'Большой',h:'Всё, плюс ежемесячный отчёт владельцу и проверка каждого этапа независимым человеком.'};
+}
+const warrantyEnd = p => p.pass.end ? addMonths(p.pass.end, num(p.pass.wm)||12) : '';
+function moneyCalc(p){
+ const ch = p.reg.changes;
+ const appr = ch.filter(r=>r.state==='Утверждено').reduce((a,r)=>a+num(r.cost),0);
+ const pend = ch.filter(r=>r.state==='Ожидается'||r.state==='Спорное').reduce((a,r)=>a+num(r.cost),0);
+ const claims = p.reg.claims.filter(r=>r.status!==ST_CLOSED).reduce((a,r)=>a+num(r.sum),0);
+ const budget = num(p.pass.budget), reserve = budget*num(p.pass.resP)/100;
+ const commit = num(p.pass.contracts)+appr;
+ const forecast = commit+pend+claims;
+ return {budget,reserve,appr,pend,claims,commit,paid:num(p.pass.paid),forecast,resLeft:reserve-appr,over:budget>0&&forecast>budget};
+}
+const riskScore = r => num(r.p)*num(r.i);
+const riskCls = s => s>=15?'r':s>=8?'o':'g';
+const edition = p => /1999/.test(p.pass.form) ? 1999 : 2017;
+function fidicSteps(p,r){
+ const list = edition(p)===1999 ? F99 : F17;
+ const act = r.act||{}; const dl = {}; const out = [];
+ list.forEach(s=>{
+  const base = s.from==='aware' ? r.aware : (act[s.from] || dl[s.from]);
+  const firm = s.from==='aware' ? !!r.aware : !!act[s.from];
+  const d = base ? addDays(base,s.d) : '';
+  dl[s.k] = d;
+  out.push(Object.assign({},s,{date:d,done:act[s.k]||'',firm}));
+ });
+ return out;
+}
+function nextStep(p,r){ if(r.status===ST_CLOSED) return null; return fidicSteps(p,r).find(s=>!s.done && !s.eng) || null; }
+function recDue(p,def,r){
+ if(def.k==='claims'){ const n=nextStep(p,r); return n?n.date:''; }
+ if(def.k==='longlead') return r.plan||'';
+ return r.due||'';
+}
+function recTitle(r){ const t=(r.text||'').trim(); return t ? (t.length>90? t.slice(0,88)+'…' : t) : 'Без описания'; }
+function dueInfo(s,closed){
+ if(closed) return {c:'g',t:'Закрыт'};
+ if(!s) return {c:'',t:'без срока'};
+ const n = diff(today(),s);
+ if(n<0) return {c:'r',t:'просрочено на '+days(-n)};
+ if(n===0) return {c:'r',t:'сегодня'};
+ if(n<=7) return {c:'o',t:'через '+days(n)};
+ return {c:'b',t:fd(s)};
+}
+function deadlines(p){
+ const out = [];
+ const L = h => '#p-'+p.id+h;
+ REG.forEach(def=>{
+  if(def.k==='claims') return;
+  p.reg[def.k].forEach(r=>{ const d=recDue(p,def,r); if(r.status!==ST_CLOSED && d && !(def.k==='longlead'&&r.fact)) out.push({d,t:def.one+' '+r.no+': '+recTitle(r),h:L('-reg-'+def.k),p}); });
+ });
+ p.reg.claims.forEach(r=>{ if(r.status===ST_CLOSED) return; fidicSteps(p,r).forEach(s=>{ if(!s.done && s.firm && !s.eng && s.date) out.push({d:s.date,t:'FIDIC '+r.no+': '+s.t,h:L('-fidic'),p,f:1}); }); });
+ const cs = curStage(p);
+ if(cs<STAGES.length){ const g=lastGate(p,cs); if(g&&g.v==='rework'&&g.re) out.push({d:g.re,t:'Повторная проверка этапа '+STAGES[cs].n,h:L('-st-'+cs),p}); }
+ if(p.pass.end && cs<5) out.push({d:p.pass.end,t:'Сдача объекта по плану',h:L(''),p});
+ const we = warrantyEnd(p);
+ if(we && !stopped(p) && cs<STAGES.length){
+  out.push({d:addDays(we,-60),t:'Через 60 дней конец гарантии',h:L('-st-5'),p});
+  out.push({d:addMonths(we,-1),t:'Финальный осмотр перед концом гарантии',h:L('-st-5'),p});
+  out.push({d:we,t:'Конец гарантии',h:L('-st-5'),p});
+ }
+ return out.sort((a,b)=>a.d<b.d?-1:1);
+}
+const soon = (list,n) => list.filter(x=>diff(today(),x.d)<=(n||14));
+
+/* ---------- Навигация ---------- */
+let R = {};
+function parse(){
+ const h = location.hash.slice(1);
+ const m = h.match(/^p-([a-z0-9]+)(?:-([a-z]+))?(?:-([a-z0-9]+))?$/);
+ if(m) return {pid:m[1],sec:m[2]||'',sub:m[3]||''};
+ if(h==='about') return {sec:'about'};
+ return {};
+}
+const go = h => { if(location.hash==='#'+h) render(); else location.hash = h; };
+const P = () => S.projects.find(x=>x.id===R.pid);
+
+function nav(title,back){
+ $('#nav').innerHTML = back ? '<button class="back" data-go="'+esc(back[0])+'"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+esc(back[1])+'</button><div class="t">'+esc(title)+'</div>' : '<div class="t" style="padding:0">'+esc(title)+'</div>';
+}
+
+/* ---------- Экраны ---------- */
+function render(){
+ const act = document.activeElement && document.activeElement.id; const y = window.scrollY;
+ R = parse();
+ const p = R.pid ? P() : null;
+ if(R.pid && !p){ location.hash=''; return; }
+ let h = '';
+ if(!p) h = R.sec==='about' ? vAbout() : vHome();
+ else {
+  const s = R.sec;
+  h = s==='pass'?vPass(p): s==='st'?(R.sub!==''?vStage(p,+R.sub):vStages(p)): s==='reg'?(R.sub?vReg(p,R.sub):vRegs(p)): s==='fidic'?vFidic(p): s==='rep'?vRep(p): s==='meet'?vMeet(p): s==='tpl'?(R.sub?vTpl(p,R.sub):vTpls(p)): s==='file'?vFile(p): vProj(p);
+ }
+ $('#app').innerHTML = h;
+ if(R._keep){ window.scrollTo(0,y); }
+ R._keep = false;
+ if(act){ const el=document.getElementById(act); if(el && el.focus) el.focus({preventScroll:true}); }
+}
+let keepScroll = false;
+function rerender(){ const y=window.scrollY; render(); window.scrollTo(0,y); }
+
+const row = (href,icoCol,ico,title,sub,right) => '<a class="row" href="'+href+'">'+(ico?'<span class="ico" style="background:'+icoCol+'">'+ico+'</span>':'')+'<span class="tx"><b>'+title+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span>'+(right||'')+'<span class="chev">›</span></a>';
+
+function dlList(list,showProj,max){
+ if(!list.length) return '<div class="group"><div class="empty">Ближайших сроков нет</div></div>';
+ const more = list.length>(max||99) ? '<div class="row" style="cursor:default"><span class="tx"><small>И ещё '+(list.length-max)+' в разделах проекта</small></span></div>' : '';
+ list = list.slice(0,max||99);
+ return '<div class="group">'+list.map(x=>{ const di=dueInfo(x.d); return '<a class="row" href="'+x.h+'"><span class="tx"><b>'+esc(x.t)+'</b><small>'+(showProj?esc(x.p.name)+' · ':'')+fd(x.d)+' <span class="pill '+di.c+'">'+esc(di.t)+'</span></small></span><span class="chev">›</span></a>'; }).join('')+more+'</div>';
+}
+
+function vHome(){
+ nav('Fitova');
+ const ps = S.projects;
+ const all = ps.flatMap(p=>deadlines(p)).sort((a,b)=>a.d<b.d?-1:1);
+ let h = '<h1>Проекты</h1><p class="lead">Ведение проекта от идеи до конца гарантии</p>';
+ if(!canStore) h += '<div class="note warn">Браузер не даёт сохранять данные на этом устройстве. Сохраняйте проект в файл после работы.</div>';
+ if(!ps.length){
+  h += '<div class="group"><div class="empty"><p class="big">Пока нет проектов</p><p>Создайте первый проект или откройте пример, чтобы посмотреть, как всё устроено.</p></div></div>';
+  h += '<div class="btns"><button class="btn" data-a="new">Новый проект</button><button class="btn sec" data-a="demo">Открыть пример</button><button class="btn sec" data-a="import">Загрузить из файла</button></div>';
+ } else {
+  h += '<div class="group">'+ps.map(p=>{
+   const cs=curStage(p), st=stopped(p);
+   const lab = st?'<span class="pill r">Остановлен</span>': cs>=STAGES.length?'<span class="pill g">Завершён</span>':'<span class="pill b">Этап '+STAGES[cs].n+'</span>';
+   const nx = deadlines(p)[0];
+   return row('#p-'+p.id,'var(--blue)',esc((p.name.trim()[0]||'П').toUpperCase()),esc(p.name),esc(p.type)+(nx?' · ближайший срок '+fd(nx.d):''),lab);
+  }).join('')+'</div>';
+  h += '<div class="btns"><button class="btn" data-a="new">Новый проект</button></div>';
+  const s = soon(all);
+  h += '<h2>Сроки по всем проектам, просроченные и на две недели вперёд</h2>'+dlList(s,true,10);
+  h += '<h2>Все проекты одним файлом</h2><div class="btns two"><button class="btn sec" data-a="exportAll">Сохранить в файл</button><button class="btn sec" data-a="import">Загрузить из файла</button></div>';
+  if(S.lastExport) h += '<p class="foot">Последнее сохранение в файл: '+fd(S.lastExport)+'</p>';
+  h += '<div class="btns"><button class="btn sec" data-a="demo">Открыть пример проекта</button></div>';
+ }
+ h += '<div class="group mt" style="margin-top:22px">'+row('#about','#8e8e93','?','Правила плейбука','Шесть правил, ритм управления, контроль')+'</div>';
+ h += '<p class="foot">Fitova, версия '+VER+'<br>Данные хранятся только на этом устройстве</p>';
+ return h;
+}
+
+function vAbout(){
+ nav('Правила',['','Проекты']);
+ const rules = [['Один источник правды.','Паспорт проекта и реестры. Письма, протоколы и отчёты ссылаются на них, а не пересказывают.'],['Этап закрывается только по чек-листу выхода.','Невыполненный пункт не прячется: он становится риском в реестре, у него есть владелец и срок.'],['У каждого пункта один владелец и одна дата.','«Все» и «скоро» не годятся.'],['Всё письменно и с номером.','Решение, изменение, уведомление, согласование. Устная договорённость считается только после записи в протокол.'],['Деньги и сроки меняются только через изменение.','Никаких «доделаем потом» без номера в реестре изменений.'],['Отчёт владельцу помещается на один экран.','Статус, три главных риска, решения, которые нужны от него.']];
+ const rhythm = [['Каждый день','Обход объекта, ежедневный отчёт подрядчика, новые письма в реестр'],['Каждую неделю','Совещание с подрядчиком и консультантами по одной повестке, протокол в тот же день'],['Каждую неделю','Отчёт владельцу на одном экране'],['Раз в две недели','Разбор реестра рисков и долгих поставок'],['Каждый месяц','Оценка выполнения, платёж, обновлённый график, прогноз стоимости'],['На рубеже этапа','Проверка чек-листа выхода, уроки, решение владельца']];
+ const ctrl = {'Деньги':['Считаем четыре цифры: бюджет, обязательства, оплачено, прогноз итоговой стоимости.','Ни одна работа сверх договора не начинается без подписанного распоряжения об изменении.','Резерв тратится только решением владельца.','Платим только за проверенное выполнение.'],'Сроки':['Базовый график фиксируется и не переписывается.','Критический путь смотрим каждую неделю. Отставание больше недели означает письмо подрядчику и план восстановления.','Продление срока только по процедуре договора.'],'Качество':['У каждого вида работ есть план проверок с точками остановки.','Образец и макет принимаются до массового производства.','Скрытые работы закрываются только после акта с фото.','Приёмка идёт по комнатам, замечания на плане.'],'Риски':['Вероятность и влияние по шкале от 1 до 5, произведение даёт порядок.','Ответ на риск один из четырёх: избежать, снизить, передать, принять.','Три самых больших риска всегда в отчёте владельцу.'],'Безопасность':['План безопасности подрядчика утверждён до выхода на объект.','Огневые работы, работы на высоте и в электроустановках только по допуску.','Происшествие разбирается в тот же день.'],'Документы':['Единая нумерация и одна папка проекта.','В каждом согласовании указана версия чертежа.','Решение из мессенджера переносится в письмо или протокол в тот же день.']};
+ let h = '<h1>Правила плейбука</h1><h2>Шесть правил</h2><div class="group">'+rules.map((r,i)=>'<div class="row" style="cursor:default"><span class="ico" style="background:var(--blue)">'+(i+1)+'</span><span class="tx"><b>'+r[0]+'</b><small>'+r[1]+'</small></span></div>').join('')+'</div>';
+ h += '<h2>Ритм управления</h2><div class="group">'+rhythm.map(r=>'<div class="row" style="cursor:default"><span class="tx"><b>'+r[0]+'</b><small>'+r[1]+'</small></span></div>').join('')+'</div>';
+ Object.entries(ctrl).forEach(([k,v])=>{ h += '<h2>'+k+'</h2><div class="group">'+v.map(t=>'<div class="row" style="cursor:default"><span class="tx">'+t+'</span></div>').join('')+'</div>'; });
+ h += '<h2>Источники</h2><div class="note">PMI, PMBOK Guide, 8-е издание: домены чек-листов. RIBA Plan of Work: этапы и контрольные точки. FIDIC 1999 и 2017: сроки уведомлений и претензий. Плейбук не заменяет договор и местные нормы.</div>';
+ h += '<p class="foot">Fitova, версия '+VER+'</p>';
+ return h;
+}
+
+function vProj(p){
+ nav(p.name,['','Проекты']);
+ const cs=curStage(p), st=stopped(p), m=moneyCalc(p);
+ const left = p.pass.end ? diff(today(),p.pass.end) : null;
+ const risks = p.reg.risks.filter(r=>r.status!==ST_CLOSED);
+ const hi = risks.filter(r=>riskScore(r)>=15).length;
+ const prog = cs<STAGES.length ? stageProgress(p,cs) : null;
+ let h = '<h1>'+esc(p.name)+'</h1><p class="lead">'+esc(p.type)+' · '+scale(p).t.toLowerCase()+' проект'+(p.pass.start?' · с '+fd(p.pass.start):'')+'</p>';
+ h += '<div class="tiles">';
+ h += '<a class="tile" href="#p-'+p.id+'-st'+(cs<STAGES.length?'-'+cs:'')+'" style="color:inherit"><small>Этап</small><b>'+(st?'Остановлен':cs<STAGES.length?STAGES[cs].n:'Завершён')+'</b><span>'+(cs<STAGES.length&&!st?esc(STAGES[cs].t)+'<div class="bar"><i style="width:'+Math.round(prog.done/prog.all*100)+'%"></i></div>':'')+'</span></a>';
+ h += '<a class="tile" href="#p-'+p.id+'-pass" style="color:inherit"><small>Прогноз стоимости</small><b style="color:'+(m.over?'var(--red)':'inherit')+'">'+(m.budget?Math.round(m.forecast/m.budget*100)+'%':'нет бюджета')+'</b><span>'+(m.budget?'от бюджета '+short(m.budget,p):'Укажите бюджет в паспорте')+'</span></a>';
+ h += '<div class="tile"><small>До сдачи</small><b style="color:'+(left!==null&&left<0?'var(--red)':'inherit')+'">'+(left===null?'не указано':left<0?'прошла':days(left))+'</b><span>'+(p.pass.end?fd(p.pass.end):'')+'</span></div>';
+ h += '<a class="tile" href="#p-'+p.id+'-reg-risks" style="color:inherit"><small>Открытые риски</small><b>'+risks.length+'</b><span>'+(hi?'<span style="color:var(--red)">высоких '+hi+'</span>':'высоких нет')+'</span></a>';
+ h += '</div>';
+ h += '<h2>Ближайшие сроки</h2>'+dlList(soon(deadlines(p),21),false,6);
+ const L = '#p-'+p.id;
+ const open = k => p.reg[k].filter(r=>r.status!==ST_CLOSED).length;
+ const regOpen = REG.reduce((a,r)=>a+open(r.k),0);
+ h += '<h2>Разделы</h2><div class="group">'+
+  row(L+'-pass','#8e8e93','П','Паспорт проекта','Цель, бюджет, сроки, команда, договор')+
+  row(L+'-st','#34c759','Э','Этапы и контрольные точки','Чек-листы выхода и решения владельца')+
+  row(L+'-reg','#ff9500','Р','Реестры','Открытых записей: '+regOpen)+
+  row(L+'-fidic','#af52de','F','Сроки FIDIC','Уведомления и претензии: '+open('claims'))+
+  '</div><h2>Документы</h2><div class="group">'+
+  row(L+'-rep','#007aff','О','Недельный отчёт владельцу','Собирается сам из данных')+
+  row(L+'-meet','#5856d6','С','Протокол совещания','Протоколов: '+p.meet.length)+
+  row(L+'-tpl','#a2845e','Ш','Шаблоны','Уведомление, RACI, сравнение предложений')+
+  row(L+'-file','#636366','Ф','Файл проекта','Сохранить, загрузить, календарь')+'</div>';
+ return h;
+}
+
+/* Поля ввода. Путь сохраняется в data-k относительно проекта */
+function getK(p,k){ return k.split('.').reduce((o,x)=>o==null?o:o[x],p); }
+function fld(p,k,label,type,opt){
+ opt=opt||{}; const v=getK(p,k); const id='f-'+k.replace(/\./g,'_');
+ let inp;
+ if(type==='ta') inp='<textarea id="'+id+'" data-k="'+k+'" rows="3" placeholder="'+esc(opt.ph||'')+'">'+esc(v)+'</textarea>';
+ else if(type==='sel') inp='<select id="'+id+'" data-k="'+k+'">'+opt.o.map(o=>'<option'+(o===v?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>';
+ else if(type==='date') inp='<input type="date" id="'+id+'" data-k="'+k+'" value="'+esc(v||'')+'">';
+ else if(type==='num') inp='<input type="text" inputmode="decimal" id="'+id+'" data-k="'+k+'" data-n="1" value="'+esc(v||v===0?v:'')+'" placeholder="0">';
+ else inp='<input type="text" id="'+id+'" data-k="'+k+'" value="'+esc(v||'')+'" placeholder="'+esc(opt.ph||'')+'"'+(opt.list?' list="'+opt.list+'"':'')+'>';
+ return '<label class="fld"><span>'+label+'</span>'+inp+(opt.hint?'<div class="hint">'+opt.hint+'</div>':'')+'</label>';
+}
+const calc = (label,val,hint) => '<div class="fld"><span>'+label+'</span><div class="val">'+val+'</div>'+(hint?'<div class="hint">'+hint+'</div>':'')+'</div>';
+const seg = (k,cur,opts) => '<div class="seg">'+opts.map(o=>'<button data-seg="'+esc(k)+'" data-v="'+esc(o)+'" class="'+(o===cur?'on':'')+'">'+esc(o)+'</button>').join('')+'</div>';
+
+function vPass(p){
+ nav('Паспорт',['p-'+p.id,'Проект']);
+ const P_ = p.pass, m = moneyCalc(p), sc = scale(p), we = warrantyEnd(p);
+ let h = '<h1>Паспорт проекта</h1><p class="lead">Одна страница, подписывается владельцем за первую неделю. Если решение противоречит паспорту, сначала меняют паспорт.</p>';
+ h += '<div class="group">'+fld(p,'name','Название проекта','text')+'</div>';
+ h += '<h2>Тип проекта</h2><div class="group" style="padding:12px">'+seg('type',p.type,TYPES)+'</div>';
+ h += '<h2>Цель и объём</h2><div class="group">'+fld(p,'pass.goal','Цель одной фразой','ta',{ph:'Офис на 120 рабочих мест к переезду команды в сентябре'})+fld(p,'pass.success','Критерии успеха, 3–5 измеримых','ta',{ph:'Дата сдачи, бюджет, класс качества, разрешение на эксплуатацию'})+fld(p,'pass.scope','Что входит','ta')+fld(p,'pass.out','Что не входит','ta')+'</div>';
+ h += '<h2>Сроки</h2><div class="group">'+fld(p,'pass.start','Старт','date')+fld(p,'pass.end','Сдача объекта','date')+fld(p,'pass.wm','Гарантия, месяцев','num')+calc('Конец гарантии',we?fd(we):'укажите дату сдачи','Считается сам: сдача плюс срок гарантии')+calc('Масштаб проекта',sc.t,sc.h)+'</div>';
+ h += '<h2>Бюджет</h2><div class="group">'+fld(p,'pass.budget','Бюджет','num')+fld(p,'pass.cur','Валюта','sel',{o:['₽','$','€','AED','₸','BYN']})+fld(p,'pass.resP','Резерв на непредвиденное, %','num',{hint:'Обычно 5–10%'})+fld(p,'pass.contracts','Подписанные договоры, сумма','num')+fld(p,'pass.paid','Оплачено','num')+fld(p,'pass.limit','Лимит решений руководителя проекта','num',{hint:'Изменения дороже требуют решения владельца'})+'</div>';
+ h += '<h2>Четыре цифры, считаются сами</h2><div class="group">'+calc('Бюджет',money(m.budget,p),'Резерв '+money(m.reserve,p)+', остаток резерва '+money(m.resLeft,p))+calc('Обязательства',money(m.commit,p),'Договоры плюс утверждённые изменения')+calc('Оплачено',money(m.paid,p))+calc('Прогноз итоговой стоимости','<span style="color:'+(m.over?'var(--red)':'inherit')+'">'+money(m.forecast,p)+'</span>','Обязательства, ожидаемые и спорные изменения, открытые претензии'+(m.over?'. Прогноз выше бюджета':''))+'</div>';
+ h += '<h2>Ограничения и допущения</h2><div class="group">'+fld(p,'pass.constraints','Ограничения','ta',{ph:'Разрешения, часы работ, доступ на объект'})+fld(p,'pass.assume','Допущения и дата проверки','ta')+'</div>';
+ h += '<h2>Модель контракта</h2><div class="group" style="padding:12px">'+seg('pass.model',P_.model,['Раздельно','Под ключ'])+'<div style="height:10px"></div>'+seg('pass.form',P_.form,FORMS)+'</div><p class="lead" style="margin-top:8px;font-size:15px">От формы договора зависят сроки в календаре FIDIC.</p>';
+ h += '<h2>Команда</h2><div class="group">'+P_.team.map((t,i)=>'<div class="fld"><span>'+esc(t.role)+'</span><input type="text" id="tm'+i+'n" data-k="pass.team.'+i+'.name" value="'+esc(t.name)+'" placeholder="Имя"><div style="height:8px"></div><input type="text" id="tm'+i+'o" data-k="pass.team.'+i+'.org" value="'+esc(t.org)+'" placeholder="Компания"><div style="height:8px"></div><input type="text" id="tm'+i+'c" data-k="pass.team.'+i+'.contact" value="'+esc(t.contact)+'" placeholder="Телефон или почта"></div>').join('')+'</div>';
+ h += '<div class="btns"><button class="btn sec" data-a="addRole">Добавить участника</button></div>';
+ h += '<h2>Полномочия</h2><div class="group">'+calc('Владелец',esc(person(p,'Владелец')))+calc('Спонсор',esc(person(p,'Спонсор')))+calc('Руководитель проекта',esc(person(p,'Руководитель проекта')),'Лимит решений без согласования: '+money(P_.limit,p))+'</div>';
+ const top = p.reg.risks.filter(r=>r.status!==ST_CLOSED).sort((a,b)=>riskScore(b)-riskScore(a)).slice(0,5);
+ h += '<h2>Главные риски, из реестра</h2><div class="group">'+(top.length?top.map(r=>'<a class="row" href="#p-'+p.id+'-reg-risks"><span class="tx"><b>'+esc(recTitle(r))+'</b><small>Владелец: '+esc(r.owner)+'</small></span><span class="pill '+riskCls(riskScore(r))+'">'+riskScore(r)+'</span></a>').join(''):'<div class="empty">Рисков пока нет</div>')+'</div>';
+ h += '<h2>Утверждение</h2><div class="group">'+calc('Подпись владельца',esc(person(p,'Владелец')))+fld(p,'pass.apprDate','Дата утверждения','date')+'</div>';
+ h += '<div class="btns"><a class="btn sec" href="#p-'+p.id+'-tpl-pass">Паспорт одним текстом</a></div>';
+ return h;
+}
+
+function vStages(p){
+ nav('Этапы',['p-'+p.id,'Проект']);
+ const cs = curStage(p);
+ let h = '<h1>Этапы</h1><p class="lead">Этап закрывается по чек-листу выхода. Потом владелец решает: идём дальше, дорабатываем или останавливаем.</p><div class="group">';
+ STAGES.forEach((s,i)=>{
+  const pr = stageProgress(p,i), g = lastGate(p,i);
+  let pill = g ? (g.v==='go'?'<span class="pill g">Пройден</span>':g.v==='rework'?'<span class="pill o">Дорабатываем</span>':'<span class="pill r">Остановлен</span>') : i===cs?'<span class="pill b">Сейчас</span>':'';
+  h += row('#p-'+p.id+'-st-'+i, i<cs?'var(--greenb)':i===cs?'var(--blue)':'#aeaeb2', s.n, esc(s.t), 'Выполнено '+pr.done+' из '+pr.all, pill);
+ });
+ return h+'</div>';
+}
+
+function vStage(p,si){
+ const s = STAGES[si]; if(!s){ go('p-'+p.id+'-st'); return ''; }
+ nav('Этап '+s.n,['p-'+p.id+'-st','Этапы']);
+ const st = p.st[s.id], it = stageItems(p,si), pr = stageProgress(p,si);
+ let h = '<h1>Этап '+s.n+'. '+esc(s.t)+'</h1><p class="lead"><b>Цель.</b> '+esc(s.goal)+'<br><b>Результат.</b> '+esc(s.res)+'</p>';
+ h += '<div class="tile"><small>Чек-лист выхода</small><b>'+pr.done+' из '+pr.all+'</b><div class="bar"><i style="width:'+Math.round(pr.done/pr.all*100)+'%"></i></div></div>';
+ let dom = '';
+ it.forEach(x=>{
+  if(x.d!==dom){ if(dom) h+='</div>'; dom=x.d; h+='<h2>'+esc(dom)+'</h2><div class="group">'; }
+  const on = st.c[x.k];
+  h += '<button class="chk'+(on?' on':'')+'" data-chk="'+si+'" data-ik="'+x.k+'"><span class="box">'+CHECK+'</span><span class="tx"><b>'+esc(x.t)+'</b>'+(on?'<small>Отмечено '+fd(on)+'</small>':'')+'</span></button>';
+ });
+ h += '</div>';
+ h += '<h2>Контрольная точка. Решение владельца</h2>';
+ if(st.g.length) h += '<div class="group">'+st.g.slice().reverse().map(g=>'<div class="row" style="cursor:default"><span class="tx"><b>'+(g.v==='go'?'Идём дальше':g.v==='rework'?'Дорабатываем':'Останавливаем')+'</b><small>'+fd(g.date)+' · '+esc(g.by)+(g.re?' · повторная проверка '+fd(g.re):'')+(g.note?'<br>'+esc(g.note):'')+(g.risks?'<br>Открытых пунктов переведено в риски: '+g.risks:'')+'</small></span><span class="pill '+(g.v==='go'?'g':g.v==='rework'?'o':'r')+'">'+fdn(g.date)+'</span></div>').join('')+'</div>';
+ h += '<div class="btns"><button class="btn gr" data-gate="go" data-si="'+si+'">Идём дальше</button><button class="btn or" data-gate="rework" data-si="'+si+'">Дорабатываем</button><button class="btn rd" data-gate="stop" data-si="'+si+'">Останавливаем</button></div>';
+ if(si<STAGES.length-1) h += '<div class="btns"><a class="btn sec" href="#p-'+p.id+'-st-'+(si+1)+'">Следующий этап ›</a></div>';
+ return h;
+}
+
+function vRegs(p){
+ nav('Реестры',['p-'+p.id,'Проект']);
+ let h = '<h1>Реестры</h1><p class="lead">У каждой записи номер, дата, владелец, срок и статус. Записи не удаляются, а закрываются.</p><div class="group">';
+ REG.forEach(r=>{
+  const op = p.reg[r.k].filter(x=>x.status!==ST_CLOSED);
+  const over = op.filter(x=>{ const d=recDue(p,r,x); return d && diff(today(),d)<0; }).length;
+  h += row('#p-'+p.id+'-reg-'+r.k, r.col, esc(r.c.slice(0,2)), esc(r.t), 'Открыто '+op.length+' из '+p.reg[r.k].length, over?'<span class="pill r">просрочено '+over+'</span>':'');
+ });
+ return h+'</div>';
+}
+
+let regFilter = 'open';
+function vReg(p,k){
+ const def = REGK[k]; if(!def){ go('p-'+p.id+'-reg'); return ''; }
+ nav(def.t,['p-'+p.id+'-reg','Реестры']);
+ let list = p.reg[k].slice();
+ if(regFilter==='open') list = list.filter(r=>r.status!==ST_CLOSED);
+ if(k==='risks') list.sort((a,b)=>riskScore(b)-riskScore(a));
+ else list.reverse();
+ let h = '<h1>'+esc(def.t)+'</h1><p class="lead">'+esc(def.what)+'. Ведёт: '+esc(def.lead.toLowerCase())+'. Смотрим: '+esc(def.look.toLowerCase())+'.</p>';
+ if(k==='claims') h += '<div class="note">Сроки каждой претензии считаются в разделе <a href="#p-'+p.id+'-fidic">Сроки FIDIC</a>.</div><div style="height:12px"></div>';
+ h += '<button class="btn" data-a="addRec" data-k="'+k+'">Добавить: '+esc(def.one.toLowerCase())+'</button>';
+ h += '<div style="height:14px"></div><div class="group" style="padding:10px">'+seg('_filter',regFilter==='open'?'Открытые':'Все',['Открытые','Все'])+'</div><div style="height:14px"></div>';
+ if(!list.length) h += '<div class="group"><div class="empty">'+(regFilter==='open'?'Открытых записей нет':'Записей пока нет')+'</div></div>';
+ else h += '<div class="group">'+list.map(r=>{
+  const closed = r.status===ST_CLOSED, d = recDue(p,def,r);
+  let di = dueInfo(d,closed), extra = '';
+  if(k==='risks'){ const s=riskScore(r); extra = '<span class="pill '+riskCls(s)+'">'+s+'</span> '; }
+  if(k==='changes') extra = '<span class="pill">'+esc(r.state||'')+'</span> ';
+  if(k==='longlead'){ const exp = r.ord&&r.weeks? addDays(r.ord,num(r.weeks)*7):''; if(r.fact) di={c:'g',t:'на объекте'}; else if(exp&&r.plan&&exp>r.plan) di={c:'r',t:'опоздает на '+days(diff(r.plan,exp))}; }
+  let sub = 'от '+fd(r.date)+' · '+esc(r.owner||'');
+  if(k==='changes') sub += ' · '+money(r.cost,p)+(num(r.days)?' · '+days(num(r.days)):'');
+  if(k==='claims'){ const n=nextStep(p,r); sub += n?' · далее: '+esc(n.t.toLowerCase()):''; }
+  return '<button class="row" data-a="editRec" data-k="'+k+'" data-id="'+r.id+'"><span class="tx"><b>'+esc(r.no)+'. '+esc(recTitle(r))+'</b><small>'+sub+'</small></span>'+extra+'<span class="pill '+di.c+'">'+esc(di.t)+'</span></button>';
+ }).join('')+'</div>';
+ return h;
+}
+
+function vFidic(p){
+ nav('Сроки FIDIC',['p-'+p.id,'Проект']);
+ const ed = edition(p);
+ let h = '<h1>Сроки FIDIC</h1><p class="lead">Право на деньги и время теряется из-за пропущенного срока уведомления. Введите дату, когда узнали о событии, остальное посчитается само.</p>';
+ h += '<div class="note">Форма договора: <b>'+esc(p.pass.form)+'</b>, сроки по изданию '+ed+'. '+(p.pass.form==='Свой договор'?'Для своего договора взяты сроки FIDIC 2017. ':'')+'Особые условия договора часто меняют сроки, сверяйте с вашим договором. <a href="#p-'+p.id+'-pass">Изменить форму</a></div>';
+ h += '<div class="btns"><button class="btn" data-a="addRec" data-k="claims">Новое событие</button></div>';
+ const list = p.reg.claims.slice().reverse();
+ if(!list.length) h += '<div class="group mt"><div class="empty">Событий пока нет. Когда что-то случилось, что может дать право на деньги или время, внесите это сразу.</div></div>';
+ list.forEach(r=>{
+  const closed = r.status===ST_CLOSED;
+  h += '<h3>'+esc(r.no)+'. '+esc(recTitle(r))+'</h3>';
+  h += '<p class="lead" style="margin-bottom:10px">Узнали '+fd(r.aware)+(r.clause?' · Sub-Clause '+esc(r.clause):'')+(num(r.sum)?' · '+money(r.sum,p):'')+(num(r.days)?' · '+days(num(r.days)):'')+' · заявляет '+esc((r.side||'Подрядчик').toLowerCase())+'</p>';
+  if(closed){ h += '<div class="group"><div class="row" style="cursor:default"><span class="tx">Претензия закрыта</span><button class="btn sec" style="width:auto;min-height:44px" data-a="reopen" data-id="'+r.id+'">Открыть</button></div></div>'; return; }
+  let shownIf = false;
+  h += '<div class="group">'+fidicSteps(p,r).map(s=>{
+   let pre = '';
+   if(s.ifno && !shownIf){ shownIf = true; pre = '<div class="step" style="padding-top:14px"><span class="tx"><small>Если согласия нет</small></span></div>'; }
+   const di = s.done?{c:'g',t:'сделано'}:dueInfo(s.date);
+   return pre+'<div class="step"><span class="dot '+(s.done?'g':di.c==='r'?'r':di.c==='o'?'o':s.firm?'b':'')+'"></span><span class="tx"><b>'+esc(s.t)+'</b><small>'+s.d+' дней '+esc(s.fr)+(s.eng?'. Срок инженера':'')+'</small><small>Срок: <b style="color:var(--ink)">'+fd(s.date)+'</b>'+(s.firm?'':' (ориентир)')+' <span class="pill '+di.c+'">'+esc(di.t)+'</span></small><div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><small>Сделано:</small><input type="date" id="fd-'+r.id+'-'+s.k+'" data-fact="'+r.id+'" data-step="'+s.k+'" value="'+esc(s.done)+'"></div></span></div>';
+  }).join('')+'</div>';
+  h += '<div class="btns two"><button class="btn sec" data-a="editRec" data-k="claims" data-id="'+r.id+'">Изменить</button><a class="btn sec" href="#p-'+p.id+'-tpl-notice" data-notice="'+r.id+'">Уведомление</a></div>';
+ });
+ h += '<h2>Календарь</h2><div class="group">'+row('#p-'+p.id+'-file','#636366','К','Сроки в календарь телефона','Файл с напоминаниями за неделю и за день')+'</div>';
+ return h;
+}
+
+/* ---------- Отчёт ---------- */
+function recentDone(p,n){
+ const from = addDays(today(),-(n||7)), out=[];
+ REG.forEach(def=>p.reg[def.k].forEach(r=>{ if(r.status===ST_CLOSED && r.closed && r.closed>=from) out.push({d:r.closed,t:'Закрыто '+r.no+': '+recTitle(r)}); }));
+ STAGES.forEach((s,si)=>{ const c=p.st[s.id].c; stageItems(p,si).forEach(x=>{ if(c[x.k] && c[x.k]>=from) out.push({d:c[x.k],t:x.t}); }); });
+ return out.sort((a,b)=>a.d<b.d?1:-1);
+}
+function planNext(p,n){
+ const to = addDays(today(),n||7);
+ const out = deadlines(p).filter(x=>x.d<=to).map(x=>({d:x.d,t:x.t+(x.d<today()?' (просрочено)':' (до '+fdn(x.d)+')')}));
+ const cs = curStage(p);
+ if(out.length<3 && cs<STAGES.length){ const c=p.st[STAGES[cs].id].c; stageItems(p,cs).filter(x=>!c[x.k]).slice(0,3-out.length).forEach(x=>out.push({t:x.t})); }
+ return out;
+}
+function ownerAsks(p){
+ const out = [], lim = num(p.pass.limit);
+ p.reg.changes.filter(r=>r.status!==ST_CLOSED && r.state==='Ожидается' && (!lim || num(r.cost)>lim)).forEach(r=>out.push('Утвердить изменение '+r.no+' на '+money(r.cost,p)+(num(r.days)?' и '+days(num(r.days)):'')+': '+recTitle(r)+(lim?'. Выше лимита руководителя проекта':'')));
+ const cs = curStage(p);
+ if(cs<STAGES.length){ const pr=stageProgress(p,cs), g=lastGate(p,cs); if(pr.done===pr.all && (!g||g.v!=='go')) out.push('Решение по контрольной точке этапа '+STAGES[cs].n+': чек-лист выполнен'); }
+ if(moneyCalc(p).over) out.push('Прогноз стоимости выше бюджета. Нужно решение, как вернуться в бюджет');
+ (p.rep.ask||'').split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>out.push(s));
+ return out;
+}
+function schedStatus(p){ const l=num(p.lag); return l<=0?'в графике': l<=7?'риск, отставание '+days(l):'отстаём на '+days(l); }
+function reportText(p){
+ const m = moneyCalc(p), t = today(), cs = curStage(p);
+ const top = p.reg.risks.filter(r=>r.status!==ST_CLOSED).sort((a,b)=>riskScore(b)-riskScore(a)).slice(0,3);
+ const done = recentDone(p), plan = planNext(p), asks = ownerAsks(p);
+ const li = (a,n) => a.length ? a.slice(0,n||3).map(x=>'• '+(x.t||x)).join('\n')+(a.length>(n||3)?'\n• и ещё '+(a.length-(n||3)):'') : '• нет';
+ const fid = deadlines(p).filter(x=>x.f && diff(t,x.d)<=28);
+ return 'Неделя '+week(t)+' · '+fdn(t)+' · проект «'+p.name+'»\n'+
+  'Этап: '+(stopped(p)?'проект остановлен':cs<STAGES.length?STAGES[cs].n+'. '+STAGES[cs].t:'все этапы пройдены')+'\n\n'+
+  'Статус: '+schedStatus(p)+'\n'+
+  'Деньги: бюджет '+money(m.budget,p)+', прогноз '+money(m.forecast,p)+', остаток резерва '+money(m.resLeft,p)+'\n\n'+
+  'Сделано за неделю:\n'+li(done)+'\n\n'+
+  'План на неделю:\n'+li(plan)+'\n\n'+
+  'Три главных риска:\n'+(top.length?top.map((r,i)=>(i+1)+'. '+recTitle(r)+' (оценка '+riskScore(r)+'). Что делаем: '+(r.measure||'не указано')+'. Кто: '+(r.owner||'не указан')).join('\n'):'• нет открытых рисков')+'\n\n'+
+  'Нужно решение владельца:\n'+li(asks,5)+
+  (fid.length?'\n\nДоговорные сроки FIDIC на 4 недели:\n'+fid.map(x=>'• '+fdn(x.d)+' '+x.t).join('\n'):'')+
+  '\n\nРуководитель проекта: '+person(p,'Руководитель проекта');
+}
+function vRep(p){
+ nav('Отчёт',['p-'+p.id,'Проект']);
+ let h = '<h1>Недельный отчёт</h1><p class="lead">Собирается сам из паспорта, этапов и реестров. Нужно только указать отставание по графику.</p>';
+ h += '<div class="group">'+fld(p,'lag','Отставание по критическому пути, дней','num',{hint:'0, если идём в графике. Сейчас: '+schedStatus(p)})+fld(p,'rep.ask','Дополнительные вопросы владельцу, каждый с новой строки','ta')+'</div>';
+ h += '<h2>Текст отчёта, можно поправить перед отправкой</h2><textarea class="out" id="out">'+esc(reportText(p))+'</textarea>';
+ h += '<div class="btns two"><button class="btn" data-a="copy">Скопировать</button><button class="btn sec" data-a="saveOut" data-n="Отчёт">Сохранить файл</button></div>';
+ return h;
+}
+
+/* ---------- Совещание ---------- */
+function openActions(p){ const out=[]; p.meet.forEach(m=>(m.acts||[]).forEach(a=>{ if(!a.done) out.push(Object.assign({m:m.no},a)); })); return out; }
+function draft(p){
+ if(!p.md) p.md = {date:today(),att:p.pass.team.filter(x=>x.name).map(x=>x.name),safety:'',misc:'',acts:[],done:{}};
+ return p.md;
+}
+function meetText(p){
+ const d = draft(p), t = d.date||today(), from = addDays(t,-7);
+ const no = p.meet.length+1;
+ const prev = openActions(p);
+ const over = (k) => p.reg[k].filter(r=>r.status!==ST_CLOSED && r.due && r.due<t);
+ const late = over('rfi').concat(over('approvals'));
+ const ch = p.reg.changes;
+ const nw = ch.filter(r=>r.date>=from), ap = ch.filter(r=>r.state==='Утверждено' && r.status!==ST_CLOSED), dsp = ch.filter(r=>r.state==='Спорное');
+ const def = p.reg.defects.filter(r=>r.status!==ST_CLOSED);
+ const top = p.reg.risks.filter(r=>r.status!==ST_CLOSED).sort((a,b)=>riskScore(b)-riskScore(a)).slice(0,3);
+ const three = deadlines(p).filter(x=>x.d<=addDays(t,21)&&x.d>=t).slice(0,6);
+ const L = (a,f) => a.length? a.map(f).join('\n') : '   нет';
+ return 'Протокол № '+no+' · дата '+fdn(t)+' · присутствовали: '+(d.att.join(', ')||'__')+'\n'+
+  'Проект «'+p.name+'»\n\n'+
+  '1. Безопасность: '+(d.safety||'происшествий и замечаний за неделю нет')+'\n\n'+
+  '2. Действия из прошлого протокола:\n'+L(prev,a=>'   '+a.t+' ('+a.who+', до '+fdn(a.due)+'): '+(d.done[a.id]?'выполнено':'не выполнено'))+'\n\n'+
+  '3. График: отставание по критическому пути '+(num(p.lag)>0?days(num(p.lag)):'нет')+'\n   План на три недели:\n'+L(three,x=>'   '+fdn(x.d)+' '+x.t)+'\n\n'+
+  '4. Запросы и согласования, просроченные:\n'+L(late,r=>'   '+r.no+' '+recTitle(r)+' (срок '+fdn(r.due)+')')+'\n\n'+
+  '5. Изменения: новых '+nw.length+', утверждённых в работе '+ap.length+', спорных '+dsp.length+'\n'+L(nw.concat(dsp),r=>'   '+r.no+' '+recTitle(r)+', '+money(r.cost,p)+', '+(r.state||'').toLowerCase())+'\n\n'+
+  '6. Качество: открытых замечаний '+def.length+', просроченных '+def.filter(r=>r.due&&r.due<t).length+'\n\n'+
+  '7. Риски и разное:\n'+L(top,r=>'   '+r.no+' '+recTitle(r)+' (оценка '+riskScore(r)+'), '+(r.owner||''))+(d.misc?'\n   '+d.misc:'')+'\n\n'+
+  'Действия:\n| № | Действие | Кто | Срок |\n'+(d.acts.length?d.acts.map((a,i)=>'| '+(i+1)+' | '+a.t+' | '+a.who+' | '+fdn(a.due)+' |').join('\n'):'| 1 |  |  |  |')+'\n\n'+
+  'Замечания к протоколу принимаются 2 рабочих дня, потом он считается согласованным.';
+}
+function vMeet(p){
+ nav('Совещание',['p-'+p.id,'Проект']);
+ const d = draft(p), prev = openActions(p);
+ const names = p.pass.team.filter(x=>x.name);
+ let h = '<h1>Протокол № '+(p.meet.length+1)+'</h1><p class="lead">Повестка всегда в одном порядке. Графики, запросы, изменения, качество и риски подставятся сами.</p>';
+ h += '<div class="group">'+fld(p,'md.date','Дата совещания','date')+'</div>';
+ h += '<h2>Присутствовали</h2><div class="group">'+(names.length?names.map(x=>{ const on=d.att.includes(x.name); return '<button class="chk'+(on?' on':'')+'" data-att="'+esc(x.name)+'"><span class="box">'+CHECK+'</span><span class="tx"><b>'+esc(x.name)+'</b><small>'+esc(x.role)+(x.org?', '+esc(x.org):'')+'</small></span></button>'; }).join(''):'<div class="empty">Заполните команду в <a href="#p-'+p.id+'-pass">паспорте</a></div>')+'</div>';
+ h += '<h2>1. Безопасность</h2><div class="group">'+fld(p,'md.safety','Происшествия и замечания за неделю','ta',{ph:'Происшествий нет'})+'</div>';
+ h += '<h2>2. Действия из прошлых протоколов</h2><div class="group">'+(prev.length?prev.map(a=>{ const on=d.done[a.id]; return '<button class="chk'+(on?' on':'')+'" data-adone="'+a.id+'"><span class="box">'+CHECK+'</span><span class="tx"><b>'+esc(a.t)+'</b><small>'+esc(a.who)+', до '+fd(a.due)+', протокол № '+a.m+'</small></span></button>'; }).join(''):'<div class="empty">Открытых действий нет</div>')+'</div>';
+ h += '<h2>7. Разное</h2><div class="group">'+fld(p,'md.misc','Что ещё обсудили','ta')+'</div>';
+ h += '<h2>Новые действия</h2><div class="group">'+(d.acts.length?d.acts.map((a,i)=>'<div class="fld"><span>Действие '+(i+1)+'</span><input type="text" id="ma'+i+'t" data-k="md.acts.'+i+'.t" value="'+esc(a.t)+'" placeholder="Что сделать"><div style="height:8px"></div><input type="text" id="ma'+i+'w" data-k="md.acts.'+i+'.who" value="'+esc(a.who)+'" placeholder="Кто" list="team"><div style="height:8px"></div><input type="date" id="ma'+i+'d" data-k="md.acts.'+i+'.due" value="'+esc(a.due)+'"></div>').join(''):'<div class="empty">Добавьте действия с владельцем и сроком</div>')+'</div>';
+ h += '<datalist id="team">'+names.map(x=>'<option value="'+esc(x.name)+'">').join('')+'</datalist>';
+ h += '<div class="btns"><button class="btn sec" data-a="addAct">Добавить действие</button></div>';
+ h += '<h2>Протокол</h2><textarea class="out" id="out">'+esc(meetText(p))+'</textarea>';
+ h += '<div class="btns two"><button class="btn" data-a="copy">Скопировать</button><button class="btn sec" data-a="saveOut" data-n="Протокол">Сохранить файл</button></div>';
+ h += '<div class="btns"><button class="btn gr" data-a="closeMeet">Утвердить протокол № '+(p.meet.length+1)+'</button></div>';
+ if(p.meet.length) h += '<h2>Прошлые протоколы</h2><div class="group">'+p.meet.slice().reverse().map(m=>'<button class="row" data-a="showMeet" data-no="'+m.no+'"><span class="tx"><b>Протокол № '+m.no+'</b><small>'+fd(m.date)+' · действий '+(m.acts||[]).length+'</small></span><span class="chev">›</span></button>').join('')+'</div>';
+ return h;
+}
+
+/* ---------- Шаблоны ---------- */
+const RACI_ROWS = [['Задание на проект','ARCII'],['Утверждение чертежей','IARCI'],['Изменение в пределах лимита','IACCR'],['Изменение сверх лимита','ARCCI'],['Приёмка скрытых работ','IICAR'],['Платёж подрядчику','ARICI'],['Акт приёмки','ARCCI']];
+const RACI_COLS = ['Владелец','Руководитель проекта','Проектировщик','Технадзор','Подрядчик'];
+const TENDER = ['Цена после приведения к одной базе','Опыт на похожих объектах','Команда на объекте','График и метод работ','Исключения и оговорки'];
+function vTpls(p){
+ nav('Шаблоны',['p-'+p.id,'Проект']);
+ const L = '#p-'+p.id;
+ return '<h1>Шаблоны</h1><p class="lead">Данные проекта подставляются сами. Структуру не меняйте: люди привыкают искать нужное в одном и том же месте.</p><div class="group">'+
+  row(L+'-tpl-pass','#8e8e93','1','Паспорт проекта','Одна страница для подписи владельца')+
+  row(L+'-meet','#5856d6','2','Протокол еженедельного совещания','Повестка из восьми пунктов')+
+  row(L+'-rep','#007aff','3','Недельный отчёт владельцу','Один экран')+
+  row(L+'-tpl-notice','#af52de','4','Уведомление по договору','На языке договора, из реестра претензий')+
+  row(L+'-tpl-raci','#34c759','5','Матрица ответственности (RACI)','С именами из команды')+
+  row(L+'-tpl-tender','#ff9500','6','Сравнение предложений','Веса и баллы, итог считается сам')+'</div>';
+}
+function passText(p){
+ const P_=p.pass, m=moneyCalc(p);
+ const top = p.reg.risks.filter(r=>r.status!==ST_CLOSED).sort((a,b)=>riskScore(b)-riskScore(a)).slice(0,5);
+ return 'ПАСПОРТ ПРОЕКТА «'+p.name+'»\nТип: '+p.type+', масштаб: '+scale(p).t.toLowerCase()+'\n\n'+
+ 'Цель: '+(P_.goal||'__')+'\nКритерии успеха: '+(P_.success||'__')+'\nОбъём: '+(P_.scope||'__')+'\nНе входит: '+(P_.out||'__')+'\n\n'+
+ 'Бюджет: '+money(m.budget,p)+', резерв '+num(P_.resP)+'% ('+money(m.reserve,p)+'). Изменения до '+money(P_.limit,p)+' утверждает руководитель проекта, выше лимита владелец\n'+
+ 'Ключевые даты: старт '+fdn(P_.start)+', сдача '+fdn(P_.end)+', конец гарантии '+fdn(warrantyEnd(p))+'\n'+
+ 'Ограничения: '+(P_.constraints||'__')+'\n\n'+
+ 'Полномочия: владелец '+person(p,'Владелец')+', спонсор '+person(p,'Спонсор')+', руководитель проекта '+person(p,'Руководитель проекта')+'\n'+
+ 'Команда:\n'+P_.team.filter(t=>t.name||t.org).map(t=>'• '+t.role+': '+[t.name,t.org,t.contact].filter(Boolean).join(', ')).join('\n')+'\n\n'+
+ 'Модель контракта: '+(P_.model==='Под ключ'?'«под ключ»':'проектирование и строительство раздельно')+', форма договора '+P_.form+'\n'+
+ 'Главные риски:\n'+(top.length?top.map((r,i)=>(i+1)+'. '+recTitle(r)+', владелец '+(r.owner||'__')).join('\n'):'__')+'\n'+
+ 'Допущения: '+(P_.assume||'__')+'\n\n'+
+ 'Утверждено: '+person(p,'Владелец')+'   подпись ________   дата '+fdn(P_.apprDate);
+}
+function noticeText(p){
+ const r = p.reg.claims.find(x=>x.id===p.notice.claim);
+ const D = new Date(), EN=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const dt = D.getDate()+' '+EN[D.getMonth()]+' '+D.getFullYear();
+ return 'Ref: '+(r?r.no:'__')+' · Date: '+dt+'\n'+
+ 'To: '+p.notice.to+'\n'+
+ 'Subject: Notice under Sub-Clause '+(r&&r.clause?r.clause:'__')+' : '+(r?recTitle(r):'__')+'\n\n'+
+ '1. Event: '+(r?(r.text||'__')+'. We became aware of it on '+fdn(r.aware):'what happened, where, when we became aware of it')+'.\n'+
+ '2. Contract basis: Sub-Clause(s) '+(r&&r.clause?r.clause:'__')+'.\n'+
+ '3. Effect: on time '+(r&&num(r.days)?num(r.days):'__')+' days and on cost '+(r&&num(r.sum)?money(r.sum,p):'__')+' (estimate, to be detailed).\n'+
+ '4. Action required: __ by __ (date).\n\n'+
+ 'This notice is given without prejudice to our other rights under the Contract.\n'+
+ 'Signed: '+person(p,'Руководитель проекта');
+}
+function raciText(p){ return 'Матрица ответственности (RACI). R исполняет, A отвечает и утверждает, C консультирует, I информируется.\n\n'+'Решение или работа | '+RACI_COLS.map(c=>c+(person(p,c)!==c?' ('+person(p,c)+')':'')).join(' | ')+'\n'+RACI_ROWS.map(r=>r[0]+' | '+r[1].split('').join(' | ')).join('\n'); }
+function tenderCalc(p){ const T=p.tender; return T.names.map((n,j)=>T.w.reduce((a,w,i)=>a+num(w)*num(T.sc[i][j])/5,0)); }
+function tenderText(p){ const T=p.tender, tot=tenderCalc(p), wsum=T.w.reduce((a,b)=>a+num(b),0); const best=tot.indexOf(Math.max(...tot));
+ return 'Сравнение предложений. Веса утверждены до вскрытия, баллы от 1 до 5\n\nКритерий | Вес, % | '+T.names.join(' | ')+'\n'+TENDER.map((c,i)=>c+' | '+num(T.w[i])+' | '+T.sc[i].map(num).join(' | ')).join('\n')+'\nИтого | '+wsum+' | '+tot.map(f1).join(' | ')+'\n\nЛучший результат: '+T.names[best]+' ('+f1(tot[best])+' из 100)'; }
+function vTpl(p,k){
+ nav('Шаблон',['p-'+p.id+'-tpl','Шаблоны']);
+ let h='', txt='';
+ if(k==='pass'){ h='<h1>Паспорт проекта</h1><p class="lead">Собран из раздела «Паспорт». Поправить данные можно <a href="#p-'+p.id+'-pass">там</a>.</p>'; txt=passText(p); }
+ else if(k==='notice'){
+  h='<h1>Уведомление по договору</h1><p class="lead">Пишется на языке договора. Выберите событие из реестра претензий.</p>';
+  const cl = p.reg.claims;
+  h += '<div class="group">'+(cl.length?fld(p,'notice.claim','Событие','sel',{o:['']}).replace(/<select[^>]*>[\s\S]*<\/select>/,'<select id="f-notice_claim" data-k="notice.claim"><option value="">Не выбрано</option>'+cl.map(r=>'<option value="'+r.id+'"'+(r.id===p.notice.claim?' selected':'')+'>'+esc(r.no+'. '+recTitle(r))+'</option>').join('')+'</select>'):'<div class="empty">Событий нет. Добавьте в <a href="#p-'+p.id+'-fidic">Сроки FIDIC</a></div>')+'</div>';
+  h += '<h2>Кому</h2><div class="group" style="padding:12px">'+seg('notice.to',p.notice.to,['the Engineer','the Contractor','the Employer'])+'</div>';
+  txt=noticeText(p);
+ }
+ else if(k==='raci'){
+  h='<h1>Матрица RACI</h1><p class="lead">R исполняет, A отвечает и утверждает, C консультирует, I информируется. В каждой строке ровно одно A.</p>';
+  h += '<div class="scroll"><table><thead><tr><th>Решение или работа</th>'+RACI_COLS.map(c=>'<th>'+esc(c)+(person(p,c)!==c?'<br><span style="font-weight:400">'+esc(person(p,c))+'</span>':'')+'</th>').join('')+'</tr></thead><tbody>'+RACI_ROWS.map(r=>'<tr><td>'+r[0]+'</td>'+r[1].split('').map(x=>'<td><b style="color:'+(x==='A'?'var(--red)':x==='R'?'var(--blue)':'var(--sub)')+'">'+x+'</b></td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+  txt=raciText(p);
+ }
+ else if(k==='tender'){
+  const T=p.tender, tot=tenderCalc(p), wsum=T.w.reduce((a,b)=>a+num(b),0), best=tot.indexOf(Math.max(...tot));
+  h='<h1>Сравнение предложений</h1><p class="lead">Веса утверждаются до вскрытия предложений, баллы от 1 до 5. Итог из 100 считается сам.</p>';
+  h += '<h2>Участники</h2><div class="group">'+T.names.map((n,j)=>fld(p,'tender.names.'+j,'Участник '+(j+1),'text')).join('')+'</div>';
+  TENDER.forEach((c,i)=>{ h += '<h2>'+c+'</h2><div class="group">'+fld(p,'tender.w.'+i,'Вес, %','num')+T.names.map((n,j)=>'<div class="fld"><span>'+esc(n)+'</span>'+'<div class="seg">'+[1,2,3,4,5].map(v=>'<button data-tsc="'+i+'-'+j+'" data-v="'+v+'" class="'+(num(T.sc[i][j])===v?'on':'')+'">'+v+'</button>').join('')+'</div></div>').join('')+'</div>'; });
+  h += '<h2>Итог</h2><div class="group">'+T.names.map((n,j)=>calc(esc(n),'<b style="color:'+(j===best&&tot[j]>0?'var(--green)':'inherit')+'">'+f1(tot[j])+' из 100</b>')).join('')+'</div>';
+  if(wsum!==100) h += '<div class="note warn mt">Сумма весов '+wsum+'%. Должно быть 100%.</div>';
+  txt=tenderText(p);
+ }
+ else { go('p-'+p.id+'-tpl'); return ''; }
+ h += '<h2>Текст для отправки</h2><textarea class="out" id="out">'+esc(txt)+'</textarea><div class="btns two"><button class="btn" data-a="copy">Скопировать</button><button class="btn sec" data-a="saveOut" data-n="'+esc(k)+'">Сохранить файл</button></div>';
+ return h;
+}
+
+/* ---------- Файл ---------- */
+function vFile(p){
+ nav('Файл',['p-'+p.id,'Проект']);
+ const n = deadlines(p).filter(x=>x.d>=today()).length;
+ return '<h1>Файл проекта</h1><p class="lead">Весь проект в одном файле. Его можно передать на другое устройство или хранить как копию.</p>'+
+ '<div class="btns"><button class="btn" data-a="exportOne">Сохранить проект в файл</button><button class="btn sec" data-a="import">Загрузить проект из файла</button></div>'+
+ '<h2>Календарь</h2><div class="note">В файле '+n+' '+plural(n,'срок','срока','сроков')+' с напоминаниями. Откройте его на телефоне, и сроки добавятся в календарь.</div>'+
+ '<div class="btns"><button class="btn sec" data-a="ics">Сроки в календарь</button></div>'+
+ '<h2>Удаление</h2><div class="btns"><button class="btn ghost" data-a="delProj">Удалить проект</button></div>';
+}
+
+/* ---------- Нижний лист ---------- */
+let sheetSave = null;
+function sheet(title,body,onSave,okText){
+ closeSheet();
+ const d = document.createElement('div'); d.className='sheet'; d.id='sheet';
+ d.innerHTML = '<div class="pn" role="dialog" aria-modal="true" aria-label="'+esc(title)+'"><div class="sh"><button data-a="sheetClose">Отмена</button><b>'+esc(title)+'</b>'+(onSave?'<button class="ok" data-a="sheetOk">'+esc(okText||'Готово')+'</button>':'<span style="width:70px"></span>')+'</div>'+body+'</div>';
+ document.body.appendChild(d); sheetSave = onSave;
+ d.addEventListener('click',e=>{ if(e.target===d) closeSheet(); });
+}
+function closeSheet(){ const s=$('#sheet'); if(s) s.remove(); sheetSave=null; }
+let toastT;
+function toast(t){ let el=$('.toast'); if(!el){ el=document.createElement('div'); el.className='toast'; el.setAttribute('role','status'); document.body.appendChild(el); } el.textContent=t; clearTimeout(toastT); toastT=setTimeout(()=>el.remove(),2600); }
+
+function recForm(p,def,r){
+ const sf = (name,label,type,val,opts) => {
+  const id='e-'+name;
+  let inp;
+  if(type==='ta') inp='<textarea id="'+id+'" rows="3">'+esc(val)+'</textarea>';
+  else if(type==='date') inp='<input type="date" id="'+id+'" value="'+esc(val||'')+'">';
+  else if(type==='num'||type==='money') inp='<input type="text" inputmode="decimal" id="'+id+'" value="'+esc(val||'')+'" placeholder="0">';
+  else if(type==='n15') inp='<div class="seg" id="'+id+'" data-val="'+esc(val||'')+'">'+[1,2,3,4,5].map(v=>'<button type="button" data-pick="'+id+'" data-v="'+v+'" class="'+(num(val)===v?'on':'')+'">'+v+'</button>').join('')+'</div>';
+  else if(type.startsWith('sel:')) inp='<select id="'+id+'">'+type.slice(4).split('|').map(o=>'<option'+(o===val?' selected':'')+'>'+esc(o)+'</option>').join('')+'</select>';
+  else inp='<input type="text" id="'+id+'" value="'+esc(val||'')+'"'+(type==='person'?' list="team2"':'')+'>';
+  return '<label class="fld"><span>'+label+'</span>'+inp+'</label>';
+ };
+ let b = '<div class="group">'+calc('Номер и дата',esc(r.no)+' от '+fd(r.date));
+ def.f.forEach(f=>{ b += sf(f[0],f[1],f[2],r[f[0]]); });
+ b += '</div><div class="group mt">'+sf('owner','Владелец записи','person',r.owner);
+ if(def.k!=='claims' && def.k!=='longlead') b += sf('due',def.k==='letters'?'Ответить до':def.k==='rfi'?'Срок ответа':'Срок','date',r.due);
+ b += '</div><datalist id="team2">'+p.pass.team.filter(x=>x.name).map(x=>'<option value="'+esc(x.name)+'">').join('')+ROLES.map(x=>'<option value="'+esc(x)+'">').join('')+'</datalist>';
+ if(def.k==='risks') b += '<p class="lead mt" style="font-size:15px">Оценка риска это вероятность, умноженная на влияние. 15 и выше это высокий риск.</p>';
+ if(def.k==='longlead') b += '<p class="lead mt" style="font-size:15px">Ожидаемая дата на объекте считается сама: дата заказа плюс срок изготовления.</p>';
+ const isNew = !p.reg[def.k].some(x=>x.id===r.id);
+ if(!isNew) b += '<div class="btns">'+(r.status===ST_CLOSED?'<button class="btn sec" data-a="recReopen">Открыть снова</button>':'<button class="btn gr" data-a="recClose">Закрыть запись</button>')+'</div>';
+ return b;
+}
+function readForm(def,r){
+ const g = id => document.getElementById('e-'+id);
+ def.f.concat([['owner','','person'],['due','','date']]).forEach(f=>{
+  const el = g(f[0]); if(!el) return;
+  r[f[0]] = f[2]==='n15' ? num(el.dataset.val)||'' : (f[2]==='num'||f[2]==='money') ? (el.value.trim()===''?'':num(el.value)) : el.value.trim();
+ });
+}
+function newRec(p,def,data){
+ const n = (p.seq[def.k]||0)+1;
+ const r = Object.assign({id:uid(),no:def.c+'-'+pad(n,3),date:today(),owner:person(p,def.lead==='Закупки'||def.lead==='Вся команда'?'Руководитель проекта':def.lead),due:def.due?addDays(today(),def.due):'',status:ST_OPEN},data||{});
+ def.f.forEach(f=>{ if(r[f[0]]===undefined) r[f[0]] = f[2].startsWith('sel:')?f[2].slice(4).split('|')[0]: f[2]==='n15'?3:''; });
+ if(def.k==='claims' && !r.aware) r.aware = today();
+ if(def.k==='letters' && !data) r.due = addDays(today(),7);
+ return r;
+}
+function pushRec(p,def,r){ p.seq[def.k]=(p.seq[def.k]||0)+1; p.reg[def.k].push(r); }
+function openRec(p,k,id){
+ const def = REGK[k];
+ let r = id ? p.reg[k].find(x=>x.id===id) : newRec(p,def);
+ if(!r) return;
+ const isNew = !id;
+ sheet(isNew?def.one+' '+r.no:r.no, recForm(p,def,r), ()=>{
+  readForm(def,r);
+  if(isNew) pushRec(p,def,r);
+  save(); closeSheet(); rerender(); toast(isNew?'Запись '+r.no+' добавлена':'Сохранено');
+ }, isNew?'Добавить':'Готово');
+ window._rec = {p,def,r,isNew};
+}
+
+/* ---------- Контрольная точка ---------- */
+function gate(p,si,v){
+ const s = STAGES[si], it = stageItems(p,si), c = p.st[s.id].c;
+ const open = it.filter(x=>!c[x.k]);
+ const lbl = {go:'Идём дальше',rework:'Дорабатываем',stop:'Останавливаем'}[v];
+ const info = {go:'Чек-лист выполнен, открытые пункты переводятся в риски с владельцем и сроком.',rework:'Есть пробелы, которые нельзя переносить. Назначаем срок и повторную проверку.',stop:'Цель или экономика проекта больше не сходятся. Проект закрываем по чек-листу этапа 7.'}[v];
+ let b = '<p class="lead" style="margin-top:4px">'+info+'</p><div class="group">'+calc('Решение принимает',esc(person(p,'Владелец')))+'<label class="fld"><span>Дата решения</span><input type="date" id="g-date" value="'+today()+'"></label>';
+ if(v==='rework') b += '<label class="fld"><span>Повторная проверка</span><input type="date" id="g-re" value="'+addDays(today(),14)+'"></label>';
+ b += '<label class="fld"><span>Комментарий</span><textarea id="g-note" rows="3"></textarea></label></div>';
+ if(v==='go' && open.length) b += '<div class="note warn mt">Не выполнено пунктов: '+open.length+'. Они станут рисками в реестре с владельцем и сроком 14 дней.</div>';
+ sheet(lbl, b, ()=>{
+  const g = {v,date:$('#g-date').value||today(),note:$('#g-note').value.trim(),by:person(p,'Владелец')};
+  if(v==='rework') g.re = $('#g-re').value;
+  if(v==='go' && open.length){
+   const def = REGK.risks;
+   open.forEach(x=>{ const r=newRec(p,def,{text:'Не закрыт пункт этапа '+s.n+': '+x.t,measure:'Закрыть пункт',p:3,i:3}); pushRec(p,def,r); });
+   g.risks = open.length;
+  }
+  p.st[s.id].g.push(g);
+  const dd = REGK.decisions; pushRec(p,dd,newRec(p,dd,{text:'Контрольная точка этапа '+s.n+' «'+s.t+'»: '+lbl.toLowerCase()+(g.note?'. '+g.note:''),by:g.by,basis:'Чек-лист выхода: выполнено '+(it.length-open.length)+' из '+it.length,date:g.date,status:ST_CLOSED,closed:g.date}));
+  save(); closeSheet();
+  if(v==='go' && si<STAGES.length-1) go('p-'+p.id+'-st-'+(si+1)); else if(v==='stop') go('p-'+p.id+'-st-'+(STAGES.length-1)); else rerender();
+  toast('Решение записано');
+ },'Записать');
+}
+
+/* ---------- Файлы ---------- */
+let DL = null;
+try { if(window.claude && typeof window.claude.use==='function') window.claude.use('downloads').then(d=>{DL=d;}).catch(()=>{}); } catch(e) {}
+const safeName = s => String(s).replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim().slice(0,60) || 'проект';
+function saveFile(name,data,mime){
+ if(DL){
+  DL.save({filename:name,data}).then(()=>toast('Файл сохранён')).catch(e=>{ const c=e&&e.code; if(c==='declined') toast('Сохранение отменено'); else if(c==='rate_limited') toast('Подождите немного и попробуйте снова'); else fallbackSave(name,data,mime); });
+  return;
+ }
+ fallbackSave(name,data,mime);
+}
+function fallbackSave(name,data,mime){
+ try {
+  const url = URL.createObjectURL(new Blob([data],{type:mime||'application/octet-stream'}));
+  const a = document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),4000); toast('Файл сохранён');
+ } catch(e) { toast('Не получилось сохранить файл. Скопируйте текст'); }
+}
+function exportProj(list,name){
+ const data = JSON.stringify({app:'Fitova',ver:VER,saved:today(),projects:list},null,1);
+ S.lastExport = today(); save();
+ saveFile(name+'.json',data,'application/json');
+}
+function icsText(list){
+ const st = d => d.replace(/-/g,'');
+ const escI = s => String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,' ');
+ const now = new Date(), stamp = now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+'00Z';
+ const L = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fitova//RU','CALSCALE:GREGORIAN'];
+ list.forEach((x,i)=>{ L.push('BEGIN:VEVENT','UID:fitova-'+st(x.d)+'-'+i+'-'+Math.abs(hash(x.t)),'DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+st(x.d),'DTEND;VALUE=DATE:'+st(addDays(x.d,1)),'SUMMARY:'+escI(x.p.name+'. '+x.t),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+escI(x.t),'TRIGGER:-P7D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+escI(x.t),'TRIGGER:-P1D','END:VALARM','END:VEVENT'); });
+ L.push('END:VCALENDAR');
+ return L.join('\r\n');
+}
+function hash(s){ let h=0; for(const c of String(s)) h=(h*31+c.charCodeAt(0))|0; return h; }
+function importData(text){
+ let o; try { o = JSON.parse(text); } catch(e) { toast('Это не файл проекта'); return; }
+ const list = Array.isArray(o.projects) ? o.projects : (o.project ? [o.project] : (o.pass ? [o] : null));
+ if(!list || !list.length || !list.every(x=>x && x.pass)){ toast('В файле нет проектов'); return; }
+ const clash = list.filter(x=>S.projects.some(y=>y.id===x.id));
+ const done = mode => {
+  list.forEach(x=>{
+   fix(x);
+   const i = S.projects.findIndex(y=>y.id===x.id);
+   if(i>=0 && mode==='replace') S.projects[i]=x;
+   else { if(i>=0) { x.id=uid(); x.name=x.name+' (копия)'; } S.projects.push(x); }
+  });
+  save(); closeSheet(); toast('Загружено проектов: '+list.length);
+  go(list.length===1?'p-'+list[0].id:'');
+ };
+ if(!clash.length){ done('add'); return; }
+ window._imp = done;
+ sheet('Загрузка','<p class="lead" style="margin-top:6px">Такой проект уже есть: '+clash.map(x=>'«'+esc(x.name)+'»').join(', ')+'. Что сделать?</p><div class="btns"><button class="btn" data-a="impReplace">Заменить данными из файла</button><button class="btn sec" data-a="impCopy">Добавить копией</button></div>');
+}
+
+/* ---------- Пример ---------- */
+function demo(){
+ const t = today();
+ const p = blankProject({name:'Пример. Офис на 120 мест',type:'Офис'});
+ Object.assign(p.pass,{goal:'Офис на 120 рабочих мест к переезду команды',success:'Сдача в срок, бюджет без превышения, разрешение на эксплуатацию, довольны 80% сотрудников',scope:'Отделка двух этажей, инженерные сети, мебель, ИТ',out:'Фасад и общие зоны здания',budget:48000000,resP:8,contracts:39500000,paid:12000000,limit:300000,start:addDays(t,-100),end:addDays(t,170),wm:12,constraints:'Шумные работы только с 19:00 до 7:00 и в выходные',assume:'Существующая вентиляция выдержит нагрузку, проверим до конца проектирования',form:'FIDIC Red 2017',apprDate:addDays(t,-94)});
+ const nm = {'Владелец':'Иван Петров','Спонсор':'Мария Орлова','Руководитель проекта':'Анна Смирнова','Проектировщик':'Олег Волков','Технадзор':'Сергей Котов','Сметчик':'Елена Белова','Подрядчик':'Павел Зайцев','Юрист':'Ольга Никитина'};
+ const org = {'Проектировщик':'Бюро «Линия»','Подрядчик':'Компания «Пример Строй»','Технадзор':'Бюро «Контроль»'};
+ p.pass.team.forEach(x=>{ x.name=nm[x.role]||''; x.org=org[x.role]||''; });
+ const c0 = p.st.s01.c; stageItems(p,0).forEach((x,i)=>{ c0[x.k]=addDays(t,-60+i); });
+ p.st.s01.g.push({v:'go',date:addDays(t,-40),note:'Задание утверждено',by:'Иван Петров'});
+ const c1 = p.st.s23.c; stageItems(p,1).slice(0,9).forEach((x,i)=>{ c1[x.k]=addDays(t,-30+i*3); });
+ const add = (k,d) => { const r=newRec(p,REGK[k],d); pushRec(p,REGK[k],r); return r; };
+ add('decisions',{text:'Контрольная точка этапа 0–1: идём дальше',by:'Иван Петров',basis:'Чек-лист выполнен',date:addDays(t,-40),status:ST_CLOSED,closed:addDays(t,-40)});
+ add('risks',{text:'Задержка поставки вентиляционного оборудования из-за рубежа',p:4,i:4,resp:'Снизить',measure:'Заказать до конца проектирования, искать замену',due:addDays(t,10)});
+ add('risks',{text:'Управляющая компания не согласует ночные работы',p:3,i:4,resp:'Снизить',measure:'Подать график работ заранее',due:addDays(t,5)});
+ add('risks',{text:'Рост цен на отделочные материалы',p:3,i:3,resp:'Принять',measure:'Держать резерв',due:addDays(t,20)});
+ add('changes',{text:'Дополнительная переговорная на 3 этаже',cost:450000,days:5,state:'Ожидается',due:addDays(t,6)});
+ add('changes',{text:'Замена напольного покрытия по просьбе владельца',cost:180000,days:0,state:'Утверждено',by:'Анна Смирнова',order:'РИ-01'});
+ add('rfi',{text:'Высота подвесного потолка в зоне кухни',to:'Олег Волков',due:addDays(t,-2)});
+ add('approvals',{text:'Образец ковровой плитки',kind:'Образец',ver:'2',dec:'На рассмотрении',due:addDays(t,3)});
+ add('longlead',{text:'Приточная установка',sup:'Поставщик Б',ord:addDays(t,-20),weeks:16,plan:addDays(t,95)});
+ add('permits',{text:'Согласование проекта отделки',org:'Управляющая компания',sub:addDays(t,-10),state:'Подано',due:addDays(t,20)});
+ add('claims',{text:'Задержка выдачи доступа на этаж со стороны здания',aware:addDays(t,-20),clause:'2.1',sum:250000,days:7,side:'Подрядчик'});
+ p.lag = 3;
+ S.projects.push(p); save(); go('p-'+p.id);
+}
+
+/* ---------- События ---------- */
+function setK(p,k,v){ const ks=k.split('.'); let o=p; for(let i=0;i<ks.length-1;i++){ o=o[ks[i]]; if(o==null) return; } o[ks[ks.length-1]]=v; }
+document.addEventListener('input',e=>{
+ const el = e.target, p = P();
+ if(el.id==='out') return;
+ if(p && el.dataset.k){ setK(p,el.dataset.k, el.dataset.n ? (el.value.trim()===''?'':num(el.value)) : el.value); save(); }
+});
+document.addEventListener('change',e=>{
+ const el = e.target, p = P();
+ if(!p) return;
+ if(el.dataset.fact){ const r=p.reg.claims.find(x=>x.id===el.dataset.fact); if(r){ r.act=r.act||{}; r.act[el.dataset.step]=el.value; if(el.value) r.lastAct=today(); save(); setTimeout(rerender,0); } return; }
+ if(el.dataset.k && el.id!=='out') setTimeout(rerender,0);
+});
+document.addEventListener('click',e=>{
+ const t = e.target.closest('[data-a],[data-go],[data-seg],[data-chk],[data-gate],[data-att],[data-adone],[data-tsc],[data-pick],[data-notice]');
+ if(!t) return;
+ const p = P(), a = t.dataset.a;
+ if(t.dataset.go!==undefined){ go(t.dataset.go); return; }
+ if(t.dataset.notice && p){ p.notice.claim = t.dataset.notice; save(); return; }
+ if(t.dataset.pick){ const box=document.getElementById(t.dataset.pick); box.dataset.val=t.dataset.v; box.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===t)); return; }
+ if(t.dataset.seg){
+  if(t.dataset.seg==='_filter'){ regFilter = t.dataset.v==='Открытые'?'open':'all'; rerender(); return; }
+  if(p){ setK(p,t.dataset.seg,t.dataset.v); save(); rerender(); }
+  return;
+ }
+ if(t.dataset.chk && p){ const s=STAGES[+t.dataset.chk], c=p.st[s.id].c, k=t.dataset.ik; if(c[k]) delete c[k]; else c[k]=today(); save(); rerender(); return; }
+ if(t.dataset.gate && p){ gate(p,+t.dataset.si,t.dataset.gate); return; }
+ if(t.dataset.att && p){ const d=draft(p), n=t.dataset.att, i=d.att.indexOf(n); if(i>=0) d.att.splice(i,1); else d.att.push(n); save(); rerender(); return; }
+ if(t.dataset.adone && p){ const d=draft(p); d.done[t.dataset.adone]=!d.done[t.dataset.adone]; save(); rerender(); return; }
+ if(t.dataset.tsc && p){ const [i,j]=t.dataset.tsc.split('-').map(Number); p.tender.sc[i][j]=+t.dataset.v; save(); rerender(); return; }
+ switch(a){
+  case 'new': {
+   const b = '<div class="group"><label class="fld"><span>Название</span><input type="text" id="n-name" placeholder="Например, офис на втором этаже"></label></div><h2>Тип проекта</h2><div class="group" style="padding:12px"><div class="seg" id="n-type" data-val="Офис">'+TYPES.map(x=>'<button type="button" data-pick="n-type" data-v="'+esc(x)+'" class="'+(x==='Офис'?'on':'')+'">'+esc(x)+'</button>').join('')+'</div></div><div class="group mt"><label class="fld"><span>Старт</span><input type="date" id="n-start" value="'+today()+'"></label><label class="fld"><span>Сдача объекта</span><input type="date" id="n-end" value="'+addMonths(today(),6)+'"></label><label class="fld"><span>Бюджет</span><input type="text" inputmode="decimal" id="n-budget" placeholder="0"></label></div><p class="lead mt" style="font-size:15px">Остальное можно заполнить потом в паспорте.</p>';
+   sheet('Новый проект',b,()=>{
+    const p2 = blankProject({name:$('#n-name').value.trim()||'Новый проект',type:$('#n-type').dataset.val});
+    p2.pass.start=$('#n-start').value||today(); p2.pass.end=$('#n-end').value||addMonths(today(),6); p2.pass.budget=num($('#n-budget').value);
+    S.projects.push(p2); save(); closeSheet(); go('p-'+p2.id);
+   },'Создать');
+   setTimeout(()=>{ const n=$('#n-name'); if(n) n.focus(); },80);
+   break; }
+  case 'demo': demo(); break;
+  case 'import': $('#file').value=''; $('#file').click(); break;
+  case 'exportAll': exportProj(S.projects,'Fitova все проекты '+today()); break;
+  case 'exportOne': exportProj([p],'Fitova '+safeName(p.name)+' '+today()); break;
+  case 'ics': { const l=deadlines(p).filter(x=>x.d>=today()); if(!l.length){ toast('Будущих сроков нет'); break; } saveFile('Fitova сроки '+safeName(p.name)+'.ics',icsText(l),'text/calendar'); break; }
+  case 'delProj': sheet('Удалить проект','<p class="lead" style="margin-top:6px">Проект «'+esc(p.name)+'» будет удалён с этого устройства. Вернуть его можно только из сохранённого файла.</p><div class="btns"><button class="btn sec" data-a="exportOne">Сначала сохранить в файл</button><button class="btn rd" data-a="delYes">Удалить</button></div>'); break;
+  case 'delYes': S.projects = S.projects.filter(x=>x.id!==p.id); save(); closeSheet(); go(''); toast('Проект удалён'); break;
+  case 'impReplace': window._imp && window._imp('replace'); break;
+  case 'impCopy': window._imp && window._imp('copy'); break;
+  case 'addRole': p.pass.team.push({role:'Участник',name:'',org:'',contact:''}); save(); rerender(); break;
+  case 'addRec': openRec(p,t.dataset.k); break;
+  case 'editRec': openRec(p,t.dataset.k,t.dataset.id); break;
+  case 'recClose': case 'recReopen': { const x=window._rec; if(!x) break; readForm(x.def,x.r); x.r.status = a==='recClose'?ST_CLOSED:ST_OPEN; x.r.closed = a==='recClose'?today():''; save(); closeSheet(); rerender(); toast(a==='recClose'?'Запись закрыта':'Запись открыта'); break; }
+  case 'reopen': { const r=p.reg.claims.find(x=>x.id===t.dataset.id); if(r){ r.status=ST_OPEN; r.closed=''; save(); rerender(); } break; }
+  case 'sheetClose': closeSheet(); break;
+  case 'sheetOk': sheetSave && sheetSave(); break;
+  case 'copy': { const o=$('#out'); const txt=o.value; (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast('Скопировано')).catch(()=>{ o.focus(); o.select(); try{ document.execCommand('copy'); toast('Скопировано'); }catch(e){ toast('Выделено. Скопируйте вручную'); } }); break; }
+  case 'saveOut': saveFile('Fitova '+safeName(t.dataset.n)+' '+safeName(p?p.name:'')+' '+today()+'.txt',$('#out').value,'text/plain'); break;
+  case 'addAct': draft(p).acts.push({id:uid(),t:'',who:'',due:addDays(draft(p).date||today(),7),done:false}); save(); rerender(); break;
+  case 'closeMeet': {
+   const d = draft(p); const text = $('#out').value;
+   const acts = d.acts.filter(x=>x.t.trim());
+   p.meet.forEach(m=>(m.acts||[]).forEach(x=>{ if(d.done[x.id]) x.done=true; }));
+   p.meet.push({no:p.meet.length+1,date:d.date||today(),att:d.att.slice(),acts:acts.map(x=>Object.assign({},x,{id:x.id||uid()})),text});
+   p.md = null; save(); rerender(); window.scrollTo(0,0); toast('Протокол сохранён');
+   break; }
+  case 'showMeet': { const m=p.meet.find(x=>x.no==t.dataset.no); if(m) sheet('Протокол № '+m.no,'<textarea class="out" id="out" readonly>'+esc(m.text)+'</textarea><div class="btns two"><button class="btn" data-a="copy">Скопировать</button><button class="btn sec" data-a="saveOut" data-n="Протокол '+m.no+'">Сохранить файл</button></div>'); break; }
+ }
+});
+document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
+$('#file').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>importData(String(rd.result)); rd.onerror=()=>toast('Не получилось прочитать файл'); rd.readAsText(f); e.target.value=''; });
+window.addEventListener('hashchange',()=>{ closeSheet(); render(); window.scrollTo(0,0); });
+render();
+}
+</script>
+</body>
+</html>
