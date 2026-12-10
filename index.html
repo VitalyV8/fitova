@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f2f2f7">
 <title>Fitova</title>
-<meta name="claude:search" content="Fitova: a full screen project management app for construction and fit-out projects, in English and Russian, styled like a Mac app. A project journey timeline, dashboard, WBS plan with Gantt and critical path, budget lines, registers, FIDIC deadlines, a documents hub that indexes letters, RFIs and submittals, contract analysis, programme import from Primavera and MS Project, floor plans with snag pins, and a built in AI assistant.">
+<meta name="claude:search" content="Fitova: a full screen project management app for construction and fit-out projects, in English and Russian, styled like a Mac app. A project journey timeline, dashboard, WBS plan with Gantt and critical path, budget lines, registers, contract deadlines for FIDIC, NEC, JCT or any contract, a documents hub that indexes letters, RFIs and submittals, contract analysis, programme import from Primavera and MS Project, floor plans with snag pins, and a built in AI assistant.">
 <style>
 /*
 VOICE: спокойное рабочее приложение macOS, как Заметки и Настройки, крупно и без лишнего
@@ -379,6 +379,81 @@ body.aion #ai{display:flex;flex-direction:column;background:var(--bg)}
 @media (max-width:600px){.qk button:not(.ok){display:none}}
 .cfoot{padding:10px 0 0}
 .toast .tu{margin-left:14px;background:none;border:0;color:#64d2ff;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;padding:4px 2px}
+/* 2.3 путь проекта дорожками */
+.jx{--lw:226px;padding-bottom:12px}
+.c1{--c:#1d4f91}.c2{--c:#13897a}.c3{--c:#d2691e}.c4{--c:#6e6e73}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .c1{--c:#5b8fd9}:root:not([data-theme=light]) .c4{--c:#98989f}}
+:root[data-theme=dark] .c1{--c:#5b8fd9}:root[data-theme=dark] .c4{--c:#98989f}
+.jxw{margin:0 -6px;padding:0 6px}
+.jxg{position:relative}
+.jxhd,.jxr,.jxaxr{display:grid;grid-template-columns:var(--lw) minmax(0,1fr);column-gap:12px;align-items:center}
+.jxhd{height:36px}
+.jxhd .jxt,.jxaxr .jxax{position:relative;height:100%}
+.jxbr{position:absolute;bottom:4px;height:8px;border:1.5px solid var(--sub);border-bottom:0;border-radius:2px 2px 0 0}
+.jxbr span{position:absolute;bottom:9px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:600;color:var(--ink);background:var(--card);padding:0 8px;line-height:1.3}
+.jxbody{position:relative;z-index:1}
+.jxr{min-height:46px;color:inherit;text-decoration:none;border-radius:10px;position:relative}
+.jxr:hover{background:var(--fill2)}
+.jxl{display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;padding:5px 0 5px 8px;line-height:1.22}
+.jxl b{display:flex;align-items:center;gap:8px;min-width:0;font-size:13.5px;font-weight:600;white-space:nowrap}
+.jxl b span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.jxl b i{flex:none;width:18px;height:18px;border-radius:50%;display:inline-grid;place-items:center;font-style:normal}
+.jxl .ok{background:var(--greenb);color:#fff}
+.jxl .ok .i{width:11px;height:11px;stroke-width:3}
+.jxl .dot{border:2px solid var(--blueb);background:radial-gradient(circle,var(--blueb) 0 3px,transparent 3.5px)}
+.jxl .num{background:var(--fill);color:var(--sub);font-size:9.5px;font-weight:700;letter-spacing:-.2px}
+.jxl .num .i{width:11px;height:11px}
+.jxl small{font-size:11.5px;color:var(--ter);padding-left:26px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jxl small em{font-style:normal;font-weight:600;color:var(--c)}
+.jxr.on .jxl b{color:var(--blue)}
+.jxt{position:relative;height:46px;min-width:0}
+.jxb{position:absolute;top:11px;height:24px;min-width:4px;border-radius:4px;background:var(--c);color:#fff;font-style:normal;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap}
+.jxb .in{padding:0 7px;overflow:hidden}
+.jxb.nolab .in{visibility:hidden}
+.jxb.cur{background:linear-gradient(90deg,var(--c) var(--pg,0%),color-mix(in srgb,var(--c) 58%,var(--card)) var(--pg,0%))}
+.jxb.cur .in{text-shadow:0 1px 2px rgba(0,0,0,.28)}
+.jxb.plan,.jxlg .sw.plan{background:color-mix(in srgb,var(--c) 20%,var(--card));color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+.jxb.dp,.jxlg .sw.dp{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,var(--card)) 0 4px,var(--card) 4px 8px);color:var(--ink);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 50%,transparent)}
+.jxb.clip{border-radius:4px 0 0 4px;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 26px),transparent)}
+.jxb.clip .in{margin-right:14px}
+.jxb.late,.jxlg .sw.late{background:repeating-linear-gradient(135deg,var(--redb) 0 4px,color-mix(in srgb,var(--redb) 28%,var(--card)) 4px 8px)}
+.jxb.claim,.jxlg .sw.claim{background:repeating-linear-gradient(135deg,var(--c) 0 4px,color-mix(in srgb,var(--c) 22%,var(--card)) 4px 8px)}
+.jxm{position:absolute;top:17px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);border-radius:2px;background:var(--card);border:2px solid var(--ink);z-index:1}
+.jxa{position:absolute;top:50%;transform:translateY(-50%);font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jxa .cr{font-weight:600}
+.jxov{position:absolute;top:0;bottom:0;left:calc(var(--lw) + 12px);right:0;pointer-events:none}
+.jxov>i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+.jxtop{z-index:3}
+.jxnow{position:absolute;top:-6px;bottom:-24px;width:2px;margin-left:-1px;background:color-mix(in srgb,var(--redb) 85%,transparent);border-radius:1px}
+.jxnow em{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;font-weight:700;line-height:1;color:#fff;background:var(--redb);border-radius:6px;padding:4px 7px;white-space:nowrap}
+.jxaxr{height:26px}
+.jxax{border-top:1px solid var(--sep)}
+.jxax span{position:absolute;top:7px;transform:translateX(-50%);font-size:11.5px;color:var(--ter);white-space:nowrap}
+.jxlg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub)}
+.jxlg span{display:inline-flex;align-items:center;gap:7px}
+.jxlg .sw{flex:none;width:18px;height:11px;border-radius:3px;background:var(--c)}
+@media (max-width:700px){.jx{--lw:136px}.jxw{overflow-x:auto;-webkit-overflow-scrolling:touch}.jxg{min-width:640px}.jxl{position:sticky;left:0;z-index:4;background:var(--card);padding-left:4px}.jxl b{font-size:12.5px;gap:6px;white-space:normal}.jxl b span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}.jxl small{padding-left:24px;font-size:11px}}
+/* 2.3 сроки по договору: редактор шагов */
+.btns.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cper{padding:2px 0}
+.cstep{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.cstep:last-child{border-bottom:0}
+.cs1{display:flex;gap:8px;align-items:center}
+.cs1 .csn{flex:1;min-width:0;font-family:inherit;font-size:16px;font-weight:600;border:0;background:var(--fill2);border-radius:9px;padding:8px 10px;color:var(--ink);min-height:38px}
+.csx{flex:none;width:34px;height:34px;border-radius:50%;border:0;background:var(--fill2);color:var(--sub);display:grid;place-items:center;cursor:pointer;padding:0}
+.csx:hover{background:color-mix(in srgb,var(--redb) 18%,transparent);color:var(--red)}
+.csx .i{width:15px;height:15px}
+.cs2{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:14px;color:var(--sub)}
+.cs2 input,.cs2 select{font-family:inherit;font-size:14px;color:var(--ink);background:var(--fill2);border:0;border-radius:8px;padding:6px 9px;min-height:34px;width:auto}
+.cs2 input[type=number]{width:76px}
+.cs2 select{max-width:min(100%,300px)}
+.cs2 .csc{width:96px}
+.csf{display:inline-flex;align-items:center;gap:6px;cursor:pointer;margin-left:4px}
+.csf input{min-height:0;width:16px;height:16px;padding:0}
+@media (max-width:600px){.btns.three{grid-template-columns:1fr}}
+/* 2.3 карточки обзора без пустот: колонки как у виджетов */
+.dash{display:block;columns:3 340px;column-gap:14px}
+.dash>*{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 14px;display:block;width:100%}
 </style>
 </head>
 <body>
@@ -387,7 +462,7 @@ body.aion #ai{display:flex;flex-direction:column;background:var(--bg)}
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script>
 {
-const VER = '2.2.0';
+const VER = '2.3.0';
 const KEY = 'playbook.v1';
 
 /* ---------- Язык ---------- */
@@ -404,7 +479,7 @@ const E = {
  type:{fitout:['Отделка (fit-out)','Fit-out'],office:['Офис','Office'],residence:['Частная резиденция','Private residence'],relocation:['Переезд компании','Company relocation'],newbuild:['Новое строительство','New build'],other:['Другое','Other']},
  role:{owner:['Владелец','Owner'],sponsor:['Спонсор','Sponsor'],pm:['Руководитель проекта','Project manager'],designer:['Проектировщик','Designer'],super:['Технадзор','Site supervisor'],qs:['Сметчик','Cost consultant'],contractor:['Подрядчик','Contractor'],legal:['Юрист','Legal counsel']},
  model:{sep:['Проектирование и строительство раздельно','Design, then build separately'],dnb:['Под ключ','Design and build']},
- form:{'FIDIC Red 2017':['FIDIC Red 2017','FIDIC Red 2017'],'FIDIC Yellow 2017':['FIDIC Yellow 2017','FIDIC Yellow 2017'],'FIDIC Red 1999':['FIDIC Red 1999','FIDIC Red 1999'],'FIDIC Yellow 1999':['FIDIC Yellow 1999','FIDIC Yellow 1999'],own:['Свой договор','Own contract form']},
+ form:{'FIDIC Red 2017':['FIDIC Red 2017','FIDIC Red 2017'],'FIDIC Yellow 2017':['FIDIC Yellow 2017','FIDIC Yellow 2017'],'FIDIC Red 1999':['FIDIC Red 1999','FIDIC Red 1999'],'FIDIC Yellow 1999':['FIDIC Yellow 1999','FIDIC Yellow 1999'],'FIDIC Silver 2017':['FIDIC Silver 2017','FIDIC Silver 2017'],'NEC4 ECC':['NEC4 ECC','NEC4 ECC'],'JCT SBC':['JCT Standard Building Contract','JCT Standard Building Contract'],'JCT DB':['JCT Design and Build','JCT Design and Build'],'AIA A201 2017':['AIA A201 2017','AIA A201 2017'],own:['Свой или особый договор','Own or bespoke contract']},
  status:{open:['Открыт','Open'],closed:['Закрыт','Closed']},
  rkind:{threat:['Угроза','Threat'],opp:['Возможность','Opportunity']},
  resp:{mitigate:['Снизить','Mitigate'],avoid:['Избежать','Avoid'],transfer:['Передать','Transfer'],accept:['Принять','Accept'],escalate:['Передать выше','Escalate'],exploit:['Использовать','Exploit'],enhance:['Усилить','Enhance'],share:['Разделить','Share']},
@@ -555,7 +630,7 @@ const REG = [
  {k:'letters',t:['Письма','Correspondence'],one:['Письмо','Letter'],c:'П',ce:'LTR',what:['Номер, дата, от кого, тема, нужен ли ответ и до какого числа','Number, date, from whom, subject, whether a reply is needed and by when'],lead:'pm',look:'day',due:7,col:'#8e8e93',
   f:[['text',['Тема','Subject'],'ta'],['from',['От кого','From'],'person'],['inno',['Входящий номер','Incoming ref'],'text'],['reply',['Нужен ответ','Reply needed'],'sel:yesno']]},
  {k:'claims',t:['Уведомления и претензии','Notices and claims'],one:['Претензия','Claim'],c:'УП',ce:'CLM',what:['Событие, дата, когда стало известно, договорные сроки, сумма и дни в споре','Event, date of awareness, contract deadlines, amount and days in dispute'],lead:'pm',look:'week',due:0,col:'#af52de',
-  f:[['text',['Событие','Event'],'ta'],['aware',['Когда стало известно','Date of awareness'],'date'],['clause',['Пункт договора (Sub-Clause)','Sub-Clause'],'text'],['sum',['Сумма в споре','Amount claimed'],'money'],['days',['Дни в споре','Days claimed'],'num'],['side',['Кто заявляет','Claimant'],'sel:side']]},
+  f:[['text',['Событие','Event'],'ta'],['aware',['Когда стало известно','Date of awareness'],'date'],['clause',['Пункт договора','Clause'],'text'],['sum',['Сумма в споре','Amount claimed'],'money'],['days',['Дни в споре','Days claimed'],'num'],['side',['Кто заявляет','Claimant'],'sel:side']]},
  {k:'defects',t:['Замечания и дефекты','Snags and defects'],one:['Замечание','Snag'],c:'Д',ce:'SNG',what:['Место на плане, фото, ответственный, срок, фото после исправления','Location on plan, photo, responsible, date, photo after fix'],lead:'super',look:'day',due:7,col:'#ff2d55',
   f:[['text',['Что не так','Description'],'ta'],['place',['Место на плане','Location'],'text'],['resp',['Ответственный','Responsible'],'person'],['photo',['Фото (где лежит)','Photo (where stored)'],'text']]},
  {k:'permits',t:['Разрешения и инспекции','Permits and inspections'],one:['Разрешение','Permit'],c:'Рз',ce:'PMT',what:['Орган, документ, дата подачи, статус, срок действия','Authority, document, submission date, status, validity'],lead:'pm',look:'week',due:30,col:'#007aff',
@@ -978,18 +1053,7 @@ const riskScore = r => num(r.p)*num(r.i);
 const riskCls = (s,r) => r&&r.kind==='opp' ? 'b' : s>=15?'r':s>=8?'o':'g';
 function stakeQuad(r){ const hp=num(r.pw)>=3, hi=num(r.in)>=3; return hp&&hi?L('Управлять плотно','Manage closely'): hp?L('Держать довольными','Keep satisfied'): hi?L('Держать в курсе','Keep informed'):L('Наблюдать','Monitor'); }
 const edition = p => /1999/.test(p.pass.form) ? 1999 : 2017;
-function fidicSteps(p,r){
- const list = edition(p)===1999 ? F99 : F17;
- const act = r.act||{}; const dl = {}; const out = [];
- list.forEach(s=>{
-  const base = s.from==='aware' ? r.aware : (act[s.from] || dl[s.from]);
-  const firm = s.from==='aware' ? !!r.aware : !!act[s.from];
-  const d = base ? addDays(base,s.d) : '';
-  dl[s.k] = d;
-  out.push(Object.assign({},s,{date:d,done:act[s.k]||'',firm}));
- });
- return out;
-}
+
 function nextStep(p,r){ if(r.status===CLOSED) return null; return fidicSteps(p,r).find(s=>!s.done && !s.eng) || null; }
 function recDue(p,def,r){
  if(def.k==='claims'){ const n=nextStep(p,r); return n?n.date:''; }
@@ -1015,7 +1079,7 @@ function deadlines(p){
   if(def.k==='claims'||noDue(def.k)) return;
   p.reg[def.k].forEach(r=>{ const d=recDue(p,def,r); if(r.status!==CLOSED && d && !(def.k==='longlead'&&r.fact)) out.push({d,t:noLbl(def,r)+': '+recTitle(r),h:H('-reg-'+def.k),p,q:'r:'+def.k+':'+r.id}); });
  });
- p.reg.claims.forEach(r=>{ if(r.status===CLOSED) return; fidicSteps(p,r).forEach(s=>{ if(!s.done && s.firm && !s.eng && s.date) out.push({d:s.date,t:'FIDIC '+r.no+': '+tx(s.t),h:H('-fidic'),p,f:1}); }); });
+ p.reg.claims.forEach(r=>{ if(r.status===CLOSED) return; fidicSteps(p,r).forEach(s=>{ if(!s.done && s.firm && !s.eng && s.date) out.push({d:s.date,t:noLbl(REGK.claims,r)+': '+tx(s.t),h:H('-fidic'),p,f:1}); }); });
  if(p.tasks.length){ const s=sched(p), now=today(); s.leaves.forEach(t=>{ if(num(t.pct)>=100) return; const r=s.T[t.id]; if(t.ms) out.push({d:r.ef,t:'◆ '+r.wbs+' '+(t.name||''),h:H('-plan'),p,task:t.id,q:'t:'+t.id}); else { if(num(t.pct)===0 && r.es>now) out.push({d:r.es,t:L('Начать: ','Start: ')+r.wbs+' '+(t.name||'')+(t.who?' ('+t.who+')':''),h:H('-plan'),p,task:t.id}); out.push({d:r.ef,t:L('Закончить: ','Finish: ')+r.wbs+' '+(t.name||'')+(t.who?' ('+t.who+')':''),h:H('-plan'),p,task:t.id,q:'t:'+t.id}); } }); }
  openActions(p).forEach(x=>{ if(x.due) out.push({d:x.due,t:L('Действие по протоколу № ','Action from minutes No. ')+x.m+': '+x.t+(x.who?' ('+x.who+')':''),h:H('-meet'),p,q:x.id?'m:'+x.m+':'+x.id:''}); });
  const cs = curStage(p);
@@ -1059,7 +1123,7 @@ function render(){
  }
  $('#app').innerHTML = h;
  $('#app').classList.toggle('wide',!!p && !R.sec);
- side(); renderAI(false); layout();
+ side(); renderAI(false); layout(); jxObs();
  if(act){ const e=document.getElementById(act); if(e && e.focus) e.focus({preventScroll:true}); }
 }
 function rerender(){ const y=window.scrollY; render(); window.scrollTo(0,y); }
@@ -1079,13 +1143,13 @@ function vAbout(){
  nav(L('Правила','Rules'),['',L('Проекты','Projects')]);
  const rules = [[['Один источник правды.','One source of truth.'],['Паспорт проекта и реестры. Письма, протоколы и отчёты ссылаются на них, а не пересказывают.','The charter and the registers. Letters, minutes and reports refer to them instead of retelling.']],[['Этап закрывается только по чек-листу выхода.','A stage closes only by its exit checklist.'],['Невыполненный пункт не прячется: он становится риском в реестре, у него есть владелец и срок.','An open item is never hidden. It becomes a risk with an owner and a date.']],[['У каждого пункта один владелец и одна дата.','Every item has one owner and one date.'],['«Все» и «скоро» не годятся.','"Everyone" and "soon" do not count.']],[['Всё письменно и с номером.','Everything in writing and numbered.'],['Решение, изменение, уведомление, согласование. Устная договорённость считается только после записи в протокол.','Decisions, changes, notices, approvals. A verbal agreement counts only once it is in the minutes.']],[['Деньги и сроки меняются только через изменение.','Money and time change only through a change.'],['Никаких «доделаем потом» без номера в реестре изменений.','No "we will fix it later" without a number in the change register.']],[['Отчёт владельцу помещается на один экран.','The owner report fits on one screen.'],['Статус, три главных риска, решения, которые нужны от него.','Status, top three risks, decisions needed from the owner.']]];
  const pr = [[['Целостный взгляд','Adopt a holistic view'],['Паспорт, этапы и реестры связаны: решение по этапу создаёт риски и запись в реестре решений.','Charter, stages and registers are linked. A stage decision creates risks and a decision record.']],[['Фокус на ценности','Focus on value'],['Ценность для владельца записана в паспорте и измеряется на закрытии.','Owner value is written in the charter and measured at closure.']],[['Качество встроено','Embed quality'],['Согласования, скрытые работы, замечания и дефекты с датами и ответственными.','Submittals, concealed works, snags and defects with dates and owners.']],[['Ответственное руководство','Lead accountably'],['У каждой записи один владелец и срок, решения владельца письменные и с датой.','Every record has one owner and a date, owner decisions are written and dated.']],[['Устойчивость','Integrate sustainability'],['Требования устойчивости в задании и в проекте, пункты в чек-листах.','Sustainability requirements in the brief and the design, items in the checklists.']],[['Сильная команда','Build empowered teams'],['Матрица RACI, лимиты решений руководителя проекта, план коммуникаций.','RACI matrix, project manager decision limits, communications plan.']]];
- const dm = [[['Управление','Governance'],['Паспорт, контрольные точки, решения, проблемы','Charter, stage gates, decisions, issues']],[['Содержание','Scope'],['Задание, что не входит, изменения, согласования, RFI','Brief, exclusions, changes, submittals, RFIs']],[['Сроки','Schedule'],['Вехи, отставание, SPI, долгие поставки, сроки FIDIC','Milestones, delay, SPI, long lead items, FIDIC deadlines']],[['Финансы','Finance'],['Бюджет, резерв, обязательства, прогноз, CPI и EAC','Budget, contingency, commitments, forecast, CPI and EAC']],[['Заинтересованные стороны','Stakeholders'],['Реестр сторон, план коммуникаций, отчёт, протокол','Stakeholder register, communications plan, report, minutes']],[['Ресурсы','Resources'],['Команда, RACI, тендер, закупки','Team, RACI, tender, procurement']],[['Риски','Risk'],['Угрозы и возможности, восемь ответов, претензии','Threats and opportunities, eight responses, claims']]];
+ const dm = [[['Управление','Governance'],['Паспорт, контрольные точки, решения, проблемы','Charter, stage gates, decisions, issues']],[['Содержание','Scope'],['Задание, что не входит, изменения, согласования, RFI','Brief, exclusions, changes, submittals, RFIs']],[['Сроки','Schedule'],['Вехи, отставание, SPI, долгие поставки, договорные сроки','Milestones, delay, SPI, long lead items, contract deadlines']],[['Финансы','Finance'],['Бюджет, резерв, обязательства, прогноз, CPI и EAC','Budget, contingency, commitments, forecast, CPI and EAC']],[['Заинтересованные стороны','Stakeholders'],['Реестр сторон, план коммуникаций, отчёт, протокол','Stakeholder register, communications plan, report, minutes']],[['Ресурсы','Resources'],['Команда, RACI, тендер, закупки','Team, RACI, tender, procurement']],[['Риски','Risk'],['Угрозы и возможности, восемь ответов, претензии','Threats and opportunities, eight responses, claims']]];
  const rhythm = [['day',['Обход объекта, ежедневный отчёт подрядчика, новые письма в реестр','Site walk, contractor daily report, new letters in the register']],['week',['Совещание по одной повестке, протокол в тот же день, отчёт владельцу','Meeting with one agenda, minutes the same day, owner report']],['biweek',['Разбор реестра рисков и долгих поставок','Risk and long lead items review']],['month',['Оценка выполнения, платёж, график, прогноз стоимости, CPI и SPI','Valuation, payment, programme, cost forecast, CPI and SPI']],['gate',['Проверка чек-листа выхода, уроки, решение владельца','Exit checklist review, lessons, owner decision']]];
  let h = '<h1>'+L('Правила и стандарты','Rules and standards')+'</h1><h2>'+L('Шесть правил плейбука','Six playbook rules')+'</h2><div class="group">'+rules.map((r,i)=>'<div class="row" style="cursor:default"><span class="ico" style="background:var(--blue)">'+(i+1)+'</span><span class="tx"><b>'+tx(r[0])+'</b><small>'+tx(r[1])+'</small></span></div>').join('')+'</div>';
  h += '<h2>'+L('Принципы PMBOK, 8-е издание, и где они в Fitova','PMBOK 8th edition principles and where they live in Fitova')+'</h2><div class="group">'+pr.map(r=>srow(tx(r[0]),tx(r[1]))).join('')+'</div>';
  h += '<h2>'+L('Семь доменов результативности','Seven performance domains')+'</h2><div class="group">'+dm.map(r=>srow(tx(r[0]),tx(r[1]))).join('')+'</div>';
  h += '<h2>'+L('Ритм управления','Management rhythm')+'</h2><div class="group">'+rhythm.map(r=>srow(el('freq',r[0]),tx(r[1]))).join('')+'</div>';
- h += '<h2>'+L('Источники','Sources')+'</h2><div class="note">'+L('PMI, PMBOK Guide, 8-е издание (2025): шесть принципов и семь доменов, практики PMP: журнал проблем, реестр сторон, освоенный объём. RIBA Plan of Work: этапы и контрольные точки. FIDIC 1999 и 2017: сроки уведомлений и претензий. Плейбук не заменяет договор и местные нормы.','PMI PMBOK Guide 8th edition (2025): six principles and seven domains, PMP practices: issue log, stakeholder register, earned value. RIBA Plan of Work: stages and gates. FIDIC 1999 and 2017: notice and claim periods. The playbook does not replace the contract or local regulations.')+'</div>';
+ h += '<h2>'+L('Источники','Sources')+'</h2><div class="note">'+L('PMI, PMBOK Guide, 8-е издание (2025): шесть принципов и семь доменов, практики PMP: журнал проблем, реестр сторон, освоенный объём. RIBA Plan of Work: этапы и контрольные точки. Формы договоров FIDIC 1999 и 2017, NEC4, JCT, AIA A201 или свой договор: порядок и сроки уведомлений и претензий настраиваются. Плейбук не заменяет договор и местные нормы.','PMI PMBOK Guide 8th edition (2025): six principles and seven domains, PMP practices: issue log, stakeholder register, earned value. RIBA Plan of Work: stages and gates. Contract forms FIDIC 1999 and 2017, NEC4, JCT, AIA A201 or your own contract: the notice and claim procedure and periods are adjustable. The playbook does not replace the contract or local regulations.')+'</div>';
  h += '<p class="foot">Fitova, '+L('версия ','version ')+VER+'</p>';
  return h;
 }
@@ -1119,7 +1183,7 @@ function vPass(p){
  h += '<h2>'+L('Бюджет','Budget')+'</h2><div class="group">'+fld(p,'pass.budget',L('Бюджет','Budget'),'num')+fld(p,'pass.cur',L('Валюта','Currency'),'sel',{o:['AED','USD','EUR','GBP','SAR','₽'].map(x=>[x,x])})+fld(p,'pass.resP',L('Резерв на непредвиденное, %','Contingency, %'),'num',{hint:L('Обычно от 5 до 10%','Usually 5 to 10%')})+fld(p,'pass.contracts',L('Подписанные договоры, сумма','Signed contracts, total'),'num')+fld(p,'pass.paid',L('Оплачено','Paid to date'),'num')+fld(p,'pass.limit',L('Лимит решений руководителя проекта','Project manager approval limit'),'num',{hint:L('Изменения дороже требуют решения владельца','Changes above it need the owner decision')})+'</div>';
  h += '<h2>'+L('Четыре цифры, считаются сами','Four figures, calculated')+'</h2><div class="group">'+calc(L('Бюджет','Budget'),money(m.budget,p),L('Резерв ','Contingency ')+money(m.reserve,p)+L(', остаток резерва ',', remaining ')+money(m.resLeft,p))+calc(L('Обязательства','Commitments'),money(m.commit,p),L('Договоры плюс утверждённые изменения','Contracts plus approved changes'))+calc(L('Оплачено','Paid'),money(m.paid,p))+calc(L('Прогноз итоговой стоимости','Forecast final cost'),'<span style="color:'+(m.over?'var(--red)':'inherit')+'">'+money(m.forecast,p)+'</span>',L('Обязательства, ожидаемые и спорные изменения, открытые претензии','Commitments, pending and disputed changes, open claims')+(m.over?L('. Прогноз выше бюджета','. Forecast is above budget'):''))+'</div>';
  h += '<h2>'+L('Ограничения и допущения','Constraints and assumptions')+'</h2><div class="group">'+fld(p,'pass.constraints',L('Ограничения','Constraints'),'ta',{ph:L('Разрешения, часы работ, доступ на объект','Permits, working hours, site access')})+fld(p,'pass.assume',L('Допущения и дата проверки','Assumptions and when we check them'),'ta')+'</div>';
- h += '<h2>'+L('Модель контракта','Contract model')+'</h2><div class="group" style="padding:12px">'+seg('pass.model',P_.model,eopts('model'))+'<div style="height:10px"></div>'+seg('pass.form',P_.form,eopts('form'))+'</div><p class="lead" style="margin-top:8px;font-size:15px">'+L('От формы договора зависят сроки в календаре FIDIC.','The contract form sets the FIDIC calendar periods.')+'</p>';
+ h += '<h2>'+L('Модель контракта','Contract model')+'</h2><div class="group" style="padding:12px">'+seg('pass.model',P_.model,eopts('model'))+'</div><div class="group mt">'+fld(p,'pass.form',L('Форма договора','Contract form'),'sel',{o:eopts('form')})+'</div><p class="lead" style="margin-top:8px;font-size:15px">'+L('От формы договора зависят порядок и сроки уведомлений и претензий. Настроить их под ваш договор можно в разделе ','The contract form sets the notice and claim procedure and periods. Adjust them to your contract in ')+'<a href="#p-'+p.id+'-fidic">'+L('Сроки по договору','Contract deadlines')+'</a>.</p>';
  h += '<h2>'+L('Команда','Team')+'</h2><div class="group">'+P_.team.map((t,i)=>'<div class="fld"><span>'+(E.role[t.role]?esc(roleName(t.role)):'<input type="text" id="tm'+i+'r" data-k="pass.team.'+i+'.role" value="'+esc(t.role)+'" placeholder="'+L('Роль','Role')+'" style="margin-bottom:8px">')+'</span><input type="text" id="tm'+i+'n" data-k="pass.team.'+i+'.name" value="'+esc(t.name)+'" placeholder="'+L('Имя','Name')+'"><div style="height:8px"></div><input type="text" id="tm'+i+'o" data-k="pass.team.'+i+'.org" value="'+esc(t.org)+'" placeholder="'+L('Компания','Company')+'"><div style="height:8px"></div><input type="text" id="tm'+i+'c" data-k="pass.team.'+i+'.contact" value="'+esc(t.contact)+'" placeholder="'+L('Телефон или почта','Phone or email')+'"></div>').join('')+'</div>';
  h += '<div class="btns"><button class="btn sec" data-a="addRole">'+L('Добавить участника','Add team member')+'</button></div>';
  h += '<h2>'+L('Полномочия','Authority')+'</h2><div class="group">'+calc(roleName('owner'),esc(person(p,'owner')))+calc(roleName('sponsor'),esc(person(p,'sponsor')))+calc(roleName('pm'),esc(person(p,'pm')),L('Лимит решений без согласования: ','Approval limit without escalation: ')+money(P_.limit,p))+'</div>';
@@ -1186,7 +1250,7 @@ function vReg(p,k){
  else if(k!=='comms' && rf!=='all' && !noDue(k)) list.sort((a,b)=>{ const x = recDue(p,def,a)||'9999', y = recDue(p,def,b)||'9999'; return x<y?-1:x>y?1:0; });
  else if(k!=='comms') list.reverse();
  let h = '<h1>'+esc(tx(def.t))+'</h1><p class="lead">'+esc(tx(def.what))+'. '+L('Ведёт: ','Kept by: ')+esc(roleName(def.lead).toLowerCase())+'. '+L('Смотрим: ','Reviewed: ')+esc(el('freq',def.look).toLowerCase())+'.</p>';
- if(k==='claims') h += '<div class="note">'+L('Сроки каждой претензии считаются в разделе ','Deadlines for each claim are calculated in ')+'<a href="#p-'+p.id+'-fidic">'+L('Сроки FIDIC','FIDIC deadlines')+'</a>.</div><div style="height:12px"></div>';
+ if(k==='claims') h += '<div class="note">'+L('Сроки каждой претензии считаются в разделе ','Deadlines for each claim are calculated in ')+'<a href="#p-'+p.id+'-fidic">'+L('Сроки по договору','Contract deadlines')+'</a>.</div><div style="height:12px"></div>';
  if(k==='risks') h += '<div class="note">'+L('Риск может быть угрозой или возможностью. Ответы на угрозу: избежать, снизить, передать, принять, передать выше. На возможность: использовать, усилить, разделить, принять.','A risk can be a threat or an opportunity. Threat responses: avoid, mitigate, transfer, accept, escalate. Opportunity responses: exploit, enhance, share, accept.')+'</div><div style="height:12px"></div>';
  h += '<button class="btn" data-a="addRec" data-k="'+k+'">'+L('Добавить: ','Add ')+esc(/^[A-Z]{2,}/.test(tx(def.one))?tx(def.one):tx(def.one).toLowerCase())+'</button>';
  h += regKpis(p,def)+regBar(p,def);
@@ -1212,31 +1276,7 @@ function vReg(p,k){
  return h;
 }
 
-function vFidic(p){
- nav(L('Сроки FIDIC','FIDIC deadlines'),['p-'+p.id,L('Проект','Project')]);
- const ed = edition(p);
- let h = '<h1>'+L('Сроки FIDIC','FIDIC deadlines')+'</h1><p class="lead">'+L('Право на деньги и время теряется из-за пропущенного срока уведомления. Введите дату, когда узнали о событии, остальное посчитается само.','Rights to money and time are lost by missing a notice period. Enter the date you became aware of the event and the rest is calculated.')+'</p>';
- h += '<div class="note">'+L('Форма договора: ','Contract form: ')+'<b>'+esc(el('form',p.pass.form))+'</b>, '+L('сроки по изданию ','periods per the ')+ed+L('. ',' edition. ')+(p.pass.form==='own'?L('Для своего договора взяты сроки FIDIC 2017. ','For an own contract form the FIDIC 2017 periods are used. '):'')+L('Особые условия договора часто меняют сроки, сверяйте с вашим договором. ','Particular Conditions often change these periods, check your contract. ')+'<a href="#p-'+p.id+'-pass">'+L('Изменить форму','Change form')+'</a></div>';
- h += '<div class="btns"><button class="btn" data-a="addRec" data-k="claims">'+L('Новое событие','New event')+'</button></div>';
- const list = p.reg.claims.slice().reverse();
- if(!list.length) h += '<div class="group mt"><div class="empty">'+L('Событий пока нет. Когда что-то случилось, что может дать право на деньги или время, внесите это сразу.','No events yet. When something happens that may give a right to money or time, record it at once.')+'</div></div>';
- list.forEach(r=>{
-  const closed = r.status===CLOSED;
-  h += '<h3>'+esc(r.no)+'. '+esc(recTitle(r))+'</h3>';
-  h += '<p class="lead" style="margin-bottom:10px">'+L('Узнали ','Aware on ')+fd(r.aware)+(r.clause?' · Sub-Clause '+esc(r.clause):'')+(num(r.sum)?' · '+money(r.sum,p):'')+(num(r.days)?' · '+days(num(r.days)):'')+' · '+L('заявляет ','claimant ')+esc(el('side',r.side).toLowerCase())+'</p>';
-  if(closed){ h += '<div class="group"><div class="row" style="cursor:default"><span class="tx">'+L('Претензия закрыта','Claim closed')+'</span><button class="btn sec" style="width:auto;min-height:44px" data-a="reopen" data-id="'+r.id+'">'+L('Открыть','Reopen')+'</button></div></div>'; return; }
-  let shownIf = false;
-  h += '<div class="group">'+fidicSteps(p,r).map(s=>{
-   let pre = '';
-   if(s.ifno && !shownIf){ shownIf = true; pre = '<div class="step" style="padding-top:14px"><span class="tx"><small>'+L('Если согласия нет','If there is no agreement')+'</small></span></div>'; }
-   const di = s.done?{c:'g',t:L('сделано','done')}:dueInfo(s.date);
-   return pre+'<div class="step"><span class="dot '+(s.done?'g':di.c==='r'?'r':di.c==='o'?'o':s.firm?'b':'')+'"></span><span class="tx"><b>'+esc(tx(s.t))+'</b><small>'+s.d+L(' дней ',' days ')+esc(tx(s.fr))+(s.eng?L('. Срок инженера','. Engineer period'):'')+'</small><small>'+L('Срок: ','Due: ')+'<b style="color:var(--ink)">'+fd(s.date)+'</b>'+(s.firm?'':L(' (ориентир)',' (estimate)'))+' <span class="pill '+di.c+'">'+esc(di.t)+'</span></small><div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><small>'+L('Сделано:','Done on:')+'</small><input type="date" id="fd-'+r.id+'-'+s.k+'" data-fact="'+r.id+'" data-step="'+s.k+'" value="'+esc(s.done)+'"></div></span></div>';
-  }).join('')+'</div>';
-  h += '<div class="btns two"><button class="btn sec" data-a="editRec" data-k="claims" data-id="'+r.id+'">'+L('Изменить','Edit')+'</button><a class="btn sec" href="#p-'+p.id+'-tpl-notice" data-notice="'+r.id+'">'+L('Уведомление','Notice')+'</a></div>';
- });
- h += '<h2>'+L('Календарь','Calendar')+'</h2><div class="group">'+row('#p-'+p.id+'-file','#636366','',L('Сроки в календарь телефона','Deadlines to your phone calendar'),L('Файл с напоминаниями за неделю и за день','File with reminders a week and a day before'))+'</div>';
- return h;
-}
+
 
 /* ---------- Отчёт ---------- */
 function recentDone(p,n){
@@ -1287,7 +1327,7 @@ function reportText(p){
   (iss.length?L('Открытые проблемы:','Open issues:')+'\n'+li(iss.map(r=>({t:r.no+' '+recTitle(r)+' ('+el('impact',r.impact).toLowerCase()+')'})))+'\n\n':'')+
   (opps.length?L('Возможности:','Opportunities:')+'\n'+li(opps.map(r=>({t:r.no+' '+recTitle(r)})))+'\n\n':'')+
   L('Нужно решение владельца:','Owner decisions needed:')+'\n'+li(asks,5)+
-  (fid.length?'\n\n'+L('Договорные сроки FIDIC на 4 недели:','FIDIC contract deadlines, next 4 weeks:')+'\n'+fid.map(x=>'• '+fdn(x.d)+' '+x.t).join('\n'):'')+
+  (fid.length?'\n\n'+L('Договорные сроки на 4 недели:','Contract deadlines, next 4 weeks:')+'\n'+fid.map(x=>'• '+fdn(x.d)+' '+x.t).join('\n'):'')+
   '\n\n'+roleName('pm')+': '+person(p,'pm');
 }
 function vRep(p){
@@ -1380,22 +1420,7 @@ function passText(p){
  L('Допущения: ','Assumptions: ')+(P_.assume||'__')+'\n\n'+
  L('Утверждено: ','Approved: ')+person(p,'owner')+L('   подпись ________   дата ','   signature ________   date ')+fdn(P_.apprDate);
 }
-function noticeText(p){
- const r = p.reg.claims.find(x=>x.id===p.notice.claim);
- const D = new Date(), M=['January','February','March','April','May','June','July','August','September','October','November','December'];
- const dt = D.getDate()+' '+M[D.getMonth()]+' '+D.getFullYear();
- const ad = r&&pd(r.aware) ? pd(r.aware).getDate()+' '+M[pd(r.aware).getMonth()]+' '+pd(r.aware).getFullYear() : '__';
- const amt = r&&num(r.sum) ? Math.round(num(r.sum)).toLocaleString('en-US')+' '+(p.pass.cur||'') : '__';
- return 'Ref: '+(r?r.no:'__')+' · Date: '+dt+'\n'+
- 'To: '+p.notice.to+'\n'+
- 'Subject: Notice under Sub-Clause '+(r&&r.clause?r.clause:'__')+' : '+(r?recTitle(r):'__')+'\n\n'+
- '1. Event: '+(r?(r.text||'__')+'. We became aware of it on '+ad:'what happened, where, when we became aware of it')+'.\n'+
- '2. Contract basis: Sub-Clause(s) '+(r&&r.clause?r.clause:'__')+'.\n'+
- '3. Effect: on time '+(r&&num(r.days)?num(r.days):'__')+' days and on cost '+amt+' (estimate, to be detailed).\n'+
- '4. Action required: __ by __ (date).\n\n'+
- 'This notice is given without prejudice to our other rights under the Contract.\n'+
- 'Signed: '+person(p,'pm');
-}
+
 function raciText(p){ return L('Матрица ответственности (RACI). R исполняет, A отвечает и утверждает, C консультирует, I информируется.','Responsibility matrix (RACI). R responsible, A accountable, C consulted, I informed.')+'\n\n'+L('Решение или работа','Decision or task')+' | '+RACI_COLS.map(c=>roleName(c)+(person(p,c)!==roleName(c)?' ('+person(p,c)+')':'')).join(' | ')+'\n'+RACI_ROWS.map(r=>tx(r[0])+' | '+r[1].split('').join(' | ')).join('\n'); }
 function tenderCalc(p){ const T=p.tender; return T.names.map((n,j)=>T.w.reduce((a,w,i)=>a+num(w)*num(T.sc[i][j])/5,0)); }
 const bidder = n => L('Участник ','Bidder ')+n;
@@ -1408,8 +1433,8 @@ function vTpl(p,k){
  else if(k==='notice'){
   h='<h1>'+L('Уведомление по договору','Contract notice')+'</h1><p class="lead">'+L('Пишется на языке договора. Выберите событие из реестра претензий.','Written in the contract language. Choose an event from the claims register.')+'</p>';
   const cl = p.reg.claims;
-  h += '<div class="group">'+(cl.length?fld(p,'notice.claim',L('Событие','Event'),'sel',{o:[['',L('Не выбрано','Not selected')]].concat(cl.map(r=>[r.id,r.no+'. '+recTitle(r)]))}):'<div class="empty">'+L('Событий нет. Добавьте в ','No events. Add one in ')+'<a href="#p-'+p.id+'-fidic">'+L('Сроки FIDIC','FIDIC deadlines')+'</a></div>')+'</div>';
-  h += '<h2>'+L('Кому','To')+'</h2><div class="group" style="padding:12px">'+seg('notice.to',p.notice.to,[['the Engineer','the Engineer'],['the Contractor','the Contractor'],['the Employer','the Employer']])+'</div>';
+  h += '<div class="group">'+(cl.length?fld(p,'notice.claim',L('Событие','Event'),'sel',{o:[['',L('Не выбрано','Not selected')]].concat(cl.map(r=>[r.id,r.no+'. '+recTitle(r)]))}):'<div class="empty">'+L('Событий нет. Добавьте в ','No events. Add one in ')+'<a href="#p-'+p.id+'-fidic">'+L('Сроки по договору','Contract deadlines')+'</a></div>')+'</div>';
+  h += '<h2>'+L('Кому','To')+'</h2><div class="group" style="padding:12px">'+seg('notice.to',ctrTo(p),CFD(p).to.map(x=>[x,x]))+'</div>';
   txt=noticeText(p);
  }
  else if(k==='raci'){
@@ -1849,7 +1874,7 @@ function renderAI(full){
  const keep = $('#aiq') ? $('#aiq').value : '';
  let h = '<div class="aih"><span class="logo">'+ic('spark')+'</span><b>'+L('Помощник','Assistant')+'<small>'+(p?esc(p.name):L('Все проекты','All projects'))+'</small></b>'+(chat.length?'<button class="chip x" data-ai="clear">'+L('Новый чат','New chat')+'</button>':'')+'<button class="aix" data-ai="toggle" aria-label="'+L('Закрыть','Close')+'">'+ic('x')+'</button></div>';
  h += '<div class="aim" id="aim">';
- if(!chat.length) h += '<div class="aihello"><b>'+L('Чем помочь?','How can I help?')+'</b>'+(p?L('Вставьте письмо, протокол или счёт, перетащите файлы или задайте вопрос голосом. Я сам заведу задачи, риски, изменения, счета и сроки FIDIC, найду ответ в документах и договоре, напишу отчёт или ответ. Всё, что я сделал, отменяется одной кнопкой.','Paste a letter, minutes or an invoice, drop files or ask by voice. I create tasks, risks, changes, invoices and FIDIC deadlines myself, find answers in the documents and the contract, and write reports or replies. Everything I do can be undone with one button.'):L('Опишите новый проект своими словами, и я создам его с планом и бюджетом. Или спросите, что горит по всем проектам.','Describe a new project in your own words and I will create it with a plan and budget. Or ask what is urgent across projects.'))+'</div>';
+ if(!chat.length) h += '<div class="aihello"><b>'+L('Чем помочь?','How can I help?')+'</b>'+(p?L('Вставьте письмо, протокол или счёт, перетащите файлы или задайте вопрос голосом. Я сам заведу задачи, риски, изменения, счета и сроки по договору, найду ответ в документах и договоре, напишу отчёт или ответ. Всё, что я сделал, отменяется одной кнопкой.','Paste a letter, minutes or an invoice, drop files or ask by voice. I create tasks, risks, changes, invoices and contract deadlines myself, find answers in the documents and the contract, and write reports or replies. Everything I do can be undone with one button.'):L('Опишите новый проект своими словами, и я создам его с планом и бюджетом. Или спросите, что горит по всем проектам.','Describe a new project in your own words and I will create it with a plan and budget. Or ask what is urgent across projects.'))+'</div>';
  chat.forEach((m,i)=>{
   if(m.r==='u'){ h += '<div class="bub u">'+esc(m.t)+'</div>'; return; }
   h += '<div class="bub a" data-i="'+i+'">'+(m.t?fmtAI(m.t):'<span class="aihello">'+L('Думаю…','Thinking…')+'</span>');
@@ -1927,12 +1952,13 @@ function homeCtx(){
 }
 function buildPrompt(p,hist,q,files){
  const lang = EN() ? 'English' : 'Russian';
- let s = 'You are the AI assistant built into Fitova, a project management web app. The user is an owner side project manager in Dubai (fit-out, offices, residences, new build, FIDIC contracts) who wants to do the minimum by hand. Work like a senior PMP project manager (PMBOK 8th edition). Today is '+today()+'.\n';
+ let s = 'You are the AI assistant built into Fitova, a project management web app. The user is an owner side project manager in Dubai (fit-out, offices, residences, new build, FIDIC, NEC, JCT or bespoke contracts) who wants to do the minimum by hand. Work like a senior PMP project manager (PMBOK 8th edition). Today is '+today()+'.\n';
  s += 'Rules:\n- Reply in '+lang+' unless the user writes in another language. Be short and practical. Plain text, short paragraphs, simple "- " lists, **bold** is allowed. Never use semicolons. Never use long dashes or en dashes.\n';
  if(p){
-  s += '- Use the tools to change the project whenever the request or the document implies it: incoming letters go to letters, agreed actions to tasks or meeting actions, threats and opportunities to risks, things that already happened to issues, variations and instructions to changes, invoices to invoices, events that may give time or money under FIDIC to claims (with the date of awareness), questions to rfi, materials and shop drawings to approvals, snags to defects. Do not ask permission, do it, then list briefly what you did with record numbers. The user can undo all your actions with one button.\n';
+  s += '- Use the tools to change the project whenever the request or the document implies it: incoming letters go to letters, agreed actions to tasks or meeting actions, threats and opportunities to risks, things that already happened to issues, variations and instructions to changes, invoices to invoices, events that may give time or money under the contract to claims (with the date of awareness), questions to rfi, materials and shop drawings to approvals, snags to defects. Do not ask permission, do it, then list briefly what you did with record numbers. The user can undo all your actions with one button.\n';
   s += '- Do not duplicate records that already exist below. Update them instead. Never invent amounts, dates or names. Leave unknown fields out. The app fills default owners and due dates.\n- Write record texts in '+lang+', one or two sentences.\n- When asked to write a letter, report or reply, give the finished text ready to send.\n- For questions about the contract, drawings, RFIs, submittals, letters or other files use search_documents and read_document and quote the clause or document reference.\n- Dates are YYYY-MM-DD. Refer to tasks by WBS number and to records by their number.\n';
   s += 'Registers and their extra fields (every record also has text, owner, due):\n'+regSchema()+'\n';
+  s += ctrBrief(p)+'\n';
   s += '<project>\n'+capBytes(ctx(p),90000)+'\n</project>\n';
   const ds = docsOf(p.id).filter(d=>d.st==='ok');
   if(ds.length){ const by = {}; ds.forEach(d=>{ by[d.cat] = (by[d.cat]||0)+1; }); s += '<documents count="'+ds.length+'">\nBy type: '+Object.keys(by).map(k=>k+' '+by[k]).join(', ')+'\nLatest (id | type | ref | date | from | title | summary):\n'+capBytes(ds.slice(0,40).map(docBrief).join('\n'),24000)+'\n</documents>\n'; }
@@ -1990,7 +2016,8 @@ function projTools0(p,acts){
    execute:i=>{ const d = draft(p); d.acts.push({id:uid(),t:String(i.text),who:i.who?String(i.who):'',due:isoOk(i.due)?i.due:addDays(d.date||today(),7),done:false}); acts.push('+ '+L('Действие в протокол: ','Minutes action: ')+cut(i.text,80)); return {ok:true}; }},
   {name:'set_meeting_notes',description:'Fill the draft minutes: date, safety notes and other discussion summary.',inputSchema:{type:'object',properties:{date:str,safety:str,misc:str}},
    execute:i=>{ const d = draft(p); if(isoOk(i.date)) d.date = i.date; if(i.safety) d.safety = String(i.safety); if(i.misc) d.misc = String(i.misc); acts.push('✎ '+L('Черновик протокола','Draft minutes')); return {ok:true}; }},
-  {name:'update_charter',description:'Change a charter field. Text fields: name, goal, value, success, scope, out, constraints, assume. Number fields: budget, limit, contracts, paid, resP, wm. Date fields: start, end. Contract form field: form.',inputSchema:{type:'object',properties:{field:{type:'string',enum:['name','goal','value','success','scope','out','constraints','assume','budget','limit','contracts','paid','resP','wm','start','end','form']},value:{}},required:['field','value']},
+  ctrTool(p,acts),
+  {name:'update_charter',description:'Change a charter field. Text fields: name, goal, value, success, scope, out, constraints, assume. Number fields: budget, limit, contracts, paid, resP, wm. Date fields: start, end. Contract form field: form, one of '+FORMS.join(', ')+'.',inputSchema:{type:'object',properties:{field:{type:'string',enum:['name','goal','value','success','scope','out','constraints','assume','budget','limit','contracts','paid','resP','wm','start','end','form']},value:{}},required:['field','value']},
    execute:i=>{ const f = i.field, v = i.value; if(f==='name') p.name = String(v); else if(['budget','limit','contracts','paid','resP','wm'].includes(f)) p.pass[f] = num(v); else if(f==='start'||f==='end'){ if(!isoOk(v)) throw new Error('Bad date'); p.pass[f] = v; } else if(f==='form'){ if(!FORMS.includes(v)) throw new Error('Use one of '+FORMS.join(', ')); p.pass.form = v; } else p.pass[f] = String(v); SC = null; acts.push('✎ '+L('Паспорт: ','Charter: ')+f); return {ok:true}; }},
   {name:'set_team_member',description:'Set a person in the project team. role is one of: '+Object.keys(E.role).join(', '),inputSchema:{type:'object',properties:{role:{type:'string',enum:Object.keys(E.role)},name:str,org:str,contact:str},required:['role','name']},
    execute:i=>{ let m = p.pass.team.find(x=>x.role===i.role && (!x.name || x.name===i.name)); if(!m){ m = {role:i.role,name:'',org:'',contact:''}; p.pass.team.push(m); } m.name = String(i.name); if(i.org) m.org = String(i.org); if(i.contact) m.contact = String(i.contact); acts.push('✎ '+roleName(i.role)+': '+m.name); return {ok:true}; }},
@@ -2131,7 +2158,7 @@ function gcalPush(){
 
 const CHIPQ = {
  today:['Make my plan for today on this project: what is overdue, what is due today, what to prepare for the next deadlines. Short list with record numbers and who to call or write.',['Что сделать сегодня','What to do today']],
- check:['Check the project like an experienced PMP: gaps in the charter, tasks without assignees, risks without responses or owners, overdue items, FIDIC deadlines, budget overrun, missing baseline. Fix what you can yourself with the tools (for example add missing risks or the plan), then list what needs my action.',['Проверь проект','Check the project']],
+ check:['Check the project like an experienced PMP: gaps in the charter, tasks without assignees, risks without responses or owners, overdue items, contract notice and claim deadlines, budget overrun, missing baseline. Fix what you can yourself with the tools (for example add missing risks or the plan), then list what needs my action.',['Проверь проект','Check the project']],
  report:['Write the weekly one screen report to the owner: status, schedule, money, top three risks, decisions needed from the owner. Ready to send.',['Отчёт владельцу','Owner report']],
  hot:['What is urgent across all my projects today and this week? Short list by project.',['Что горит по всем проектам','What is urgent across projects']]
 };
@@ -2254,7 +2281,7 @@ const IC = {
 };
 const ic = (n,c) => '<svg class="i'+(c?' '+c:'')+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+(IC[n]||IC.doc)+'"/></svg>';
 const REGIC = {decisions:'check',risks:'warn',issues:'bolt',changes:'swap',invoices:'card',rfi:'qbub',approvals:'seal',letters:'mail',claims:'hourglass',defects:'pin',permits:'bank',longlead:'box',stake:'people',comms:'megaphone',lessons:'bulb'};
-const SECS = [['','grid','#007aff',['Обзор','Overview']],['plan','gantt','#ff3b30',['План и график','Plan and schedule']],['cost','money','#34c759',['Бюджет','Budget']],['docs','folder','#30b0c7',['Документы','Documents']],['contract','sign','#af52de',['Договор','Contract']],['lay','map','#00a99d',['Планировка','Floor plans']],['st','flag','#5856d6',['Этапы','Stages']],['reg','tray','#ff9500',['Реестры','Registers']],['fidic','hourglass','#ff2d55',['Сроки FIDIC','FIDIC deadlines']],['rep','doc','#0a84ff',['Отчёт владельцу','Owner report']],['meet','people','#5e5ce6',['Совещания','Meetings']],['tpl','copy','#a2845e',['Шаблоны','Templates']],['pass','info','#8e8e93',['Паспорт','Charter']],['file','down','#636366',['Файл и календарь','File and calendar']]];
+const SECS = [['','grid','#007aff',['Обзор','Overview']],['plan','gantt','#ff3b30',['План и график','Plan and schedule']],['cost','money','#34c759',['Бюджет','Budget']],['docs','folder','#30b0c7',['Документы','Documents']],['contract','sign','#af52de',['Договор','Contract']],['lay','map','#00a99d',['Планировка','Floor plans']],['st','flag','#5856d6',['Этапы','Stages']],['reg','tray','#ff9500',['Реестры','Registers']],['fidic','hourglass','#ff2d55',['Сроки по договору','Contract deadlines']],['rep','doc','#0a84ff',['Отчёт владельцу','Owner report']],['meet','people','#5e5ce6',['Совещания','Meetings']],['tpl','copy','#a2845e',['Шаблоны','Templates']],['pass','info','#8e8e93',['Паспорт','Charter']],['file','down','#636366',['Файл и календарь','File and calendar']]];
 const secOf = k => SECS.find(x=>x[0]===k);
 const sico = (k,cls) => { const s = secOf(k); return '<span class="'+(cls||'ico')+'" style="background:'+s[2]+'">'+ic(s[1])+'</span>'; };
 const avatar = (p,cls) => { const h = [...String(p.id)].reduce((a,c)=>a+c.charCodeAt(0),0); const cols = ['#0a84ff','#34c759','#ff9f0a','#af52de','#ff375f','#30b0c7','#5e5ce6','#a2845e']; return '<span class="'+(cls||'ico')+' av" style="background:'+cols[h%cols.length]+'">'+esc((p.name.trim()[0]||'P').toUpperCase())+'</span>'; };
@@ -2733,7 +2760,7 @@ const TGROUP = {money:['Деньги','Money'],time:['Сроки','Time'],securi
 function vContract(p){
  nav(L('Договор','Contract'),['p-'+p.id,L('Проект','Project')]);
  const c = p.contract||{}, d = c.doc ? docsOf(p.id).find(x=>x.id===c.doc) : null;
- let h = '<div class="hero"><div><h1>'+L('Договор','Contract')+'</h1><p class="lead">'+L('Загрузите договор, и помощник выпишет ключевые условия, заполнит паспорт, сроки FIDIC и риски. Потом можно задавать вопросы по пунктам договора.','Upload the contract and the assistant extracts the key terms, fills the charter, FIDIC settings and risks. Then ask questions about any clause.')+'</p></div></div>';
+ let h = '<div class="hero"><div><h1>'+L('Договор','Contract')+'</h1><p class="lead">'+L('Загрузите договор, и помощник выпишет ключевые условия, заполнит паспорт, сроки по договору и риски. Потом можно задавать вопросы по пунктам договора.','Upload the contract and the assistant extracts the key terms, fills the charter, the contract deadlines and risks. Then ask questions about any clause.')+'</p></div></div>';
  if(!d){
   h += '<div class="drop" data-dz="contract" data-ck="pick">'+ic('sign')+'<b>'+L('Перетащите договор сюда','Drop the contract here')+'</b>'+L('или ','or ')+'<a href="#" data-ck="pick">'+L('выберите файл','choose a file')+'</a><br><small>PDF, Word '+L('или текст. Лучше весь пакет: соглашение, Contract Data, Particular Conditions','or text. Best as the full set: agreement, Contract Data, Particular Conditions')+'</small></div>';
   if(c.terms && c.terms.length) h += termsHtml(c);
@@ -2765,7 +2792,7 @@ async function contractAnalyze(p){
  const t = await docText(d);
  if(!t.trim()){ aiNote(L('В файле договора нет текста. Похоже, это скан. Загрузите версию PDF с текстом или Word.','The contract file has no text. It looks like a scan. Upload a text PDF or Word version.')); return; }
  att = [{name:d.name,text:pickContractText(t)}];
- ask('Analyse the attached construction contract for the owner side project manager. 1) Call set_contract_terms with a short summary (5 to 8 lines) and the key terms, each with group (money, time, security, notice, obligations, disputes, other), name, value and clause number: contract sum and currency, contract form, commencement, time for completion and completion date, sectional completion, liquidated damages rate and cap, advance payment, retention and release, performance security, insurances, interim payment cycle and payment period, notice periods for claims and variations, defects notification period, employer obligations with deadlines (access, approvals, payments, information), variation procedure and limits, suspension and termination, governing law and disputes. 2) Update the charter with update_charter: form (one of the allowed forms if it matches), contracts (contract sum as a number), start, end, wm (defects period in months). 3) Set the employer, contractor and engineer or consultant with set_team_member where names are given (role owner, contractor, designer or pm as fits). 4) Add risks with add_record for onerous or unusual clauses, unclear terms and employer obligations with tight deadlines. Then reply with the five most important things to watch.',{show:L('Разбери договор','Analyse the contract'),tier:'complex',after:()=>{ if(R.sec==='contract') rerender(); }});
+ ask('Analyse the attached construction contract for the owner side project manager. 1) Call set_contract_terms with a short summary (5 to 8 lines) and the key terms, each with group (money, time, security, notice, obligations, disputes, other), name, value and clause number: contract sum and currency, contract form, commencement, time for completion and completion date, sectional completion, liquidated damages rate and cap, advance payment, retention and release, performance security, insurances, interim payment cycle and payment period, notice periods for claims and variations, defects notification period, employer obligations with deadlines (access, approvals, payments, information), variation procedure and limits, suspension and termination, governing law and disputes. 2) Update the charter with update_charter: form (one of the allowed forms if it matches), contracts (contract sum as a number), start, end, wm (defects period in months). 2b) Compare the claim, notice, response and dispute periods with the standard form. If any differ (Particular or Special Conditions) or the form is own or bespoke, call set_notice_periods with the full procedure in order. 3) Set the employer, contractor and engineer or consultant with set_team_member where names are given (role owner, contractor, designer or pm as fits). 4) Add risks with add_record for onerous or unusual clauses, unclear terms and employer obligations with tight deadlines. Then reply with the five most important things to watch.',{show:L('Разбери договор','Analyse the contract'),tier:'complex',after:()=>{ if(R.sec==='contract') rerender(); }});
 }
 function setContractDoc(p,files){
  const ds = addDocs(p,files.slice(0,1),{cat:'contract',reg:false,after:dd=>{ p.contract = Object.assign(p.contract||{},{doc:dd.id}); save(); if(AI) contractAnalyze(p); }});
@@ -3123,23 +3150,113 @@ function stageSpans(p){
  });
  return out;
 }
+/* 2.3: путь проекта дорожками, как диаграмма по событиям: стороны, полосы с датами, скобка сверху, шкала месяцев */
+const JXP = [['owner','c1'],['designer','c2'],['pm','c1'],['contractor','c3'],['shared','c4'],['contractor','c3']];
+function jxParty(p,role){
+ if(role==='shared') return L('Совместно','Shared');
+ const m = (p.pass.team||[]).find(t=>t.role===role && String(t.org||'').trim());
+ if(m) return String(m.org).trim();
+ return role==='owner'||role==='pm' ? L('Заказчик','Client') : role==='designer' ? L('Проектировщик','Designer') : L('Подрядчик','Contractor');
+}
+const isoD = d => d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+function jxRange(a,b){
+ const A = pd(a), B = pd(b); if(!A||!B) return '';
+ const m = EN() ? MON[1] : MON[0], f = (d,y) => d.getDate()+' '+m[d.getMonth()]+(y?' '+d.getFullYear():'');
+ return A.getFullYear()===B.getFullYear() ? f(A,false)+' → '+f(B,true) : f(A,true)+' → '+f(B,true);
+}
+function jxDur(n){
+ if(n<45){ const w = Math.max(1,Math.round(n/7)); return EN() ? w+(w===1?' week':' weeks') : w+' '+plural(w,'неделя','недели','недель'); }
+ const m = Math.round(n/30.44*2)/2;
+ if(EN()) return (m%1?m.toFixed(1):m)+(m===1?' month':' months');
+ return m%1 ? String(m).replace('.',',')+' месяца' : m+' '+plural(m,'месяц','месяца','месяцев');
+}
 function journey(p){
- const sp = stageSpans(p), cs = curStage(p), st = stopped(p), now = today();
- const a = sp.reduce((m,x)=>x[0]<m?x[0]:m,sp[0][0]), b = sp.reduce((m,x)=>x[1]>m?x[1]:m,sp[0][1]);
- const tot = Math.max(1,diff(a,b)+1), pos = d => Math.max(0,Math.min(100,diff(a,d)/tot*100));
- let segs = '', gates = '', steps = '';
+ const sp = stageSpans(p), cs = curStage(p), st = stopped(p), now = today(), N = STAGES.length;
+ const sc = p.tasks.length ? sched(p) : null;
+ const C0 = p.pass.end || sp[N-1][0];
+ const appr = p.reg.changes.filter(r=>r.state==='approved').reduce((a,r)=>a+Math.max(0,num(r.days)),0);
+ const pend = p.reg.changes.filter(r=>r.state==='pending'||r.state==='disputed').reduce((a,r)=>a+Math.max(0,num(r.days)),0) + p.reg.claims.filter(r=>r.status!==CLOSED).reduce((a,r)=>a+Math.max(0,num(r.days)),0);
+ const C1 = appr ? addDays(C0,appr) : C0, F = sc && sc.end ? sc.end : '', late = F && F>C1 ? diff(C1,F) : 0;
+ let a = sp.reduce((m,x)=>x[0]<m?x[0]:m,sp[0][0]), b = sp.reduce((m,x)=>x[1]>m?x[1]:m,sp[0][1]);
+ const we = sp[N-1][1], span0 = Math.max(1,diff(a,C0));
+ let e = addDays(C0,Math.max(45,Math.round(span0*.18)));
+ [F?addDays(F,14):'', addDays(C1,pend+14), addDays(now,30)].forEach(d=>{ if(d && d>e) e = d; });
+ b = e<we ? e : we;
+ const clipW = we>b;
+ const tot = Math.max(1,diff(a,b)+1), pos = d => Math.max(0,Math.min(100,diff(a,d)/tot*100)), W = (x,y) => Math.max(0,pos(addDays(y,1))-pos(x));
+ const bar = (cls,x,y,lab) => '<i class="jxb '+cls+'" style="left:'+pos(x).toFixed(3)+'%;width:'+W(x,y).toFixed(3)+'%">'+(lab?'<span class="in">'+esc(lab)+'</span>':'')+'</i>';
+ // шкала: месяц, два, квартал или полгода
+ const A = pd(a), months = tot/30.44, step = months<=13?1:months<=26?2:months<=40?3:6;
+ const tk = new Date(A.getFullYear(),A.getMonth()+(A.getDate()>1?1:0),1), ticks = [];
+ while(tk.getMonth()%step) tk.setMonth(tk.getMonth()+1);
+ while(isoD(tk)<=b && ticks.length<40){ ticks.push(isoD(tk)); tk.setMonth(tk.getMonth()+step); }
+ const MN = EN() ? MON[1] : ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+ const tl = t => { const d = pd(t); return MN[d.getMonth()]+' '+String(d.getFullYear()).slice(2); };
+ let rows = '';
  STAGES.forEach((s,i)=>{
-  const l = pos(sp[i][0]), w = Math.max(.8,pos(addDays(sp[i][1],1))-l), pr = stageProgress(p,i), g = lastGate(p,i);
-  const done = i<cs || (g&&g.v==='go'), cur = i===cs && !st, fill = done?100:i===cs?Math.round(pr.done/Math.max(1,pr.all)*100):0;
-  const href = '#p-'+p.id+'-st-'+i;
-  segs += '<a class="jseg'+(done?' done':'')+(cur?' cur':'')+(i===STAGES.length-1?' dp':'')+'" href="'+href+'" title="'+esc(s.n+' '+tx(s.t))+'" style="left:calc('+l+'% + 1px);width:calc('+w+'% - 2px)"><u style="width:'+fill+'%"></u></a>';
-  if(i<STAGES.length-1) gates += '<i class="jgate'+(done?' ok':'')+'" style="left:'+pos(addDays(sp[i][1],1))+'%"></i>';
-  const sub = done ? L('пройден','done') : cur ? L('чек-лист ','checklist ')+pr.done+L(' из ',' of ')+pr.all : i===STAGES.length-1 ? L('до ','to ')+fd(sp[i][1]) : L('с ','from ')+fd(sp[i][0]);
-  steps += '<a class="jst'+(done?' done':'')+(cur?' cur':'')+'" href="'+href+'"><b><i>'+(done?ic('check'):'')+'</i>'+L('Этап ','Stage ')+esc(s.n)+'</b><span>'+esc(tx(s.t))+'</span><small>'+esc(sub)+'</small></a>';
+  const x = sp[i][0], y = sp[i][1], pr = stageProgress(p,i), g = lastGate(p,i);
+  const done = i<cs || !!(g&&g.v==='go'), cur = i===cs && !st, last = i===N-1;
+  const pc = JXP[i] || ['pm','c1'], party = jxParty(p,pc[0]);
+  const lateD = !done && !last && y<now ? diff(y,now) : 0;
+  const yy = last && clipW ? b : y;
+  let bars = bar(pc[1]+(last?' dp'+(clipW?' clip':''):done?' done':cur?' cur':' plan'),x,yy,last?jxDur(diff(x,y)+1)+L(', до ',', to ')+fd(y):jxRange(x,y));
+  if(cur) bars = bars.replace('style="left:','style="--pg:'+(pr.all?Math.round(pr.done/pr.all*100):0)+'%;left:');
+  if(lateD>0) bars += bar('late',addDays(y,1),now,'');
+  const len = jxDur(diff(x,y)+1);
+  const note = done ? L('пройден','done')+' · '+len
+   : cur ? pr.done+L(' из ',' of ')+pr.all+L(' пунктов',' checks')+(lateD>0?' · <b class="cr">'+L('опоздание ','late ')+days(lateD)+'</b>':y>=now?' · '+L('осталось ','')+days(diff(now,y))+L('',' left'):'')
+   : last ? L('гарантийный период','defects period')
+   : lateD>0 ? len+' · <b class="cr">'+L('опоздание ','late ')+days(lateD)+'</b>' : len;
+  rows += '<a class="jxr'+(cur?' on':'')+(done?' ok':'')+'" href="#p-'+p.id+'-st-'+i+'"><span class="jxl"><b>'+(done?'<i class="ok">'+ic('check')+'</i>':cur?'<i class="dot"></i>':'<i class="num">'+esc(s.n)+'</i>')+'<span title="'+esc(tx(s.t))+'">'+esc(tx(s.t))+'</span></b><small>'+L('Этап ','Stage ')+esc(s.n)+' · <em class="'+pc[1]+'">'+esc(party)+'</em></small></span><span class="jxt">'+bars+'<span class="jxa" data-h="'+esc(note)+'"></span></span></a>';
  });
- const nowM = now>=a && now<=b ? '<div class="jnow" style="left:'+pos(now)+'%"><em>'+L('Сегодня','Today')+'</em></div>' : '';
+ if(appr>0 || pend>0 || late>0){
+  let bars = '<i class="jxm" style="left:'+pos(addDays(C0,1)).toFixed(3)+'%" title="'+esc(L('Срок по договору ','Contract completion ')+fd(C0))+'"></i>';
+  const nt = [L('по договору ','contract ')+fd(C0)];
+  if(appr>0){ bars += bar('c1 done',addDays(C0,1),C1,''); nt.push(L('продлено ','extended ')+'+'+days(appr)); }
+  if(pend>0){ bars += bar('c3 claim',addDays(C1,1),addDays(C1,pend),''); nt.push(L('запрошено ещё ','claimed ')+'+'+days(pend)); }
+  if(late>0){ bars += bar('late',addDays(C1,1),F,''); nt.push('<b class="cr">'+L('прогноз позже на ','forecast late ')+days(late)+'</b>'); }
+  else if(F) nt.push(L('прогноз ','forecast ')+fd(F));
+  rows += '<a class="jxr" href="#p-'+p.id+'-reg-changes"><span class="jxl"><b><i class="num">'+ic('hourglass')+'</i><span>'+L('Продления и задержки','Extensions and delays')+'</span></b><small>'+L('Срок завершения · ','Completion · ')+'<em class="c4">'+L('по договору','contract')+'</em></small></span><span class="jxt">'+bars+'<span class="jxa" data-h="'+esc(nt.join(' · '))+'"></span></span></a>';
+ }
+ const m = moneyCalc(p), bx = p.pass.start || a, bl = L('Проект: ','Project: ')+jxRange(bx,C0)+' · '+jxDur(diff(bx,C0)+1)+(m.budget?' · '+L('бюджет ','budget ')+short(m.budget,p):'');
+ const brk = C0>bx ? '<div class="jxbr" style="left:'+pos(bx).toFixed(3)+'%;width:'+W(bx,C0).toFixed(3)+'%"><span>'+esc(bl)+'</span></div>' : '';
+ const grid = '<div class="jxov">'+ticks.map(t=>'<i style="left:'+pos(t).toFixed(3)+'%"></i>').join('')+'</div>';
+ const nowM = now>=a && now<=b ? '<div class="jxov jxtop"><div class="jxnow" style="left:'+pos(now).toFixed(3)+'%"><em>'+L('Сегодня','Today')+'</em></div></div>' : '';
+ const axis = '<div class="jxaxr"><span></span><span class="jxax">'+ticks.map(t=>'<span style="left:'+pos(t).toFixed(3)+'%">'+tl(t)+'</span>').join('')+'</span></div>';
+ const used = {}; JXP.forEach(x=>{ used[x[1]] = 1; });
+ const lg = [['c1',L('Заказчик','Client')],['c2',L('Проектировщик','Designer')],['c3',L('Подрядчик','Contractor')],['c4',L('Совместно','Shared')]].filter(x=>used[x[0]]).map(x=>'<span><i class="sw '+x[0]+'"></i>'+x[1]+'</span>').join('')+
+  '<span><i class="sw c4 plan"></i>'+L('План','Planned')+'</span><span><i class="sw late"></i>'+L('Задержка','Delay')+'</span>'+(pend>0?'<span><i class="sw c3 claim"></i>'+L('Запрошено продление','Time claimed')+'</span>':'')+'<span><i class="sw c4 dp"></i>'+L('Гарантийный период','Defects period')+'</span>';
  const left = p.pass.end ? diff(now,p.pass.end) : null;
- return '<div class="journey"><div class="jtop"><b>'+L('Путь проекта','Project journey')+'</b><span>'+fd(a)+' → '+fd(b)+(left!==null?', '+(left>=0?L('до сдачи ','to handover ')+days(left):L('сдача прошла ','handover passed ')+days(-left)+L(' назад',' ago')):'')+'</span></div><div class="jbar">'+segs+gates+nowM+'</div><div class="jsteps">'+steps+'</div></div>';
+ const top = left===null ? '' : left>=0 ? L('до сдачи ','to handover ')+days(left) : L('сдача прошла ','handover passed ')+days(-left)+L(' назад',' ago');
+ return '<div class="journey jx"><div class="jtop"><b>'+L('Путь проекта','Project journey')+'</b><span>'+top+'</span></div><div class="jxw"><div class="jxg"><div class="jxhd"><span></span><span class="jxt">'+brk+'</span></div><div class="jxbody">'+grid+rows+nowM+'</div>'+axis+'</div></div><div class="jxlg">'+lg+'</div></div>';
+}
+function jxFit(g){
+ if(!g || !g.isConnected) return;
+ g.querySelectorAll('.jxr .jxt').forEach(tr=>{
+  const tw = tr.clientWidth, a = tr.querySelector('.jxa'), bars = Array.from(tr.querySelectorAll('.jxb'));
+  if(!tw || !a) return;
+  const pre = [];
+  bars.forEach(b=>{ const lab = b.querySelector('.in'); if(!lab) return; b.classList.remove('nolab'); if(lab.scrollWidth > b.clientWidth-8){ b.classList.add('nolab'); pre.push(esc(lab.textContent)); } });
+  const h = a.dataset.h || '';
+  a.innerHTML = pre.concat(h?[h]:[]).join(' · ');
+  a.style.left = ''; a.style.maxWidth = '';
+  if(!a.innerHTML || !bars.length) return;
+  const s0 = Math.min.apply(null,bars.map(b=>b.offsetLeft)), e0 = Math.max.apply(null,bars.map(b=>b.offsetLeft+b.offsetWidth)), aw = a.scrollWidth;
+  if(e0+8+aw <= tw) a.style.left = (e0+8)+'px';
+  else if(s0-8-aw >= 0) a.style.left = (s0-8-aw)+'px';
+  else if(tw-e0 >= s0){ a.style.left = (e0+8)+'px'; a.style.maxWidth = Math.max(0,tw-e0-8)+'px'; }
+  else { a.style.left = '0px'; a.style.maxWidth = Math.max(0,s0-8)+'px'; }
+ });
+ const br = g.querySelector('.jxbr span'), bt = g.querySelector('.jxhd .jxt');
+ if(br && bt){ br.style.marginLeft = '0px'; const r = br.getBoundingClientRect(), t = bt.getBoundingClientRect(); let dx = 0; if(r.left<t.left) dx = t.left-r.left; else if(r.right>t.right) dx = t.right-r.right; br.style.marginLeft = dx+'px'; }
+}
+let jxRO = null;
+function jxObs(){
+ const gs = document.querySelectorAll('#app .jxg');
+ if(!window.ResizeObserver){ gs.forEach(jxFit); return; }
+ if(!jxRO) jxRO = new ResizeObserver(es=>es.forEach(e=>jxFit(e.target)));
+ jxRO.disconnect();
+ gs.forEach(g=>jxRO.observe(g));
 }
 function vProj(p){
  nav(p.name,['',L('Проекты','Projects')]);
@@ -3184,7 +3301,7 @@ function vProj(p){
  const top5 = p.reg.risks.filter(r=>r.status!==CLOSED).sort((a,b)=>riskScore(b)-riskScore(a)).slice(0,5);
  cards.push('<div class="card"><h3><span class="hl">'+ic('warn')+L('Главные риски','Top risks')+'</span><a href="'+H+'-reg-risks">'+L('Все','All')+'</a></h3>'+(top5.length?'<div class="group">'+top5.map(r=>'<button class="row" data-a="editRec" data-k="risks" data-id="'+r.id+'"><span class="tx"><b>'+esc(r.no+' '+recTitle(r))+'</b><small>'+esc(el('resp',r.resp))+(r.owner?', '+esc(r.owner):'')+'</small></span><span class="pill '+riskCls(riskScore(r),r)+'">'+riskScore(r)+'</span></button>').join('')+'</div>':'<div class="empty">'+L('Рисков пока нет','No risks yet')+'</div>')+'</div>');
  const fx = dl.filter(x=>x.f).slice(0,5), oc = p.reg.claims.filter(r=>r.status!==CLOSED).length;
- cards.push('<div class="card"><h3><span class="hl">'+ic('hourglass')+L('Сроки FIDIC','FIDIC deadlines')+'</span><a href="'+H+'-fidic">'+L('Открыть','Open')+'</a></h3>'+(fx.length?dlList(fx,false,5):'<div class="empty">'+(oc?L('Ближайших шагов нет','No upcoming steps'):L('Открытых претензий нет','No open claims'))+'</div>')+'</div>');
+ cards.push('<div class="card"><h3><span class="hl">'+ic('hourglass')+L('Сроки по договору','Contract deadlines')+'</span><a href="'+H+'-fidic">'+L('Открыть','Open')+'</a></h3>'+(fx.length?dlList(fx,false,5):'<div class="empty">'+(oc?L('Ближайших шагов нет','No upcoming steps'):L('Открытых претензий нет','No open claims'))+'</div>')+'</div>');
  const ds = docsOf(p.id), act = ds.filter(d=>d.action && d.st==='ok').slice(0,3);
  cards.push('<div class="card"><h3><span class="hl">'+ic('folder')+L('Документы','Documents')+'</span><a href="'+H+'-docs">'+(ds.length?L('Все ','All ')+ds.length:L('Открыть','Open'))+'</a></h3>'+(ds.length?'<div class="group">'+ds.slice(0,5).map(d=>docRow(p,d)).join('')+'</div>'+(act.length?'<div class="note warn mt" style="font-size:14px">'+act.map(d=>esc(cut(d.title,50))+': '+esc(cut(d.action,90))).join('<br>')+'</div>':''):'<div class="drop" data-dz="1" data-dk="files" style="padding:16px">'+ic('up')+'<b style="font-size:16px">'+L('Перетащите файлы проекта','Drop project files')+'</b><small>'+L('письма, RFI, согласования, протоколы','letters, RFIs, submittals, minutes')+'</small></div>')+'</div>');
  h += '<div class="dash">'+cards.join('')+'</div>';
@@ -3323,6 +3440,178 @@ document.addEventListener('click',e=>{
  const p = P(), def = REGK[t.dataset.k]; if(!p || !def) return;
  if(t.dataset.rx==='csv') regCsv(p,def);
 });
+
+/* ---------- 2.3: договор любой формы, сроки уведомлений настраиваются ---------- */
+const CF = {
+ f17:{adm:['инженер','Engineer'],to:['the Engineer','the Contractor','the Employer'],subj:'Notice under Sub-Clause ',basis:'Sub-Clause(s) ',cl:'Sub-Clause'},
+ f99:{adm:['инженер','Engineer'],to:['the Engineer','the Contractor','the Employer'],subj:'Notice under Sub-Clause ',basis:'Sub-Clause(s) ',cl:'Sub-Clause'},
+ nec:{adm:['руководитель проекта (Project Manager)','Project Manager'],to:['the Project Manager','the Contractor','the Client'],subj:'Notification of a compensation event under clause ',basis:'clause(s) ',cl:'Clause'},
+ jct:{adm:['архитектор или администратор договора','Architect/Contract Administrator'],to:['the Architect/Contract Administrator','the Contractor','the Employer'],subj:'Notice under clause ',basis:'clause(s) ',cl:'Clause'},
+ jdb:{adm:['заказчик (Employer)','Employer'],to:['the Employer','the Contractor',"the Employer's Agent"],subj:'Notice under clause ',basis:'clause(s) ',cl:'Clause'},
+ aia:{adm:['лицо, принимающее первичное решение (IDM)','Initial Decision Maker'],to:['the Architect','the Contractor','the Owner'],subj:'Notice of Claim under Section ',basis:'Section(s) ',cl:'Section'},
+ own:{adm:['администратор договора','contract administrator'],to:['the Engineer','the Contractor','the Employer'],subj:'Notice under clause ',basis:'clause(s) ',cl:'Clause'}
+};
+const cfam = p => { const f = String(p.pass.form||''); return /FIDIC/.test(f) ? (/1999/.test(f)?'f99':'f17') : /NEC/.test(f) ? 'nec' : /JCT DB/.test(f) ? 'jdb' : /JCT/.test(f) ? 'jct' : /AIA/.test(f) ? 'aia' : 'own'; };
+const CFD = p => CF[cfam(p)];
+const CLF17 = {notice:'20.2.1',late:'20.2.2',claim:'20.2.4',agree:'3.7.3',det:'3.7.3',nod:'3.7.5',daab:'21.4.1',daabdec:'21.4.3',nod2:'21.4.4',amic:'21.5'};
+const CLF99 = {notice:'20.1',claim:'20.1',agree:'20.1'};
+const NEC4S = [
+ {k:'notice',t:['Уведомление о компенсационном событии','Notify the compensation event'],d:56,from:'aware',cl:'61.3'},
+ {k:'pmrep',t:['Ответ руководителя проекта на уведомление','Project Manager replies to the notification'],d:7,from:'notice',cl:'61.4',eng:1,by:'adm'},
+ {k:'quote',t:['Предложение по цене и сроку (quotation)','Submit the quotation'],d:21,from:'pmrep',cl:'62.3'},
+ {k:'pmq',t:['Ответ руководителя проекта на предложение','Project Manager replies to the quotation'],d:14,from:'quote',cl:'62.3',eng:1,by:'adm'}
+];
+const JCTS = [
+ {k:'notice',t:['Уведомление о задержке, сразу','Notice of delay, forthwith'],d:0,from:'aware'},
+ {k:'part',t:['Подробности и оценка задержки','Particulars and estimate of delay'],d:14,from:'aware'},
+ {k:'eot',t:['Решение о продлении срока','Decision on the extension of time'],d:84,from:'part',eng:1,by:'adm'},
+ {k:'lae',t:['Убытки и расходы: уведомление и первичная оценка','Loss and expense: notice and initial assessment'],d:28,from:'aware'},
+ {k:'asc',t:['Определение суммы убытков и расходов','Ascertainment of loss and expense'],d:28,from:'lae',eng:1,by:'adm'}
+];
+const AIAS = [
+ {k:'notice',t:['Уведомление о претензии (Claim)','Notice of Claim'],d:21,from:'aware',cl:'15.1.3.1'},
+ {k:'idm',t:['Действие по претензии (первичное решение)','Initial Decision Maker acts on the Claim'],d:10,from:'notice',cl:'15.2.2',eng:1,by:'adm'},
+ {k:'med',t:['Требование медиации по первичному решению','Demand mediation of the initial decision'],d:30,from:'idm',cl:'15.2.6.1',ifno:1},
+ {k:'medf',t:['Другая сторона подаёт на медиацию','Other party files for mediation'],d:30,from:'med',cl:'15.2.6.1',ifno:1,eng:1,by:'oth'}
+];
+const OWNS = [
+ {k:'notice',t:['Уведомление о претензии','Notice of claim'],d:28,from:'aware'},
+ {k:'claim',t:['Обоснованная претензия с расчётами','Detailed claim with particulars'],d:42,from:'aware'},
+ {k:'agree',t:['Ответ администратора договора','Contract administrator response'],d:42,from:'claim',eng:1,by:'adm'}
+];
+function ctrPreset(p){ const f = cfam(p); return f==='f17' ? F17 : f==='f99' ? F99 : f==='nec' ? NEC4S : (f==='jct'||f==='jdb') ? JCTS : f==='aia' ? AIAS : OWNS; }
+const ctrOwn = p => Array.isArray(p.pass.steps) && p.pass.steps.length>0;
+function ctrSteps(p){
+ const own = ctrOwn(p), f = cfam(p), clm = f==='f17' ? CLF17 : f==='f99' ? CLF99 : {};
+ const list = own ? p.pass.steps : ctrPreset(p);
+ return list.map(s=>{
+  const o = Object.assign({},s);
+  if(!own && !o.cl && clm[o.k]) o.cl = clm[o.k];
+  if(!own && f==='f17' && o.k==='daabdec'){ o.eng = 1; o.by = 'oth'; }
+  if(o.eng && !o.by) o.by = 'adm';
+  if(own || !o.fr){ const b = list.find(x=>x.k===o.from); o.fr = o.from==='aware' || !b ? ['с момента, когда узнали о событии','after becoming aware of the event'] : ['после шага «'+tx(b.t)+'»','after “'+tx(b.t)+'”']; }
+  return o;
+ });
+}
+function ctrCopy(p){
+ if(!ctrOwn(p)) p.pass.steps = ctrSteps(p).map(s=>({k:s.k,t:s.t,d:num(s.d),from:s.from,by:s.by||'',eng:s.eng?1:0,ifno:s.ifno?1:0,cl:s.cl||''}));
+ return p.pass.steps;
+}
+function fidicSteps(p,r){
+ const act = r.act||{}, dl = {}, out = [];
+ ctrSteps(p).forEach(s=>{
+  const base = s.from==='aware' ? r.aware : (act[s.from] || dl[s.from]);
+  const firm = s.from==='aware' ? !!r.aware : !!act[s.from];
+  const d = base ? addDays(base,num(s.d)) : '';
+  dl[s.k] = d;
+  out.push(Object.assign({},s,{date:d,done:act[s.k]||'',firm}));
+ });
+ return out;
+}
+const ctrBy = (p,s) => s.by==='oth' ? L('другая сторона','other party') : s.by==='adm' || s.eng ? tx(CFD(p).adm) : L('заявитель','claimant');
+const ctrWhen = s => num(s.d)===0 ? L('сразу, как узнали','forthwith') : num(s.d)+L(' дн. ',' days ')+tx(s.fr);
+const ctrTo = p => { const F = CFD(p); return F.to.includes(p.notice.to) ? p.notice.to : F.to[0]; };
+const enT = t => Array.isArray(t) ? t[1] : String(t||'');
+function ctrBrief(p){
+ const st = ctrSteps(p);
+ return 'Contract form: '+el('form',p.pass.form)+(ctrOwn(p)?', periods set for this contract':'')+'. Contract administrator: '+CFD(p).adm[1]+'. Claim and notice procedure: '+st.map(s=>enT(s.t)+' '+num(s.d)+' days after '+(s.from==='aware'?'awareness':enT((st.find(x=>x.k===s.from)||{}).t))+(s.by==='adm'||s.eng?' (administrator)':s.by==='oth'?' (other party)':'')+(s.cl?' cl. '+s.cl:'')+(s.ifno?' if no agreement':'')).join(' | ');
+}
+let ctrEdit = false;
+function ctrRows(p){
+ const st = ctrSteps(p), F = CFD(p);
+ if(!ctrEdit) return '<div class="group">'+st.map(s=>'<div class="row" style="cursor:default"><span class="tx"><b>'+esc(tx(s.t))+'</b><small>'+esc(ctrWhen(s))+' · '+esc(ctrBy(p,s))+(s.cl?' · '+esc(F.cl)+' '+esc(s.cl):'')+(s.ifno?' · '+L('если нет согласия','if no agreement'):'')+'</small></span><span class="pill '+(s.eng?'':'b')+'">'+(num(s.d)===0?L('сразу','now'):days(num(s.d)))+'</span></div>').join('')+'</div>';
+ const byO = [['',L('заявитель','claimant')],['adm',tx(F.adm)],['oth',L('другая сторона','other party')]];
+ return '<div class="group cper">'+st.map((s,i)=>{
+  const fo = [['aware',L('когда узнали о событии','becoming aware')]].concat(st.slice(0,i).map(x=>[x.k,tx(x.t)]));
+  const sel = (f,o,v) => '<select data-cs="'+f+'" data-i="'+i+'">'+o.map(x=>'<option value="'+esc(x[0])+'"'+(x[0]===v?' selected':'')+'>'+esc(x[1])+'</option>').join('')+'</select>';
+  return '<div class="cstep"><div class="cs1"><input class="csn" data-cs="t" data-i="'+i+'" value="'+esc(tx(s.t))+'" aria-label="'+L('Шаг','Step')+'"><button class="csx" data-cs="del" data-i="'+i+'" title="'+L('Удалить шаг','Delete step')+'">'+ic('x')+'</button></div>'+
+   '<div class="cs2"><input type="number" min="0" max="3650" inputmode="numeric" data-cs="d" data-i="'+i+'" value="'+num(s.d)+'"><span>'+L('дн. после','days after')+'</span>'+sel('from',fo,s.from)+'</div>'+
+   '<div class="cs2"><span>'+L('Кто','Who')+'</span>'+sel('by',byO,s.by||(s.eng?'adm':''))+'<span>'+esc(F.cl)+'</span><input class="csc" data-cs="cl" data-i="'+i+'" value="'+esc(s.cl||'')+'" placeholder="'+L('пункт','clause')+'"><label class="csf"><input type="checkbox" data-cs="ifno" data-i="'+i+'"'+(s.ifno?' checked':'')+'>'+L('если нет согласия','if no agreement')+'</label></div></div>';
+ }).join('')+'</div>';
+}
+function vFidic(p){
+ nav(L('Сроки по договору','Contract deadlines'),['p-'+p.id,L('Проект','Project')]);
+ const F = CFD(p), own = ctrOwn(p);
+ let h = '<h1>'+L('Сроки по договору','Contract deadlines')+'</h1><p class="lead">'+L('Право на деньги и время теряется из-за пропущенного срока уведомления. Введите дату, когда узнали о событии, остальное посчитается само.','Rights to money and time are lost by missing a notice period. Enter the date you became aware of the event and the rest is calculated.')+'</p>';
+ h += '<div class="group" style="padding:4px 0">'+fld(p,'pass.form',L('Форма договора','Contract form'),'sel',{o:FORMS.map(f=>[f,el('form',f)])})+'</div>';
+ h += '<div class="note mt">'+(own?L('Сроки настроены под ваш договор. ','Periods are set for your contract. '):L('Стандартные сроки формы ','Standard periods of ')+'<b>'+esc(el('form',p.pass.form))+'</b>. ')+L('Особые условия часто меняют сроки, сверьте с договором. Помощник может выписать их из договора сам.','Particular or special conditions often change them, check your contract. The assistant can take them from the contract for you.')+'</div>';
+ h += '<h2>'+L('Порядок и сроки','Procedure and periods')+'</h2>'+ctrRows(p);
+ h += '<div class="btns'+(ctrEdit?(own?' three':' two'):'')+'">'+(ctrEdit?'<button class="btn sec" data-cs="add">'+ic('plus')+L('Добавить шаг','Add step')+'</button>'+(own?'<button class="btn sec" data-cs="reset">'+L('Стандартные сроки','Standard periods')+'</button>':'')+'<button class="btn" data-cs="edit">'+L('Готово','Done')+'</button>':'<button class="btn sec" data-cs="edit">'+L('Изменить сроки','Change periods')+'</button>')+'</div>';
+ h += '<h2>'+L('События','Events')+'</h2><div class="btns"><button class="btn" data-a="addRec" data-k="claims">'+L('Новое событие','New event')+'</button></div>';
+ const list = p.reg.claims.slice().reverse();
+ if(!list.length) h += '<div class="group mt"><div class="empty">'+L('Событий пока нет. Когда что-то случилось, что может дать право на деньги или время, внесите это сразу.','No events yet. When something happens that may give a right to money or time, record it at once.')+'</div></div>';
+ list.forEach(r=>{
+  const closed = r.status===CLOSED;
+  h += '<h3>'+esc(r.no)+'. '+esc(recTitle(r))+'</h3>';
+  h += '<p class="lead" style="margin-bottom:10px">'+L('Узнали ','Aware on ')+fd(r.aware)+(r.clause?' · '+esc(F.cl)+' '+esc(r.clause):'')+(num(r.sum)?' · '+money(r.sum,p):'')+(num(r.days)?' · '+days(num(r.days)):'')+' · '+L('заявляет ','claimant ')+esc(el('side',r.side).toLowerCase())+'</p>';
+  if(closed){ h += '<div class="group"><div class="row" style="cursor:default"><span class="tx">'+L('Претензия закрыта','Claim closed')+'</span><button class="btn sec" style="width:auto;min-height:44px" data-a="reopen" data-id="'+r.id+'">'+L('Открыть','Reopen')+'</button></div></div>'; return; }
+  let shownIf = false;
+  h += '<div class="group">'+fidicSteps(p,r).map(s=>{
+   let pre = '';
+   if(s.ifno && !shownIf){ shownIf = true; pre = '<div class="step" style="padding-top:14px"><span class="tx"><small>'+L('Если согласия нет','If there is no agreement')+'</small></span></div>'; }
+   const di = s.done?{c:'g',t:L('сделано','done')}:dueInfo(s.date);
+   return pre+'<div class="step"><span class="dot '+(s.done?'g':di.c==='r'?'r':di.c==='o'?'o':s.firm?'b':'')+'"></span><span class="tx"><b>'+esc(tx(s.t))+'</b><small>'+esc(ctrWhen(s))+(s.cl?' · '+esc(F.cl)+' '+esc(s.cl):'')+(s.eng?' · '+L('ход за: ','with the ')+esc(ctrBy(p,s)):'')+'</small><small>'+L('Срок: ','Due: ')+'<b style="color:var(--ink)">'+fd(s.date)+'</b>'+(s.firm?'':L(' (ориентир)',' (estimate)'))+' <span class="pill '+di.c+'">'+esc(di.t)+'</span></small><div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><small>'+L('Сделано:','Done on:')+'</small><input type="date" id="fd-'+r.id+'-'+s.k+'" data-fact="'+r.id+'" data-step="'+s.k+'" value="'+esc(s.done)+'"></div></span></div>';
+  }).join('')+'</div>';
+  h += '<div class="btns two"><button class="btn sec" data-a="editRec" data-k="claims" data-id="'+r.id+'">'+L('Изменить','Edit')+'</button><a class="btn sec" href="#p-'+p.id+'-tpl-notice" data-notice="'+r.id+'">'+L('Уведомление','Notice')+'</a></div>';
+ });
+ h += '<h2>'+L('Календарь','Calendar')+'</h2><div class="group">'+row('#p-'+p.id+'-file','#636366','',L('Сроки в календарь телефона','Deadlines to your phone calendar'),L('Файл с напоминаниями за неделю и за день','File with reminders a week and a day before'))+'</div>';
+ return h;
+}
+document.addEventListener('change',e=>{
+ const t = e.target; if(!t.dataset || t.dataset.cs===undefined) return;
+ const p = P(); if(!p) return;
+ const st = ctrCopy(p), s = st[+t.dataset.i]; if(!s) return;
+ const f = t.dataset.cs;
+ if(f==='t'){ const v = t.value.trim(); if(v) s.t = v; }
+ else if(f==='d') s.d = Math.max(0,Math.min(3650,Math.round(num(t.value))));
+ else if(f==='from') s.from = t.value;
+ else if(f==='by'){ s.by = t.value; s.eng = t.value ? 1 : 0; }
+ else if(f==='cl') s.cl = t.value.trim().slice(0,30);
+ else if(f==='ifno') s.ifno = t.checked ? 1 : 0;
+ save(); rerender();
+});
+document.addEventListener('click',e=>{
+ const b = e.target.closest('[data-cs]'); if(!b || b.tagName==='INPUT' || b.tagName==='SELECT') return;
+ const p = P(); if(!p) return;
+ const f = b.dataset.cs;
+ if(f==='edit'){ ctrEdit = !ctrEdit; rerender(); return; }
+ if(f==='reset'){ const snap = JSON.stringify(p); p.pass.steps = null; save(); rerender(); toastUndo(L('Стандартные сроки формы','Standard periods of the form'),p.id,snap); return; }
+ const st = ctrCopy(p);
+ if(f==='add'){ const last = st[st.length-1]; st.push({k:'c'+uid().slice(0,6),t:L('Новый шаг','New step'),d:14,from:last?last.k:'aware',by:'',eng:0,ifno:0,cl:''}); }
+ if(f==='del'){ const i = +b.dataset.i, k = st[i] && st[i].k; if(!k) return; const snap = JSON.stringify(p); st.splice(i,1); st.forEach(x=>{ if(x.from===k) x.from = i>0 && st[i-1] ? st[i-1].k : 'aware'; }); if(!st.length) p.pass.steps = null; save(); rerender(); toastUndo(L('Шаг удалён','Step deleted'),p.id,snap); return; }
+ save(); rerender();
+});
+function noticeText(p){
+ const r = p.reg.claims.find(x=>x.id===p.notice.claim), F = CFD(p);
+ const D = new Date(), M = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const dt = D.getDate()+' '+M[D.getMonth()]+' '+D.getFullYear();
+ const ad = r&&pd(r.aware) ? pd(r.aware).getDate()+' '+M[pd(r.aware).getMonth()]+' '+pd(r.aware).getFullYear() : '__';
+ const amt = r&&num(r.sum) ? Math.round(num(r.sum)).toLocaleString('en-US')+' '+(p.pass.cur||'') : '__';
+ return 'Ref: '+(r?r.no:'__')+' · Date: '+dt+'\n'+
+ 'To: '+ctrTo(p)+'\n'+
+ 'Subject: '+F.subj+(r&&r.clause?r.clause:'__')+' : '+(r?recTitle(r):'__')+'\n\n'+
+ '1. Event: '+(r?(r.text||'__')+'. We became aware of it on '+ad:'what happened, where, when we became aware of it')+'.\n'+
+ '2. Contract basis: '+F.basis+(r&&r.clause?r.clause:'__')+' of the '+el('form',p.pass.form).replace(/^Own or bespoke contract$/,'Contract')+'.\n'+
+ '3. Effect: on time '+(r&&num(r.days)?num(r.days):'__')+' days and on cost '+amt+' (estimate, to be detailed).\n'+
+ '4. Action required: __ by __ (date).\n\n'+
+ 'This notice is given without prejudice to our other rights under the Contract.\n'+
+ 'Signed: '+person(p,'pm');
+}
+function ctrTool(p,acts){
+ return {name:'set_notice_periods',description:'Set the claim and notice procedure of this contract when it differs from the standard form, for example periods amended in the Particular or Special Conditions, or an own form. Give all steps in order. Each step: name, days, from (the word awareness or the exact name of an earlier step), by (claimant, administrator or other), clause, if_no_agreement (true when the step only applies if there is no agreement).',
+  inputSchema:{type:'object',properties:{steps:{type:'array',items:{type:'object',properties:{name:{type:'string'},days:{type:'number'},from:{type:'string'},by:{type:'string',enum:['claimant','administrator','other']},clause:{type:'string'},if_no_agreement:{type:'boolean'}},required:['name','days']}}},required:['steps']},
+  execute:i=>{
+   const cur = ctrSteps(p), st = [];
+   (i.steps||[]).slice(0,20).forEach((x,n)=>{
+    const nm = String(x.name||'').trim().slice(0,120) || ('Step '+(n+1));
+    const same = cur.find(c=>enT(c.t).toLowerCase()===nm.toLowerCase() || tx(c.t).toLowerCase()===nm.toLowerCase());
+    const prev = st.find(y=>String(y.t).toLowerCase()===String(x.from||'').trim().toLowerCase());
+    st.push({k:same&&!st.some(y=>y.k===same.k)?same.k:(n===0?'notice':'c'+n+uid().slice(0,4)),t:nm,d:Math.max(0,Math.min(3650,Math.round(num(x.days)))),from:prev?prev.k:'aware',by:x.by==='administrator'?'adm':x.by==='other'?'oth':'',eng:x.by==='administrator'||x.by==='other'?1:0,ifno:x.if_no_agreement?1:0,cl:String(x.clause||'').slice(0,30)});
+   });
+   if(!st.length) throw new Error('No steps');
+   p.pass.steps = st; acts.push('✎ '+L('Сроки по договору: ','Contract periods: ')+st.length+L(' шагов',' steps')); return {ok:true,steps:st.length};
+  }};
+}
 
 function docTools(p,acts){
  const str = {type:'string'};
