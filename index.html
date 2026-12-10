@@ -135,15 +135,94 @@ th{font-weight:600;color:var(--sub);font-size:14px}
 .gm.crit{background:var(--redb)}.gm.dn{background:var(--greenb)}
 .gtd{position:absolute;top:0;bottom:0;width:2px;background:var(--redb);opacity:.7;z-index:1}
 @media (max-width:420px){.gn{width:120px;font-size:13px}}
+/* v2: экран компьютера, панель ИИ */
+#side,#ai,#aifab{display:none}
+.sl{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border-radius:10px;color:var(--ink);font-size:16px;border:0;background:none;width:100%;text-align:left;cursor:pointer}
+.sl:hover{background:var(--fill)}
+.sl.on{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font-weight:600}
+.sl .si{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:700;flex:none;background:var(--sub)}
+.sl .st{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl.add{color:var(--blue)}.sl.add .si{background:var(--fill);color:var(--blue);font-size:20px}
+.sl .bd{background:var(--redb);color:#fff;border-radius:99px;font-size:13px;font-weight:700;padding:1px 8px}
+.brand{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:700;color:var(--ink);padding:6px 10px 10px}
+.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0a84ff,#5e5ce6);color:#fff;display:grid;place-items:center;font-size:19px}
+.sg{font-size:13px;color:var(--sub);text-transform:uppercase;letter-spacing:.4px;margin:18px 10px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sfoot{margin-top:auto;padding-top:16px;display:grid;gap:8px}
+.ss{font-size:14px;color:var(--sub);padding:0 10px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.kpis .tile b{font-size:clamp(20px,5.5vw,25px)}
+.card .big{font-size:19px}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:16px;align-items:start}
+.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px;overflow:hidden}
+.card>h3{margin:0 0 10px;font-size:19px;display:flex;align-items:center;gap:8px;justify-content:space-between}
+.card>h3 a{font-size:16px;font-weight:400}
+.card .group{box-shadow:none;border-radius:0;margin:0 -16px}
+.card .row{min-height:52px;padding:10px 16px}
+.mini{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);gap:10px;align-items:center;font-size:15px}
+.mrow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mtr{position:relative;height:16px;background:var(--fill);border-radius:5px}
+.mtr i{position:absolute;top:0;bottom:0;border-radius:5px;background:color-mix(in srgb,var(--blue) 40%,var(--card))}
+.mtr i u{display:block;height:100%;background:var(--blue);border-radius:5px}
+.mtr i.crit{background:color-mix(in srgb,var(--redb) 35%,var(--card))}.mtr i.crit u{background:var(--redb)}
+.mtr b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--redb)}
+.bl{display:grid;gap:4px;font-size:15px}
+.bl small{color:var(--sub)}
+.btr{height:12px;background:var(--fill);border-radius:6px;position:relative;overflow:hidden}
+.btr i{position:absolute;top:0;bottom:0;left:0;background:color-mix(in srgb,var(--greenb) 45%,var(--card))}
+.btr i.ov{background:color-mix(in srgb,var(--redb) 45%,var(--card))}
+.btr u{position:absolute;top:0;bottom:0;left:0;background:var(--greenb)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:0;background:var(--fill);color:var(--blue);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer;min-height:36px}
+.chip:hover{background:color-mix(in srgb,var(--blue) 14%,var(--fill))}
+.chip.x{color:var(--ink);font-weight:400}
+.aih{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--sep)}
+.aih b{font-size:18px;flex:1}
+.aih small{display:block;color:var(--sub);font-size:14px;font-weight:400}
+.aix{border:0;background:var(--fill);border-radius:50%;width:40px;height:40px;font-size:18px;cursor:pointer;color:var(--sub)}
+.aim{flex:1;overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.bub{max-width:92%;padding:10px 14px;border-radius:16px;font-size:16px;line-height:1.45;overflow-wrap:anywhere}
+.bub.u{align-self:flex-end;background:var(--blue);color:#fff;border-bottom-right-radius:6px;white-space:pre-wrap;max-height:220px;overflow:auto}
+.bub.a{align-self:flex-start;background:var(--card);box-shadow:var(--shadow);border-bottom-left-radius:6px}
+.bub .acts{margin-top:8px;padding-top:8px;border-top:1px solid var(--sep);font-size:14px;color:var(--sub)}
+.bub .acts b{color:var(--green);font-weight:600}
+.bub .tools{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+.bub .tools button{border:0;background:var(--fill);border-radius:8px;padding:6px 10px;font-size:14px;cursor:pointer;color:var(--blue)}
+.aihello{color:var(--sub);font-size:16px}
+.aihello b{color:var(--ink);font-size:18px;display:block;margin-bottom:6px}
+.aiin{padding:10px 12px 14px;border-top:1px solid var(--sep);display:grid;gap:8px}
+.aiin textarea{width:100%;border:0;background:var(--fill);border-radius:12px;padding:10px 12px;font-size:17px;min-height:64px;max-height:240px;resize:vertical}
+.aiin .r2{display:flex;gap:8px}
+.aiin .r2 .btn{min-height:46px;font-size:17px}
+.aiin .r2 .btn.sec{flex:0 0 auto;width:auto}
+.atts{display:flex;flex-wrap:wrap;gap:6px}
+.aidrop{outline:3px dashed var(--blue);outline-offset:-8px}
+#aifab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));z-index:12;border:0;border-radius:99px;background:linear-gradient(135deg,#0a84ff,#5e5ce6);color:#fff;font-size:18px;font-weight:700;padding:14px 22px;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}
+body.hasai:not(.aion) #aifab{display:block}
+body.aion #ai{display:flex;flex-direction:column;background:var(--bg)}
+@media (max-width:999px){body.aion #ai{position:fixed;inset:0;z-index:15;padding-top:env(safe-area-inset-top)}}
+@media (min-width:1000px){
+ #shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+ body.aion #shell{grid-template-columns:250px minmax(0,1fr) minmax(340px,26vw)}
+ body.aion #ai{position:sticky;top:0;height:100vh;border-left:1px solid var(--sep)}
+ #side{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto;background:var(--card);border-right:1px solid var(--sep);padding:14px 10px}
+ .nav .in{max-width:none;padding:0 24px}
+ .wrap{max-width:980px;padding:0 32px 60px}
+ .wrap.wide{max-width:1600px}
+ .mob{display:none}
+ .sheet{left:250px}
+ body.aion .sheet{right:max(340px,26vw)}
+}
+@media (min-width:1000px) and (max-width:1300px){body.aion #shell{grid-template-columns:220px minmax(0,1fr) 360px}.sheet{left:220px}body.aion .sheet{right:360px}}
 </style>
 </head>
 <body>
-<div class="nav"><div class="in" id="nav"></div></div>
-<main class="wrap" id="app"><h1>Fitova</h1><p class="lead">Загрузка…</p></main>
+<div id="shell"><aside id="side" aria-label="Menu"></aside><div id="mainc"><div class="nav"><div class="in" id="nav"></div></div>
+<main class="wrap" id="app"><h1>Fitova</h1><p class="lead">Загрузка…</p></main></div><aside id="ai" aria-label="AI assistant"></aside></div><button id="aifab" type="button">✦ AI</button><input type="file" id="aifile" multiple hidden>
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script>
 {
-const VER = '1.2.0';
+const VER = '2.0.0';
 const KEY = 'playbook.v1';
 
 /* ---------- Язык ---------- */
@@ -629,7 +708,8 @@ const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="
 const OPEN='open', CLOSED='closed';
 
 /* ---------- Хранение и миграция ---------- */
-function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); canStore = true; } catch(e) { canStore = false; } }
+function save(){ let ready = false; try { const cp = R && R.pid ? S.projects.find(x=>x.id===R.pid) : null; if(cp) cp.upd = Date.now(); ready = typeof syncSoon==='function' && DB!==undefined; } catch(e) {} saveLocal(); if(ready) syncSoon(); }
+function saveLocal(){ try { localStorage.setItem(KEY, JSON.stringify(S)); canStore = true; } catch(e) { canStore = false; } }
 const rev = k => { const m={}; Object.entries(E[k]).forEach(([c,v])=>{ m[v[0]]=c; m[v[1]]=c; }); return m; };
 const MIG = {type:{'Отделка (fit-out)':'fitout','Офис':'office','Частная резиденция':'residence','Переезд компании':'relocation','Новое строительство':'newbuild','Другое':'other'},model:{'Раздельно':'sep','Под ключ':'dnb'}};
 function mig(k,v){ if(v==null||v==='') return v; if(E[k] && E[k][v]) return v; const m=rev(k); if(k==='resp'&&v==='Передать') return 'transfer'; return m[v]||v; }
@@ -811,6 +891,8 @@ function render(){
   h = s==='pass'?vPass(p): s==='st'?(R.sub!==''?vStage(p,+R.sub):vStages(p)): s==='reg'?(R.sub?vReg(p,R.sub):vRegs(p)): s==='fidic'?vFidic(p): s==='rep'?vRep(p): s==='meet'?vMeet(p): s==='tpl'?(R.sub?vTpl(p,R.sub):vTpls(p)): s==='file'?vFile(p): s==='plan'?vPlan(p): s==='cost'?vCost(p): vProj(p);
  }
  $('#app').innerHTML = h;
+ $('#app').classList.toggle('wide',!!p && !R.sec);
+ side(); renderAI(false); layout();
  if(act){ const e=document.getElementById(act); if(e && e.focus) e.focus({preventScroll:true}); }
 }
 function rerender(){ const y=window.scrollY; render(); window.scrollTo(0,y); }
@@ -849,7 +931,8 @@ function vHome(){
  }
  h += '<h2>'+L('Язык','Language')+'</h2><div class="group" style="padding:12px"><div class="seg"><button data-a="setLang" data-v="ru" class="'+(EN()?'':'on')+'">Русский</button><button data-a="setLang" data-v="en" class="'+(EN()?'on':'')+'">English</button></div></div>';
  h += '<div class="group" style="margin-top:22px">'+row('#about','#8e8e93','?',L('Правила и стандарты','Rules and standards'),L('Шесть правил, принципы PMBOK, ритм управления','Six rules, PMBOK principles, management rhythm'))+'</div>';
- h += '<p class="foot">Fitova, '+L('версия ','version ')+VER+'<br>'+L('Данные хранятся только на этом устройстве','Data is stored on this device only')+'</p>';
+ h += '<h2>'+L('Где хранить проекты','Where to keep projects')+'</h2><div class="group" style="padding:12px"><div class="seg"><button data-ai="cloud" data-v="1" class="'+(cloudOn()?'on':'')+'">'+L('Облако Claude, только у меня','Claude cloud, private to me')+'</button><button data-ai="cloud" data-v="0" class="'+(cloudOn()?'':'on')+'">'+L('Только это устройство','This device only')+'</button></div><p class="foot" style="text-align:left;margin:10px 4px 0">'+L('В облаке проекты видны с любого компьютера и телефона, где вы вошли в Claude. Другие люди их не видят.','In the cloud, projects open on any computer or phone where you are signed in to Claude. Nobody else can see them.')+'</p></div>';
+ h += '<p class="foot">Fitova, '+L('версия ','version ')+VER+'<br>'+esc(syncText())+'</p>';
  return h;
 }
 
@@ -870,43 +953,74 @@ function vAbout(){
 
 function vProj(p){
  nav(p.name,['',L('Проекты','Projects')]);
- const cs=curStage(p), st=stopped(p), m=moneyCalc(p), e=evm(p);
+ const cs=curStage(p), st=stopped(p), m=moneyCalc(p), e=evm(p), H='#p-'+p.id;
  const left = p.pass.end ? diff(today(),p.pass.end) : null;
  const risks = p.reg.risks.filter(r=>r.status!==CLOSED && r.kind!=='opp');
  const hi = risks.filter(r=>riskScore(r)>=15).length;
  const iss = p.reg.issues.filter(r=>r.status!==CLOSED).length;
  const prog = cs<STAGES.length ? stageProgress(p,cs) : null;
- let h = '<h1>'+esc(p.name)+'</h1><p class="lead">'+esc(el('type',p.type))+' · '+scale(p).t.toLowerCase()+L(' проект',' project')+(p.pass.start?' · '+L('с ','from ')+fd(p.pass.start):'')+'</p>';
- h += '<div class="tiles">';
- h += '<a class="tile" href="#p-'+p.id+'-st'+(cs<STAGES.length?'-'+cs:'')+'" style="color:inherit"><small>'+L('Этап','Stage')+'</small><b>'+(st?L('Остановлен','Stopped'):cs<STAGES.length?STAGES[cs].n:L('Завершён','Completed'))+'</b><span>'+(cs<STAGES.length&&!st?esc(tx(STAGES[cs].t))+'<div class="bar"><i style="width:'+Math.round(prog.done/prog.all*100)+'%"></i></div>':'')+'</span></a>';
- h += '<a class="tile" href="#p-'+p.id+'-pass" style="color:inherit"><small>'+L('Прогноз стоимости','Cost forecast')+'</small><b style="color:'+(m.over?'var(--red)':'inherit')+'">'+(m.budget?Math.round(m.forecast/m.budget*100)+'%':L('нет бюджета','no budget'))+'</b><span>'+(m.budget?L('от бюджета ','of budget ')+short(m.budget,p):L('Укажите бюджет в паспорте','Set the budget in the charter'))+'</span></a>';
- h += '<div class="tile"><small>'+L('До сдачи','To handover')+'</small><b style="color:'+(left!==null&&left<0?'var(--red)':'inherit')+'">'+(left===null?L('не указано','not set'):left<0?L('прошла','passed'):days(left))+'</b><span>'+(p.pass.end?fd(p.pass.end):'')+'</span></div>';
- h += '<a class="tile" href="#p-'+p.id+'-reg-risks" style="color:inherit"><small>'+L('Риски и проблемы','Risks and issues')+'</small><b>'+risks.length+' · '+iss+'</b><span>'+(hi?'<span style="color:var(--red)">'+L('высоких рисков ','high risks ')+hi+'</span>':L('высоких рисков нет','no high risks'))+'</span></a>';
- if(e) h += '<a class="tile" href="#p-'+p.id+'-rep" style="color:inherit"><small>CPI</small><b class="c'+idxCls(e.cpi)+'">'+(e.cpi==null?'–':f2(e.cpi))+'</b><span>'+L('стоимость','cost')+'</span></a><a class="tile" href="#p-'+p.id+'-rep" style="color:inherit"><small>SPI</small><b class="c'+idxCls(e.spi)+'">'+(e.spi==null?'–':f2(e.spi))+'</b><span>'+L('сроки','schedule')+'</span></a>';
+ const sc = p.tasks.length ? sched(p) : null;
+ let h = '<h1>'+esc(p.name)+'</h1><p class="lead">'+esc(el('type',p.type))+' · '+scale(p).t.toLowerCase()+L(' проект',' project')+(p.pass.start?' · '+L('с ','from ')+fd(p.pass.start):'')+(p.pass.goal?'<br>'+esc(p.pass.goal):'')+'</p>';
+ const kt = (href,label,val,sub,cls) => '<a class="tile" href="'+href+'" style="color:inherit"><small>'+label+'</small><b class="'+(cls||'')+'">'+val+'</b><span>'+(sub||'')+'</span></a>';
+ h += '<div class="kpis">';
+ h += kt(H+'-st'+(cs<STAGES.length?'-'+cs:''),L('Этап','Stage'),st?L('Остановлен','Stopped'):cs<STAGES.length?STAGES[cs].n:L('Завершён','Completed'),cs<STAGES.length&&!st?esc(tx(STAGES[cs].t))+'<div class="bar"><i style="width:'+Math.round(prog.done/prog.all*100)+'%"></i></div>':'');
+ h += kt(H+'-cost',L('Прогноз стоимости','Cost forecast'),m.budget?Math.round(m.forecast/m.budget*100)+'%':L('нет бюджета','no budget'),m.budget?L('от бюджета ','of budget ')+short(m.budget,p):L('Укажите бюджет в паспорте','Set the budget in the charter'),m.over?'cr':'');
+ h += kt(H+'-plan',L('До сдачи','To handover'),left===null?L('не указано','not set'):left<0?L('прошла','passed'):days(left),p.pass.end?fd(p.pass.end):'',left!==null&&left<0?'cr':'');
+ if(sc) h += kt(H+'-plan',L('Окончание по графику','Forecast finish'),fdn(sc.end),sc.bend?(sc.slip>0?'<span class="cr">'+L('отставание ','behind ')+days(sc.slip)+'</span>':L('в базовом плане','on baseline')):L('базовый план не зафиксирован','no baseline yet'),sc.bend&&sc.slip>0?'cr':'');
+ h += kt(H+'-reg-risks',L('Риски и проблемы','Risks and issues'),risks.length+' · '+iss,hi?'<span class="cr">'+L('высоких рисков ','high risks ')+hi+'</span>':L('высоких рисков нет','no high risks'));
+ h += kt(H+'-rep',L('Ждёт владельца','Waiting for owner'),String(ownerAsks(p).length),L('решений нужно','decisions needed'),ownerAsks(p).length?'co':'');
+ if(e) h += kt(H+'-rep','CPI',e.cpi==null?'–':f2(e.cpi),L('стоимость','cost'),'c'+idxCls(e.cpi))+kt(H+'-rep','SPI',e.spi==null?'–':f2(e.spi),L('сроки','schedule'),'c'+idxCls(e.spi));
  h += '</div>';
  const dl = deadlines(p), now = today(), wk = addDays(now,7);
  const g1 = dl.filter(x=>x.d<now), g2 = dl.filter(x=>x.d===now), g3 = dl.filter(x=>x.d>now&&x.d<=wk), asks = ownerAsks(p);
- h += '<h2>'+L('Что горит','What needs attention')+'</h2><div class="tiles"><div class="tile"><small>'+L('Просрочено','Overdue')+'</small><b class="'+(g1.length?'cr':'cg')+'">'+g1.length+'</b></div><div class="tile"><small>'+L('Сегодня','Today')+'</small><b class="'+(g2.length?'co':'')+'">'+g2.length+'</b></div><div class="tile"><small>'+L('На 7 дней','Next 7 days')+'</small><b>'+g3.length+'</b></div><div class="tile"><small>'+L('Решения владельца','Owner decisions')+'</small><b class="'+(asks.length?'co':'')+'">'+asks.length+'</b></div></div>';
- if(g1.length) h += '<h2>'+L('Просрочено','Overdue')+'</h2>'+dlList(g1,false,8);
- if(g2.length) h += '<h2>'+L('Сегодня','Today')+'</h2>'+dlList(g2,false,8);
- h += '<h2>'+L('На неделю','This week')+'</h2>'+dlList(g3,false,8);
- if(asks.length) h += '<h2>'+L('Ждёт решения владельца','Waiting for the owner')+'</h2><div class="group">'+asks.map(x=>srow(esc(x),'')).join('')+'</div>';
+ const cnt = (n,c) => '<span class="pill '+(n?c:'')+'">'+n+'</span>';
+ const cards = [];
+ let hot = '<div class="card"><h3>'+L('Что горит','What needs attention')+'<span>'+cnt(g1.length,'r')+' '+cnt(g2.length,'o')+' '+cnt(g3.length,'b')+'</span></h3>';
+ const hl = g1.concat(g2,g3);
+ hot += hl.length ? dlList(hl,false,9) : '<div class="empty">'+L('Ничего не горит. На неделю сроков нет','Nothing urgent. No deadlines this week')+'</div>';
+ hot += '</div>'; cards.push(hot);
+ if(asks.length) cards.push('<div class="card"><h3>'+L('Ждёт решения владельца','Waiting for the owner')+cnt(asks.length,'o')+'</h3><div class="group">'+asks.slice(0,6).map(x=>srow(esc(x),'')).join('')+'</div></div>');
+ // график
+ let gc = '<div class="card"><h3>'+L('График','Schedule')+'<a href="'+H+'-plan">'+L('Открыть','Open')+' ›</a></h3>';
+ if(sc){
+  const top = treeOrder(p).filter(t=>!t.par).slice(0,10);
+  let a = sc.start||p.pass.start, b = sc.end; if(p.pass.end && p.pass.end>b) b=p.pass.end; if(sc.bend && sc.bend>b) b=sc.bend;
+  const tot = Math.max(1,diff(a,b)+1), pos = d => Math.max(0,Math.min(100,diff(a,d)/tot*100));
+  gc += '<div class="mini">'+top.map(t=>{ const r=sc.T[t.id]; if(!r||!r.es) return ''; const l=pos(r.es), w=Math.max(1.5,pos(addDays(r.ef,1))-l);
+   return '<div class="mrow"><span title="'+esc(t.name)+'">'+esc(r.wbs+' '+(t.name||''))+'</span><div class="mtr"><i class="'+(r.crit?'crit':'')+'" style="left:'+l+'%;width:'+w+'%"><u style="width:'+Math.min(100,num(t.pct))+'%"></u></i>'+(now>=a&&now<=b?'<b style="left:'+pos(now)+'%"></b>':'')+'</div></div>'; }).join('')+'</div>';
+  gc += '<p class="foot" style="margin-top:10px;text-align:left">'+fd(a)+' → '+fd(b)+L('. Красная линия сегодня, красные полосы на критическом пути','. Red line is today, red bars are on the critical path')+'</p>';
+ } else gc += '<p class="aihello">'+L('Плана ещё нет. Создайте его из шаблона по этапам или попросите помощника.','No plan yet. Create it from the stage template or ask the assistant.')+'</p><button class="btn sec" data-a="seedPlan">'+L('Создать план по этапам','Create plan from stages')+'</button>';
+ gc += '</div>'; cards.push(gc);
+ // бюджет
+ let bc = '<div class="card"><h3>'+L('Деньги','Money')+'<a href="'+H+'-cost">'+L('Открыть','Open')+' ›</a></h3>';
+ bc += '<div class="kpis" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px">'+[[L('Бюджет','Budget'),short(m.budget,p),''],[L('Прогноз','Forecast'),short(m.forecast,p),m.over?'cr':''],[L('Оплачено','Paid'),short(m.paid,p),'']].map(x=>'<div><small style="color:var(--sub);font-size:14px">'+x[0]+'</small><div class="big '+x[2]+'">'+x[1]+'</div></div>').join('')+'</div>';
+ if(p.cost.length){
+  const lc = p.cost.map(l=>[l,lineCalc(p,l)]), mx = Math.max(1,...lc.map(x=>Math.max(x[1].budget,x[1].fc)));
+  bc += '<div class="mini">'+lc.slice(0,8).map(([l,c])=>'<div class="bl"><div style="display:flex;justify-content:space-between;gap:8px"><span>'+esc(l.name)+'</span><small class="'+(c.over?'cr':'')+'">'+short(c.fc,p)+' / '+short(c.budget,p)+'</small></div><div class="btr"><i class="'+(c.over?'ov':'')+'" style="width:'+(c.fc/mx*100)+'%"></i><u style="width:'+(c.paid/mx*100)+'%"></u></div></div>').join('')+'</div>';
+ } else bc += '<button class="btn sec" data-a="seedCost">'+L('Разбить бюджет на статьи','Split budget into lines')+'</button>';
+ bc += '</div>'; cards.push(bc);
+ // риски
+ const top5 = p.reg.risks.filter(r=>r.status!==CLOSED).sort((a,b)=>riskScore(b)-riskScore(a)).slice(0,5);
+ cards.push('<div class="card"><h3>'+L('Главные риски','Top risks')+'<a href="'+H+'-reg-risks">'+L('Все','All')+' ›</a></h3>'+(top5.length?'<div class="group">'+top5.map(r=>'<button class="row" data-a="editRec" data-k="risks" data-id="'+r.id+'"><span class="tx"><b>'+esc(r.no+' '+recTitle(r))+'</b><small>'+esc(el('resp',r.resp))+(r.owner?' · '+esc(r.owner):'')+'</small></span><span class="pill '+riskCls(riskScore(r),r)+'">'+riskScore(r)+'</span></button>').join('')+'</div>':'<div class="empty">'+L('Рисков пока нет','No risks yet')+'</div>')+'</div>');
+ // FIDIC
+ const fx = dl.filter(x=>x.f).slice(0,5);
+ const oc = p.reg.claims.filter(r=>r.status!==CLOSED).length;
+ cards.push('<div class="card"><h3>'+L('Сроки FIDIC','FIDIC deadlines')+'<a href="'+H+'-fidic">'+L('Открыть','Open')+' ›</a></h3>'+(fx.length?dlList(fx,false,5):'<div class="empty">'+(oc?L('Ближайших шагов нет','No upcoming steps'):L('Открытых претензий нет','No open claims'))+'</div>')+'</div>');
+ h += '<div class="dash">'+cards.join('')+'</div>';
  h += '<h2>'+L('Быстро добавить','Quick add')+'</h2><div class="qa"><button class="btn sec" data-a="addTask">+ '+L('Задача','Task')+'</button><button class="btn sec" data-a="qa" data-k="issues">+ '+L('Проблема','Issue')+'</button><button class="btn sec" data-a="qa" data-k="risks">+ '+L('Риск','Risk')+'</button><button class="btn sec" data-a="qa" data-k="letters">+ '+L('Письмо','Letter')+'</button><button class="btn sec" data-a="qa" data-k="changes">+ '+L('Изменение','Change')+'</button><button class="btn sec" data-a="qa" data-k="invoices">+ '+L('Счёт','Invoice')+'</button></div>';
- const H = '#p-'+p.id;
  const open = k => p.reg[k].filter(r=>r.status!==CLOSED).length;
  const regOpen = REG.filter(r=>!['comms','stake'].includes(r.k)).reduce((a,r)=>a+open(r.k),0);
- h += '<h2>'+L('Разделы','Sections')+'</h2><div class="group">'+
+ h += '<div class="mob"><h2>'+L('Разделы','Sections')+'</h2><div class="group">'+
   row(H+'-pass','#8e8e93',L('П','C'),L('Паспорт проекта','Project charter'),L('Цель, ценность, бюджет, сроки, команда, договор','Goal, value, budget, dates, team, contract'))+
-  row(H+'-plan','#0a84ff',L('Г','G'),L('План и график','Plan and schedule'),p.tasks.length?L('Задач: ','Tasks: ')+p.tasks.length+L(', окончание ',', finish ')+fd(sched(p).end):L('WBS, задачи, Гантт, критический путь','WBS, tasks, Gantt, critical path'))+
+  row(H+'-plan','#0a84ff',L('Г','G'),L('План и график','Plan and schedule'),p.tasks.length?L('Задач: ','Tasks: ')+p.tasks.length+L(', окончание ',', finish ')+fd(sc.end):L('WBS, задачи, Гантт, критический путь','WBS, tasks, Gantt, critical path'))+
   row(H+'-cost','#30d158',L('Б','B'),L('Бюджет','Budget'),p.cost.length?L('Статей: ','Lines: ')+p.cost.length+L(', прогноз ',', forecast ')+short(m.forecast,p):L('Статьи, обязательства, счета, прогноз','Lines, commitments, invoices, forecast'))+
   row(H+'-st','#34c759',L('Э','S'),L('Этапы и контрольные точки','Stages and gates'),L('Чек-листы выхода и решения владельца','Exit checklists and owner decisions'))+
   row(H+'-reg','#ff9500',L('Р','R'),L('Реестры','Registers'),L('Открытых записей: ','Open records: ')+regOpen)+
   row(H+'-fidic','#af52de','F',L('Сроки FIDIC','FIDIC deadlines'),L('Уведомления и претензии: ','Notices and claims: ')+open('claims'))+
-  '</div><h2>'+L('Документы','Documents')+'</h2><div class="group">'+
   row(H+'-rep','#007aff',L('О','R'),L('Недельный отчёт владельцу','Weekly owner report'),L('Собирается сам из данных','Built from project data'))+
   row(H+'-meet','#5856d6',L('С','M'),L('Протокол совещания','Meeting minutes'),L('Протоколов: ','Minutes: ')+p.meet.length)+
   row(H+'-tpl','#a2845e',L('Ш','T'),L('Шаблоны','Templates'),L('Уведомление, RACI, сравнение предложений','Notice, RACI, bid comparison'))+
-  row(H+'-file','#636366',L('Ф','F'),L('Файл проекта','Project file'),L('Сохранить, загрузить, календарь','Save, load, calendar'))+'</div>';
+  row(H+'-file','#636366',L('Ф','F'),L('Файл проекта','Project file'),L('Сохранить, загрузить, календарь','Save, load, calendar'))+'</div></div>';
  return h;
 }
 
@@ -1249,7 +1363,7 @@ function vFile(p){
  return '<h1>'+L('Файл проекта','Project file')+'</h1><p class="lead">'+L('Весь проект в одном файле. Его можно передать на другое устройство или хранить как копию.','The whole project in one file. Move it to another device or keep it as a backup.')+'</p>'+
  '<div class="btns"><button class="btn" data-a="exportOne">'+L('Сохранить проект в файл','Save project to file')+'</button><button class="btn sec" data-a="import">'+L('Загрузить проект из файла','Load project from file')+'</button></div>'+
  '<h2>'+L('Календарь','Calendar')+'</h2><div class="note">'+(EN()?'The file has '+n+(n===1?' deadline':' deadlines')+' with reminders. Open it on your phone and the deadlines are added to your calendar.':'В файле '+n+' '+plural(n,'срок','срока','сроков')+' с напоминаниями. Откройте его на телефоне, и сроки добавятся в календарь.')+'</div>'+
- '<div class="btns"><button class="btn sec" data-a="ics">'+L('Сроки в календарь','Deadlines to calendar')+'</button></div>'+
+ '<div class="btns"><button class="btn sec" data-a="ics">'+L('Сроки в календарь','Deadlines to calendar')+'</button>'+(MCP?'<button class="btn sec" data-ai="gcal">'+L('Сроки в Google Календарь','Deadlines to Google Calendar')+'</button>':'')+'</div>'+
  '<h2>'+L('Удаление','Delete')+'</h2><div class="btns"><button class="btn ghost" data-a="delProj">'+L('Удалить проект','Delete project')+'</button></div>';
 }
 
@@ -1535,8 +1649,437 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeSheet(); });
 $('#file').addEventListener('change',e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader(); rd.onload=()=>importData(String(rd.result)); rd.onerror=()=>toast(L('Не получилось прочитать файл','Could not read the file')); rd.readAsText(f); e.target.value=''; });
+/* ---------- v2: боковое меню ---------- */
+const SECS = [['', '◉', '#007aff', ['Обзор','Overview']],['plan','Г','#0a84ff',['План и график','Plan and schedule']],['cost','Б','#30d158',['Бюджет','Budget']],['st','Э','#34c759',['Этапы','Stages']],['reg','Р','#ff9500',['Реестры','Registers']],['fidic','F','#af52de',['Сроки FIDIC','FIDIC deadlines']],['rep','О','#007aff',['Отчёт владельцу','Owner report']],['meet','С','#5856d6',['Совещание','Meeting']],['tpl','Ш','#a2845e',['Шаблоны','Templates']],['pass','П','#8e8e93',['Паспорт','Charter']],['file','Ф','#636366',['Файл и календарь','File and calendar']]];
+function side(){
+ const s = $('#side'); if(!s) return;
+ const p = R.pid ? P() : null, sec = R.sec||'';
+ const it = (h,ico,col,t,on,extra) => '<a class="sl'+(on?' on':'')+'" href="'+h+'"><span class="si" style="background:'+col+'">'+ico+'</span><span class="st">'+t+'</span>'+(extra||'')+'</a>';
+ let h = '<a class="brand" href="#"><span class="logo">F</span>Fitova</a>';
+ h += '<div class="sg">'+L('Проекты','Projects')+'</div>';
+ h += S.projects.map(x=>it('#p-'+x.id,esc((x.name.trim()[0]||'P').toUpperCase()),'var(--blue)',esc(x.name),p&&x.id===p.id&&false)).join('');
+ h += '<button class="sl add" data-a="new"><span class="si">+</span><span class="st">'+L('Новый проект','New project')+'</span></button>';
+ if(p){
+  const H = '#p-'+p.id, od = deadlines(p).filter(x=>x.d<today()).length;
+  h += '<div class="sg" title="'+esc(p.name)+'">'+esc(p.name)+'</div>';
+  h += SECS.map(x=>it(H+(x[0]?'-'+x[0]:''),EN()&&x[1].match(/[А-Я]/)?tx(x[3])[0]:x[1],x[2],tx(x[3]),sec===x[0],!x[0]&&od?'<span class="bd">'+od+'</span>':'')).join('');
+ }
+ h += '<div class="sfoot">'+it('#about','?','#8e8e93',L('Правила и стандарты','Rules and standards'),sec==='about')+(AI?'<button class="sl" data-ai="toggle"><span class="si" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6)">✦</span><span class="st">'+L('Помощник','Assistant')+'</span></button>':'')+'<div class="ss">'+esc(syncText())+'</div><div class="ss">Fitova '+VER+'</div></div>';
+ s.innerHTML = h;
+}
+function layout(){
+ const b = document.body; if(!b) return;
+ const wide = window.matchMedia('(min-width:1000px)').matches;
+ b.classList.toggle('hasai',!!AI); const fab = $('#aifab'); if(fab) fab.textContent = '✦ '+L('Помощник','Assistant');
+ b.classList.toggle('aion',!!AI && (wide ? S.aiOpen!==false : aiMob));
+}
+let aiMob = false;
+window.addEventListener('resize',()=>layout());
+
+/* ---------- v2: облако Claude ---------- */
+let DB = null, UID = null, syncSt = 'off', syncT = null, syncBusy = false, syncBig = false;
+const sent = {};
+const cloudOn = () => S.cloud!==false;
+const projJson = p => JSON.stringify(p,(k,v)=>k==='upd'||k==='synced'?undefined:v);
+function syncText(){
+ if(!cloudOn()) return L('Данные только на этом устройстве','Data on this device only');
+ if(syncSt==='ok') return syncBig?L('Облако: проект слишком большой, часть не сохранена','Cloud: a project is too large to save'):L('Сохранено в облаке Claude','Saved to Claude cloud');
+ if(syncSt==='load') return L('Загрузка из облака…','Loading from cloud…');
+ if(syncSt==='err') return L('Облако недоступно, данные на устройстве','Cloud unavailable, data on this device');
+ return L('Данные на этом устройстве','Data on this device');
+}
+async function cloudInit(){
+ if(!window.claude || typeof window.claude.use!=='function' || !cloudOn()) { side(); return; }
+ try { DB = await window.claude.use('db'); const U = await window.claude.use('user'); UID = DB && U ? await U.id() : null; } catch(e) { DB = null; }
+ if(!DB || !UID){ DB = null; side(); return; }
+ syncSt = 'load'; side();
+ const col = DB.collection('data/users/'+UID);
+ let done = false;
+ const tm = setTimeout(()=>{ if(!done){ done = true; syncSt = 'err'; side(); } },10000);
+ try {
+  const snap = await col.get();
+  if(done) return; done = true; clearTimeout(tm);
+  const cache = !!(snap.metadata && snap.metadata.fromCache);
+  const cloud = {};
+  snap.docs.forEach(d=>{ const v = d.data(); if(v && typeof v.json==='string') cloud[d.id] = v; });
+  let changed = false;
+  Object.keys(cloud).forEach(id=>{
+   const v = cloud[id], i = S.projects.findIndex(x=>x.id===id), loc = S.projects[i];
+   if(!loc || num(v.upd) > num(loc.upd)){
+    try { const np = fix(JSON.parse(v.json)); np.upd = v.upd; np.synced = true; if(loc) S.projects[i] = np; else S.projects.push(np); sent[id] = v.json; changed = true; } catch(e) {}
+   } else { loc.synced = true; sent[id] = v.json; }
+  });
+  if(!cache){ const n = S.projects.length; S.projects = S.projects.filter(x=>cloud[x.id] || !x.synced); if(S.projects.length!==n) changed = true; }
+  syncSt = 'ok'; SC = null;
+  if(changed){ saveLocal(); render(); } else side();
+  cloudPush();
+ } catch(e) { if(!done){ done = true; clearTimeout(tm); } syncSt = 'err'; side(); }
+}
+function syncSoon(){ if(!DB || syncSt!=='ok') return; clearTimeout(syncT); syncT = setTimeout(cloudPush,1500); }
+async function cloudPush(){
+ if(!DB || syncSt!=='ok' || !cloudOn()) return;
+ if(syncBusy){ syncSoon(); return; }
+ syncBusy = true;
+ const col = DB.collection('data/users/'+UID);
+ try {
+  syncBig = false;
+  for(const p of S.projects.slice()){
+   const j = projJson(p);
+   if(j===sent[p.id]) continue;
+   if(j.length > 250000){ syncBig = true; continue; }
+   if(!p.upd) p.upd = Date.now();
+   await col.doc(p.id).set({json:j,upd:p.upd,name:String(p.name).slice(0,200),ver:VER});
+   sent[p.id] = j; p.synced = true;
+  }
+  for(const id of Object.keys(sent)){ if(!S.projects.some(x=>x.id===id)){ await col.doc(id).delete(); delete sent[id]; } }
+  saveLocal();
+ } catch(e) { syncSt = (e && (e.code==='revoked'||e.code==='quota_exceeded')) ? 'err' : syncSt; toast(L('Облако не сохранило изменения. Они есть на этом устройстве','Cloud did not save the changes. They are kept on this device')); }
+ syncBusy = false; side();
+}
+
+/* ---------- v2: ИИ помощник ---------- */
+let AI = null, AIlim = null, MCP = null, aiBusy = false, aiCtl = null, att = [], lastUndo = null, aiKey = null;
+S.chat = S.chat || {};
+async function capInit(){
+ if(!window.claude || typeof window.claude.use!=='function') return;
+ try { AI = await window.claude.use('sample'); } catch(e) { AI = null; }
+ if(AI){ try { AIlim = await AI.limits(); } catch(e) { AIlim = null; } }
+ try { MCP = await window.claude.use('mcp'); } catch(e) { MCP = null; }
+ layout(); side(); renderAI(true); if(R.pid && !R.sec) rerender();
+}
+const chatKey = () => R.pid && P() ? R.pid : '_home';
+const chatOf = k => (S.chat[k] = S.chat[k] || []);
+function fmtAI(t){
+ let s = esc(t||'');
+ s = s.replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/^#{1,4} *(.+)$/gm,'<b>$1</b>').replace(/^[-•] /gm,'• ').replace(/\n/g,'<br>');
+ return s;
+}
+function chipsFor(p){
+ if(!p) return [['newproj',L('Создать проект по описанию','Create a project from a description')],['hot',L('Что горит по всем проектам','What is urgent across projects')]];
+ const c = [['today',L('Что сделать сегодня','What to do today')],['doc',L('Разобрать письмо или документ','Process a letter or document')],['check',L('Проверь проект','Check the project')],['report',L('Отчёт владельцу','Owner report')],['reply',L('Ответ на письмо','Reply to a letter')]];
+ if(MCP){ c.push(['plaud',L('Протокол из записи Plaud','Minutes from a Plaud recording')]); c.push(['gcal',L('Сроки в Google Календарь','Deadlines to Google Calendar')]); }
+ return c;
+}
+function renderAI(full){
+ const box = $('#ai'); if(!box) return;
+ if(!AI){ box.innerHTML = ''; return; }
+ const p = R.pid ? P() : null, k = chatKey(), chat = chatOf(k);
+ if(!full && k===aiKey) return;
+ aiKey = k;
+ const keep = $('#aiq') ? $('#aiq').value : '';
+ let h = '<div class="aih"><span class="logo">✦</span><b>'+L('Помощник','Assistant')+'<small>'+(p?esc(p.name):L('Все проекты','All projects'))+'</small></b>'+(chat.length?'<button class="chip x" data-ai="clear">'+L('Очистить','Clear')+'</button>':'')+'<button class="aix" data-ai="toggle" aria-label="'+L('Закрыть','Close')+'">✕</button></div>';
+ h += '<div class="aim" id="aim">';
+ if(!chat.length) h += '<div class="aihello"><b>'+L('Чем помочь?','How can I help?')+'</b>'+(p?L('Вставьте письмо, протокол или счёт, перетащите файл (PDF, Word, фото, текст) или задайте вопрос. Я сам заведу задачи, риски, изменения, счета и сроки FIDIC, напишу отчёт или ответ. Всё, что я сделал, можно отменить одной кнопкой.','Paste a letter, minutes or an invoice, drop a file (PDF, Word, photo, text) or ask a question. I will create tasks, risks, changes, invoices and FIDIC deadlines myself and write reports or replies. Everything I do can be undone with one button.'):L('Опишите новый проект своими словами, и я создам его с планом и бюджетом. Или спросите, что горит по всем проектам.','Describe a new project in your own words and I will create it with a plan and budget. Or ask what is urgent across projects.'))+'</div>';
+ chat.forEach((m,i)=>{
+  if(m.r==='u'){ h += '<div class="bub u">'+esc(m.t)+'</div>'; return; }
+  h += '<div class="bub a" data-i="'+i+'">'+(m.t?fmtAI(m.t):'<span class="aihello">'+L('Думаю…','Thinking…')+'</span>');
+  if(m.acts && m.acts.length) h += '<div class="acts"><b>'+(m.undone?L('Отменено','Undone'):L('Сделано','Done'))+'</b><br>'+m.acts.map(esc).join('<br>')+'</div>';
+  if(m.t && !(aiBusy && i===chat.length-1)) h += '<div class="tools"><button data-ai="copy" data-i="'+i+'">'+L('Скопировать','Copy')+'</button>'+(lastUndo && lastUndo.msg===m && !m.undone?'<button data-ai="undo">'+L('Отменить действия','Undo actions')+'</button>':'')+'</div>';
+  h += '</div>';
+ });
+ h += '</div>';
+ h += '<div class="aiin">';
+ if(!aiBusy) h += '<div class="chips">'+chipsFor(p).map(c=>'<button class="chip" data-ai="chip" data-c="'+c[0]+'">'+c[1]+'</button>').join('')+'</div>';
+ if(att.length) h += '<div class="atts">'+att.map((f,i)=>'<button class="chip x" data-ai="unatt" data-i="'+i+'">📎 '+esc(f.name)+' ✕</button>').join('')+'</div>';
+ h += '<textarea id="aiq" rows="3" placeholder="'+L('Спросите или вставьте текст письма','Ask or paste a letter')+'"></textarea>';
+ h += '<div class="r2">'+(aiBusy?'<button class="btn rd" data-ai="stop">'+L('Остановить','Stop')+'</button>':'<button class="btn sec" data-ai="attach">📎 '+L('Файл','File')+'</button><button class="btn" data-ai="send">'+L('Отправить','Send')+'</button>')+'</div></div>';
+ box.innerHTML = h;
+ const q = $('#aiq'); if(q) q.value = keep;
+ const mm = $('#aim'); if(mm) mm.scrollTop = mm.scrollHeight;
+}
+function paintLast(msg){
+ const mm = $('#aim'); if(!mm) return;
+ const b = mm.querySelector('.bub.a:last-child'); if(b) b.innerHTML = fmtAI(msg.t);
+ mm.scrollTop = mm.scrollHeight;
+}
+function aiOpenPanel(){ if(window.matchMedia('(min-width:1000px)').matches) S.aiOpen = true; else aiMob = true; saveLocal(); layout(); renderAI(true); }
+function aiNote(t){ chatOf(chatKey()).push({r:'a',t,at:Date.now()}); aiOpenPanel(); }
+const cut = (s,n) => { s = String(s==null?'':s).replace(/\s+/g,' ').trim(); return s.length>n ? s.slice(0,n)+'…' : s; };
+const isoOk = s => typeof s==='string' && /^\d{4}-\d{2}-\d{2}$/.test(s) && !!pd(s);
+
+function ftype(t){ if(t.startsWith('sel:')) return '['+Object.keys(E[t.slice(4)]).join('|')+']'; return t==='n15'?'integer 1..5': (t==='money'||t==='num')?'number': t==='date'?'date': t==='line'?'budget line name':'string'; }
+const regSchema = () => REG.map(d=>'- '+d.k+' ('+d.one[1]+'): '+d.f.filter(f=>f[0]!=='text').map(f=>f[0]+' '+ftype(f[2])+' "'+f[1][1]+'"').join(', ')).join('\n');
+function ctx(p){
+ const o = [], a = p.pass;
+ o.push('Project: '+p.name+' | type '+p.type+' | goal: '+cut(a.goal,300)+' | owner value: '+cut(a.value,200)+' | success: '+cut(a.success,200)+' | scope: '+cut(a.scope,400)+' | excluded: '+cut(a.out,200)+' | constraints: '+cut(a.constraints,200));
+ o.push('Budget '+num(a.budget)+' '+(a.cur||'AED')+', contingency '+num(a.resP)+'%, PM decision limit '+num(a.limit)+', start '+a.start+', handover '+a.end+', defects period '+a.wm+' months, contract '+a.form+', delivery '+a.model);
+ o.push('Team: '+a.team.filter(t=>t.name).map(t=>t.role+'='+t.name+(t.org?' ('+t.org+')':'')).join(', '));
+ const cs = curStage(p);
+ if(cs<STAGES.length){ const pr = stageProgress(p,cs); const c = p.st[STAGES[cs].id].c; o.push('Current stage '+STAGES[cs].n+' '+STAGES[cs].t[1]+', exit checklist '+pr.done+'/'+pr.all+'. Open checklist items: '+stageItems(p,cs).filter(x=>!c[x.k]).slice(0,25).map(x=>cut(x.t,90)).join(' | ')); } else o.push('All stages completed');
+ const m = moneyCalc(p); o.push('Money: forecast '+Math.round(m.forecast)+', committed '+Math.round(m.commit)+', paid '+Math.round(m.paid)+', approved changes '+Math.round(m.appr)+', pending changes '+Math.round(m.pend)+', open claims '+Math.round(m.claims)+(m.over?' OVER BUDGET':''));
+ if(p.cost.length) o.push('Budget lines: '+p.cost.map(l=>{ const c = lineCalc(p,l); return l.name+' (budget '+c.budget+', forecast '+Math.round(c.fc)+', paid '+c.paid+')'; }).join(' | '));
+ const e = evm(p); if(e) o.push('EVM: CPI '+(e.cpi==null?'n/a':f2(e.cpi))+', SPI '+(e.spi==null?'n/a':f2(e.spi)));
+ if(p.tasks.length){
+  const s = sched(p); o.push('Schedule: forecast finish '+s.end+(s.bend?', baseline finish '+s.bend+', slip '+s.slip+' days':', no baseline'));
+  o.push('Tasks (wbs | name | start..finish | done % | assignee | flags):');
+  treeOrder(p).slice(0,220).forEach(t=>{ const r = s.T[t.id]; if(!r) return; o.push(r.wbs+' | '+cut(t.name,80)+' | '+r.es+'..'+r.ef+' | '+num(t.pct)+'% | '+(t.who||'')+' |'+(r.sum?' summary':'')+(t.ms?' milestone':'')+(r.crit&&!r.sum?' critical':'')); });
+ } else o.push('No tasks yet');
+ REG.forEach(def=>{
+  const all = p.reg[def.k], op = all.filter(r=>r.status!==CLOSED);
+  if(!all.length) return;
+  o.push('Register '+def.k+' (open '+op.length+', closed '+(all.length-op.length)+'):');
+  op.slice(-60).forEach(r=>o.push('  '+r.no+' | '+cut(r.text,200)+' | owner '+(r.owner||'')+' | due '+(recDue(p,def,r)||'')+def.f.filter(f=>f[0]!=='text' && r[f[0]]!=='' && r[f[0]]!=null).map(f=>' | '+f[0]+' '+(f[2]==='line'?((p.cost.find(l=>l.id===r[f[0]])||{}).name||''):cut(r[f[0]],100))).join('')));
+  all.filter(r=>r.status===CLOSED).slice(-5).forEach(r=>o.push('  closed '+r.no+' | '+cut(r.text,80)));
+ });
+ const dl = deadlines(p).filter(x=>diff(today(),x.d)<=30);
+ o.push('Deadlines, overdue and next 30 days: '+dl.slice(0,40).map(x=>x.d+' '+x.t).join(' | '));
+ const oa = openActions(p); if(oa.length) o.push('Open actions from minutes: '+oa.slice(0,40).map(x=>x.t+' / '+(x.who||'')+' / '+(x.due||'')).join(' | '));
+ if(p.md && p.md.acts.length) o.push('Draft minutes actions: '+p.md.acts.map(x=>x.t+' / '+(x.who||'')+' / '+(x.due||'')).join(' | '));
+ const asks = ownerAsks(p); if(asks.length) o.push('Waiting for owner: '+asks.join(' | '));
+ return o.join('\n').slice(0,100000);
+}
+function homeCtx(){
+ return S.projects.map(p=>{ const cs = curStage(p), m = moneyCalc(p), dl = deadlines(p); return 'Project '+p.name+' | type '+p.type+' | stage '+(cs<STAGES.length?STAGES[cs].n:'done')+' | handover '+p.pass.end+' | budget '+num(p.pass.budget)+' forecast '+Math.round(m.forecast)+' | overdue: '+dl.filter(x=>x.d<today()).slice(0,10).map(x=>x.d+' '+x.t).join('; ')+' | next: '+dl.filter(x=>x.d>=today()).slice(0,8).map(x=>x.d+' '+x.t).join('; '); }).join('\n') || 'No projects yet';
+}
+function buildPrompt(p,hist,q,files){
+ const lang = EN() ? 'English' : 'Russian';
+ let s = 'You are the AI assistant built into Fitova, a project management web app. The user is an owner side project manager in Dubai (fit-out, offices, residences, new build, FIDIC contracts) who wants to do the minimum by hand. Work like a senior PMP project manager (PMBOK 8th edition). Today is '+today()+'.\n';
+ s += 'Rules:\n- Reply in '+lang+' unless the user writes in another language. Be short and practical. Plain text, short paragraphs, simple "- " lists, **bold** is allowed. Never use semicolons. Never use long dashes or en dashes.\n';
+ if(p){
+  s += '- Use the tools to change the project whenever the request or the document implies it: incoming letters go to letters, agreed actions to tasks or meeting actions, threats and opportunities to risks, things that already happened to issues, variations and instructions to changes, invoices to invoices, events that may give time or money under FIDIC to claims (with the date of awareness), questions to rfi, materials and shop drawings to approvals, snags to defects. Do not ask permission, do it, then list briefly what you did with record numbers. The user can undo all your actions with one button.\n';
+  s += '- Do not duplicate records that already exist below. Update them instead. Never invent amounts, dates or names. Leave unknown fields out. The app fills default owners and due dates.\n- Write record texts in '+lang+', one or two sentences.\n- When asked to write a letter, report or reply, give the finished text ready to send.\n- Dates are YYYY-MM-DD. Refer to tasks by WBS number and to records by their number.\n';
+  s += 'Registers and their extra fields (every record also has text, owner, due):\n'+regSchema()+'\n';
+  s += '<project>\n'+ctx(p)+'\n</project>\n';
+ } else {
+  s += '- If the user describes a new project, call create_project with what is known, then say what you created.\n<projects>\n'+homeCtx()+'\n</projects>\n';
+ }
+ const hs = hist.slice(-10).map(m=>(m.r==='u'?'User: ':'Assistant: ')+cut(m.t,1500)).join('\n');
+ if(hs) s += '<conversation>\n'+hs+'\n</conversation>\n';
+ files.filter(f=>f.text).forEach(f=>{ s += '<document name="'+f.name.replace(/"/g,'')+'">\n'+String(f.text).slice(0,120000)+'\n</document>\n'; });
+ if(files.some(f=>f.blob)) s += 'Images are attached. Read them as documents.\n';
+ s += '<request>\n'+q+'\n</request>';
+ return s.slice(0,240000);
+}
+
+/* Инструменты, которыми ИИ меняет проект */
+function setFields(p,def,r,f){
+ if(!f || typeof f!=='object') return;
+ def.f.forEach(([k,,t])=>{
+  if(k==='text' || f[k]===undefined || f[k]===null || f[k]==='') return;
+  const v = f[k];
+  if(t.startsWith('sel:')){ const en = t.slice(4), c = mig(en,String(v)); if(E[en][c]) r[k] = c; }
+  else if(t==='n15'){ const n = Math.round(num(v)); if(n>=1&&n<=5) r[k] = n; }
+  else if(t==='money'||t==='num'){ const n = num(v); if(isFinite(n)) r[k] = n; }
+  else if(t==='date'){ if(isoOk(v)) r[k] = v; }
+  else if(t==='line'){ const s = String(v).toLowerCase(); const l = p.cost.find(x=>x.id===v) || p.cost.find(x=>x.name.toLowerCase()===s) || p.cost.find(x=>x.name.toLowerCase().includes(s)||s.includes(x.name.toLowerCase())); if(l) r[k] = l.id; }
+  else r[k] = String(v).slice(0,2000);
+ });
+}
+function projTools(p,acts){
+ const regKeys = REG.map(r=>r.k);
+ const byWbs = w => { SC = null; const s = sched(p); return p.tasks.find(t=>s.T[t.id] && s.T[t.id].wbs===String(w).trim()); };
+ const findRec = (k,no) => (p.reg[k]||[]).find(r=>String(r.no).toLowerCase()===String(no).trim().toLowerCase());
+ const wbsOf = t => { SC = null; const r = sched(p).T[t.id]; return r ? r.wbs : ''; };
+ const str = {type:'string'}, numt = {type:'number'};
+ return [
+  {name:'add_record',description:'Add a record to a project register. register is one of: '+regKeys.join(', ')+'. fields holds the register specific fields listed in the instructions.',inputSchema:{type:'object',properties:{register:{type:'string',enum:regKeys},text:str,owner:str,due:{type:'string',description:'YYYY-MM-DD'},fields:{type:'object'}},required:['register','text']},
+   execute:i=>{ const def = REGK[i.register]; if(!def) throw new Error('Unknown register'); const r = newRec(p,def,{}); r.text = String(i.text||'').trim(); if(i.owner) r.owner = String(i.owner); if(isoOk(i.due)) r.due = i.due; setFields(p,def,r,i.fields); r.ai = true; pushRec(p,def,r); acts.push('+ '+tx(def.one)+' '+r.no+': '+recTitle(r)); return {ok:true,no:r.no}; }},
+  {name:'update_record',description:'Change an existing register record found by its number. status can be open or closed.',inputSchema:{type:'object',properties:{register:{type:'string',enum:regKeys},no:str,text:str,owner:str,due:str,status:{type:'string',enum:['open','closed']},fields:{type:'object'}},required:['register','no']},
+   execute:i=>{ const def = REGK[i.register], r = def && findRec(i.register,i.no); if(!r) throw new Error('Record not found'); if(i.text) r.text = String(i.text); if(i.owner) r.owner = String(i.owner); if(isoOk(i.due)) r.due = i.due; setFields(p,def,r,i.fields); if(i.status==='closed'){ r.status = CLOSED; r.closed = today(); } if(i.status==='open'){ r.status = OPEN; r.closed = ''; } acts.push('✎ '+r.no+(i.status==='closed'?L(' закрыт',' closed'):L(' изменён',' updated'))); return {ok:true}; }},
+  {name:'add_task',description:'Add a task or milestone to the WBS plan. after is a list of WBS numbers this task follows. parent is the WBS number of the summary task it belongs to.',inputSchema:{type:'object',properties:{name:str,dur:{type:'number',description:'working duration in calendar days'},start:{type:'string',description:'start no earlier than, YYYY-MM-DD'},after:{type:'array',items:str},parent:str,who:str,milestone:{type:'boolean'},cost:numt},required:['name']},
+   execute:i=>{ const t = {id:uid(),name:String(i.name).slice(0,200),par:'',dur:Math.max(1,Math.round(num(i.dur))||5),pred:[],pct:0,who:i.who?String(i.who):'',links:[],ai:true};
+    if(i.milestone) t.ms = true; if(isFinite(num(i.cost))&&num(i.cost)>0) t.cost = num(i.cost);
+    const par = i.parent ? byWbs(i.parent) : null; if(par) t.par = par.id;
+    (i.after||[]).forEach(w=>{ const x = byWbs(w); if(x && !(sched(p).T[x.id]||{}).sum) t.pred.push(x.id); });
+    if(isoOk(i.start)) t.start = i.start; else if(!t.pred.length) t.start = today();
+    let at = p.tasks.length; if(t.par){ const d = descendants(p,t.par); const idx = p.tasks.map((x,j)=>d.has(x.id)||x.id===t.par?j:-1).filter(j=>j>=0); at = Math.max(...idx)+1; }
+    p.tasks.splice(at,0,t); SC = null; const w = wbsOf(t); acts.push('+ '+L('Задача ','Task ')+w+' '+t.name); return {ok:true,wbs:w}; }},
+  {name:'update_task',description:'Change a task found by WBS number: progress percent, duration, start, assignee, name, predecessors.',inputSchema:{type:'object',properties:{wbs:str,pct:numt,dur:numt,start:str,who:str,name:str,after:{type:'array',items:str}},required:['wbs']},
+   execute:i=>{ const t = byWbs(i.wbs); if(!t) throw new Error('Task not found'); if(i.pct!=null){ const v = Math.max(0,Math.min(100,Math.round(num(i.pct)))); t.pct = v; t.done = v>=100 ? (t.done||today()) : ''; } if(i.dur) t.dur = Math.max(1,Math.round(num(i.dur))); if(isoOk(i.start)) t.start = i.start; if(i.who!=null) t.who = String(i.who); if(i.name) t.name = String(i.name); if(Array.isArray(i.after)){ t.pred = i.after.map(byWbs).filter(x=>x && x.id!==t.id).map(x=>x.id); } SC = null; acts.push('✎ '+L('Задача ','Task ')+i.wbs+(i.pct!=null?' '+t.pct+'%':'')); return {ok:true}; }},
+  {name:'add_meeting_action',description:'Add an agreed action to the draft minutes of the next meeting.',inputSchema:{type:'object',properties:{text:str,who:str,due:str},required:['text']},
+   execute:i=>{ const d = draft(p); d.acts.push({id:uid(),t:String(i.text),who:i.who?String(i.who):'',due:isoOk(i.due)?i.due:addDays(d.date||today(),7),done:false}); acts.push('+ '+L('Действие в протокол: ','Minutes action: ')+cut(i.text,80)); return {ok:true}; }},
+  {name:'set_meeting_notes',description:'Fill the draft minutes: date, safety notes and other discussion summary.',inputSchema:{type:'object',properties:{date:str,safety:str,misc:str}},
+   execute:i=>{ const d = draft(p); if(isoOk(i.date)) d.date = i.date; if(i.safety) d.safety = String(i.safety); if(i.misc) d.misc = String(i.misc); acts.push('✎ '+L('Черновик протокола','Draft minutes')); return {ok:true}; }},
+  {name:'update_charter',description:'Change a charter field. Text fields: name, goal, value, success, scope, out, constraints, assume. Number fields: budget, limit, contracts, paid, resP, wm. Date fields: start, end. Contract form field: form.',inputSchema:{type:'object',properties:{field:{type:'string',enum:['name','goal','value','success','scope','out','constraints','assume','budget','limit','contracts','paid','resP','wm','start','end','form']},value:{}},required:['field','value']},
+   execute:i=>{ const f = i.field, v = i.value; if(f==='name') p.name = String(v); else if(['budget','limit','contracts','paid','resP','wm'].includes(f)) p.pass[f] = num(v); else if(f==='start'||f==='end'){ if(!isoOk(v)) throw new Error('Bad date'); p.pass[f] = v; } else if(f==='form'){ if(!FORMS.includes(v)) throw new Error('Use one of '+FORMS.join(', ')); p.pass.form = v; } else p.pass[f] = String(v); SC = null; acts.push('✎ '+L('Паспорт: ','Charter: ')+f); return {ok:true}; }},
+  {name:'set_team_member',description:'Set a person in the project team. role is one of: '+Object.keys(E.role).join(', '),inputSchema:{type:'object',properties:{role:{type:'string',enum:Object.keys(E.role)},name:str,org:str,contact:str},required:['role','name']},
+   execute:i=>{ let m = p.pass.team.find(x=>x.role===i.role && (!x.name || x.name===i.name)); if(!m){ m = {role:i.role,name:'',org:'',contact:''}; p.pass.team.push(m); } m.name = String(i.name); if(i.org) m.org = String(i.org); if(i.contact) m.contact = String(i.contact); acts.push('✎ '+roleName(i.role)+': '+m.name); return {ok:true}; }},
+  {name:'create_plan_from_stages',description:'Create the standard WBS plan from the playbook stages when the project has no tasks yet.',inputSchema:{type:'object',properties:{}},
+   execute:()=>{ if(p.tasks.length) throw new Error('Plan already exists'); seedPlan(p); acts.push('+ '+L('План по этапам','Plan from stages')); return {ok:true,tasks:p.tasks.length}; }},
+  {name:'create_budget_lines',description:'Split the budget into standard budget lines when there are none.',inputSchema:{type:'object',properties:{}},
+   execute:()=>{ if(p.cost.length) throw new Error('Lines already exist'); seedCost(p); acts.push('+ '+L('Статьи бюджета','Budget lines')); return {ok:true}; }}
+ ];
+}
+let aiGoto = '';
+function homeTools(acts){
+ return [{name:'create_project',description:'Create a new project with the standard plan and budget lines. type is one of: '+Object.keys(E.type).join(', ')+'. form is one of: '+FORMS.join(', '),inputSchema:{type:'object',properties:{name:{type:'string'},type:{type:'string',enum:Object.keys(E.type)},start:{type:'string'},end:{type:'string'},budget:{type:'number'},goal:{type:'string'},scope:{type:'string'},form:{type:'string'}},required:['name']},
+  execute:i=>{ const p2 = blankProject({name:String(i.name).slice(0,120),type:E.type[i.type]?i.type:'office'}); if(isoOk(i.start)) p2.pass.start = i.start; if(isoOk(i.end)) p2.pass.end = i.end; if(num(i.budget)>0) p2.pass.budget = num(i.budget); if(i.goal) p2.pass.goal = String(i.goal); if(i.scope) p2.pass.scope = String(i.scope); if(FORMS.includes(i.form)) p2.pass.form = i.form; seedPlan(p2); if(p2.pass.budget) seedCost(p2); S.projects.push(p2); aiGoto = p2.id; acts.push('+ '+L('Проект ','Project ')+p2.name); return {ok:true}; }}];
+}
+
+async function ask(q,opts){
+ opts = opts||{};
+ if(!AI || aiBusy) return;
+ const p = R.pid ? P() : null, key = chatKey(), chat = chatOf(key);
+ const files = att.slice(); att = [];
+ const hist = chat.slice();
+ chat.push({r:'u',t:(opts.show||q)+(files.length?'\n📎 '+files.map(f=>f.name).join(', '):''),at:Date.now()});
+ const msg = {r:'a',t:'',at:Date.now(),acts:[]}; chat.push(msg);
+ aiBusy = true; aiOpenPanel(); renderAI(true);
+ const snap = p ? JSON.stringify(p) : null, acts = [];
+ const imgs = files.filter(f=>f.blob).map(f=>f.blob);
+ const o = {tools:p?projTools(p,acts):homeTools(acts),modelTier:opts.tier||'default',onText:({text})=>{ msg.t = text; paintLast(msg); }};
+ if(imgs.length && AIlim && AIlim.images) o.images = imgs;
+ aiCtl = new AbortController(); o.signal = aiCtl.signal;
+ try {
+  const res = await AI(buildPrompt(p,hist,q,files),o);
+  msg.t = (res && res.text) || msg.t;
+ } catch(e) {
+  const c = e && e.code;
+  if(c==='not_granted') msg.t = L('Нет доступа к ИИ. Разрешите его в окне Claude и попробуйте снова.','No access to AI. Allow it in the Claude prompt and try again.');
+  else if(c==='rate_limited') msg.t = L('Слишком много запросов. Подождите минуту и повторите.','Too many requests. Wait a minute and try again.');
+  else if(aiCtl && aiCtl.signal.aborted) msg.t = ((e&&e.text)||msg.t||'')+'\n'+L('Остановлено','Stopped');
+  else msg.t = ((e&&e.text)?e.text+'\n':'')+L('Не получилось. ','Something went wrong. ')+((e&&e.message)||'');
+ }
+ if(/^(Thinking|Думаю)/.test(msg.t) && !acts.length) msg.t = '';
+ msg.acts = acts.slice();
+ if(acts.length){ if(p) lastUndo = {pid:p.id,snap,msg}; SC = null; save(); }
+ if(chat.length>60) chat.splice(0,chat.length-60);
+ saveLocal();
+ aiBusy = false; aiCtl = null;
+ if(aiGoto){ const g = aiGoto; aiGoto = ''; go('p-'+g); } else render();
+ renderAI(true);
+ if(opts.after) opts.after();
+}
+function aiUndo(){
+ const u = lastUndo; if(!u) return;
+ const i = S.projects.findIndex(x=>x.id===u.pid); if(i<0) return;
+ S.projects[i] = fix(JSON.parse(u.snap)); S.projects[i].upd = Date.now();
+ u.msg.undone = true; lastUndo = null; SC = null; save(); render(); renderAI(true); toast(L('Действия помощника отменены','Assistant actions undone'));
+}
+
+/* Файлы для помощника */
+const CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
+const loadScript = src => new Promise((ok,no)=>{ const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ()=>no(new Error('load')); document.head.appendChild(s); });
+async function pdfLib(){ if(!window.pdfjsLib){ await loadScript(CDN+'pdf.js/3.11.174/pdf.worker.min.js'); await loadScript(CDN+'pdf.js/3.11.174/pdf.min.js'); window.pdfjsLib.GlobalWorkerOptions.workerSrc = CDN+'pdf.js/3.11.174/pdf.worker.min.js'; } return window.pdfjsLib; }
+async function pdfRead(f){
+ const lib = await pdfLib();
+ const doc = await lib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;
+ let out = '';
+ for(let i=1;i<=Math.min(doc.numPages,80);i++){ const pg = await doc.getPage(i); const c = await pg.getTextContent(); out += c.items.map(x=>x.str).join(' ')+'\n'; if(out.length>120000) break; }
+ if(out.replace(/\s/g,'').length>40 || !(AIlim && AIlim.images)) return [{name:f.name,text:out}];
+ const imgs = [];
+ for(let i=1;i<=Math.min(doc.numPages,5);i++){ const pg = await doc.getPage(i); const vp = pg.getViewport({scale:1.6}); const cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height; await pg.render({canvasContext:cv.getContext('2d'),viewport:vp}).promise; const b = await new Promise(r=>cv.toBlob(r,'image/jpeg',.85)); if(b) imgs.push({name:f.name+' '+i,blob:b}); }
+ return imgs;
+}
+async function docxRead(f){ if(!window.mammoth) await loadScript(CDN+'mammoth/1.6.0/mammoth.browser.min.js'); const r = await window.mammoth.extractRawText({arrayBuffer:await f.arrayBuffer()}); return [{name:f.name,text:r.value}]; }
+async function addFiles(list){
+ for(const f of Array.from(list||[])){
+  const ext = (f.name.split('.').pop()||'').toLowerCase();
+  try {
+   if(f.type.startsWith('image/')){ if(AIlim && AIlim.images) att.push({name:f.name,blob:f}); else toast(L('Фото здесь не поддерживаются. Вставьте текст','Photos are not supported here. Paste the text')); }
+   else if(ext==='pdf'){ toast(L('Читаю PDF…','Reading PDF…')); (await pdfRead(f)).forEach(x=>att.push(x)); }
+   else if(ext==='docx'){ (await docxRead(f)).forEach(x=>att.push(x)); }
+   else if(f.size>4e6) toast(L('Файл слишком большой','File is too large'));
+   else att.push({name:f.name,text:await f.text()});
+  } catch(e) { toast(L('Не получилось прочитать ','Could not read ')+f.name+L('. Скопируйте текст в поле','. Paste its text into the box')); }
+ }
+ aiOpenPanel();
+}
+
+/* Подключения: Plaud и Google Календарь */
+function unwrap(r){
+ if(r && r.payload!==undefined) r = r.payload;
+ if(r && Array.isArray(r.content)){ const t = r.content.map(c=>c.text||'').join(''); try { return JSON.parse(t); } catch(e) { return t; } }
+ if(typeof r==='string'){ try { return JSON.parse(r); } catch(e) { return r; } }
+ return r;
+}
+function mcpErr(e,name){ const c = e && e.code; if(c==='server_not_connected'||c==='not_granted'||c==='tool_not_allowed') return L('Подключите '+name+' в Claude (Настройки, Коннекторы) и разрешите доступ, потом повторите.','Connect '+name+' in Claude (Settings, Connectors) and allow access, then try again.'); return name+': '+((e&&e.message)||c||L('ошибка','error')); }
+async function plaudPick(){
+ const p = P(); if(!p) return;
+ if(!MCP){ aiNote(L('Plaud доступен, когда Fitova открыта в Claude с подключённым Plaud.','Plaud works when Fitova is open in Claude with Plaud connected.')); return; }
+ toast(L('Загружаю записи Plaud…','Loading Plaud recordings…'));
+ let r;
+ try { const sv = await MCP.server('Plaud'); r = unwrap(await sv.list_files({page_size:20})); } catch(e) { aiNote(mcpErr(e,'Plaud')); return; }
+ const items = (r && (r.data||r.files||r.items)) || (Array.isArray(r)?r:[]);
+ if(!items.length){ aiNote(L('В Plaud не нашлось записей.','No recordings found in Plaud.')); return; }
+ sheet(L('Запись совещания','Meeting recording'),'<p class="lead" style="margin-top:6px">'+L('Выберите запись. Помощник прочитает расшифровку и заполнит протокол, действия и реестры.','Choose a recording. The assistant reads the transcript and fills the minutes, actions and registers.')+'</p><div class="group">'+items.map(x=>{ const d = String(x.start_at||x.created_at||'').slice(0,10); return '<button class="row" data-ai="plaudGo" data-id="'+esc(x.id)+'" data-d="'+esc(d)+'" data-n="'+esc(x.name||'')+'"><span class="tx"><b>'+esc(x.name||x.id)+'</b><small>'+fd(d)+(x.duration?' · '+Math.round(num(x.duration)/60000)+L(' мин',' min'):'')+'</small></span><span class="chev">›</span></button>'; }).join('')+'</div>');
+}
+async function plaudGo(id,d,n){
+ closeSheet(); const p = P(); if(!p) return;
+ toast(L('Читаю расшифровку…','Reading the transcript…'));
+ let text = '', cur = null;
+ try {
+  const sv = await MCP.server('Plaud');
+  for(let i=0;i<10;i++){
+   const a = {file_id:id,block:'transaction_polish',limit:500}; if(cur) a.cursor = cur;
+   const r = unwrap(await sv.get_transcript(a));
+   const seg = (r && (r.segments||r.items||r.data)) || [];
+   text += (Array.isArray(seg)?seg:[]).map(s=>(s.speaker?s.speaker+': ':'')+(s.content||s.text||'')).join('\n')+'\n';
+   if(typeof r==='string'){ text += r; break; }
+   if(!r || r.complete || !r.next_cursor || text.length>150000) break;
+   cur = r.next_cursor;
+  }
+ } catch(e) { aiNote(mcpErr(e,'Plaud')); return; }
+ if(!text.trim()){ aiNote(L('Расшифровка этой записи пустая или ещё не готова.','The transcript is empty or not ready yet.')); return; }
+ if(isoOk(d)){ draft(p).date = d; save(); }
+ att = [{name:(n||'Plaud')+'.txt',text}];
+ ask('This is the transcript of a project meeting recorded with Plaud. Speakers may be unnamed. 1) Call set_meeting_notes with the meeting date and a short summary of the discussion in misc (and safety notes if any). 2) Add every agreed action with add_meeting_action, with the responsible person and due date when said. 3) Register new risks, issues, changes, decisions, RFIs, submittals and defects that were discussed, without duplicating existing records. 4) Update task progress if it was reported. Then reply with a short summary: what was agreed and what you added.',{show:L('Протокол из записи Plaud: ','Minutes from Plaud recording: ')+n,after:()=>go('p-'+p.id+'-meet')});
+}
+function gcalPush(){
+ const p = P(); if(!p) return;
+ if(!MCP){ aiNote(L('Google Календарь доступен, когда Fitova открыта в Claude с подключённым календарём.','Google Calendar works when Fitova is open in Claude with the calendar connected.')); return; }
+ p.gcal = p.gcal||{};
+ const list = deadlines(p).filter(x=>x.d>=today() && diff(today(),x.d)<=120 && !p.gcal[x.d+'|'+x.t]).slice(0,30);
+ if(!list.length){ toast(L('Все сроки на 4 месяца уже в календаре','All deadlines for 4 months are already in the calendar')); return; }
+ sheet(L('Google Календарь','Google Calendar'),'<p class="lead" style="margin-top:6px">'+L('Добавить в ваш Google Календарь сроков: ','Add to your Google Calendar, deadlines: ')+list.length+L('. Каждый в 9:00 с напоминанием за день. Повторно уже добавленные не попадут.','. Each at 9:00 with a reminder one day before. Already added ones are skipped.')+'</p><div class="group">'+list.map(x=>srow(esc(x.t),fd(x.d))).join('')+'</div>',async()=>{
+  closeSheet(); toast(L('Добавляю в календарь…','Adding to calendar…')); let ok = 0;
+  try { const sv = await MCP.server('Google Calendar'); for(const x of list){ await sv.create_event({summary:x.t+' · '+p.name,startTime:x.d+'T09:00:00',endTime:x.d+'T09:30:00',description:'Fitova: '+p.name,overrideReminders:[{method:'popup',minutes:1440}]}); p.gcal[x.d+'|'+x.t] = today(); ok++; } } catch(e) { aiNote(mcpErr(e,'Google Calendar')); }
+  save(); if(ok) toast(L('Добавлено в календарь: ','Added to calendar: ')+ok); rerender();
+ },L('Добавить','Add'));
+}
+
+const CHIPQ = {
+ today:['Make my plan for today on this project: what is overdue, what is due today, what to prepare for the next deadlines. Short list with record numbers and who to call or write.',['Что сделать сегодня','What to do today']],
+ check:['Check the project like an experienced PMP: gaps in the charter, tasks without assignees, risks without responses or owners, overdue items, FIDIC deadlines, budget overrun, missing baseline. Fix what you can yourself with the tools (for example add missing risks or the plan), then list what needs my action.',['Проверь проект','Check the project']],
+ report:['Write the weekly one screen report to the owner: status, schedule, money, top three risks, decisions needed from the owner. Ready to send.',['Отчёт владельцу','Owner report']],
+ hot:['What is urgent across all my projects today and this week? Short list by project.',['Что горит по всем проектам','What is urgent across projects']]
+};
+function aiChip(c){
+ const q = $('#aiq');
+ if(CHIPQ[c]){ ask(CHIPQ[c][0],{show:tx(CHIPQ[c][1]),tier:c==='check'?'complex':'default'}); return; }
+ if(c==='doc'){ if(q){ q.placeholder = L('Вставьте текст письма или документа, или прикрепите файл','Paste the letter or document text, or attach a file'); q.focus(); } $('#aifile').click(); return; }
+ if(c==='reply'){ if(q){ q.value = L('Напиши ответ на это письмо от имени заказчика. Письмо:\n','Write a reply to this letter on behalf of the client. Letter:\n'); q.focus(); } return; }
+ if(c==='newproj'){ if(q){ q.value = L('Создай проект: ','Create a project: '); q.focus(); } return; }
+ if(c==='plaud'){ plaudPick(); return; }
+ if(c==='gcal'){ gcalPush(); return; }
+}
+function aiSend(){
+ const q = $('#aiq'); const v = q ? q.value.trim() : '';
+ if(!v && !att.length) return;
+ if(q) q.value = '';
+ ask(v || 'Process the attached document: register everything it requires in the project and tell me briefly what it is and what needs my action.',{show:v||L('Разбери документ','Process the document')});
+}
+document.addEventListener('click',e=>{
+ const t = e.target.closest('[data-ai]'); if(!t) return;
+ const a = t.dataset.ai;
+ if(a==='toggle'){ const wide = window.matchMedia('(min-width:1000px)').matches; if(wide) S.aiOpen = !(S.aiOpen!==false); else aiMob = !aiMob; saveLocal(); layout(); renderAI(true); if(document.body.classList.contains('aion')){ const q=$('#aiq'); if(q) q.focus(); } return; }
+ if(a==='send') aiSend();
+ else if(a==='stop'){ if(aiCtl) aiCtl.abort(); }
+ else if(a==='chip') aiChip(t.dataset.c);
+ else if(a==='attach') $('#aifile').click();
+ else if(a==='unatt'){ att.splice(+t.dataset.i,1); renderAI(true); }
+ else if(a==='undo') aiUndo();
+ else if(a==='clear'){ S.chat[chatKey()] = []; lastUndo = null; saveLocal(); renderAI(true); }
+ else if(a==='copy'){ const m = chatOf(chatKey())[+t.dataset.i]; if(m && navigator.clipboard) navigator.clipboard.writeText(m.t).then(()=>toast(L('Скопировано','Copied'))).catch(()=>toast(L('Не получилось скопировать','Could not copy'))); }
+ else if(a==='plaudGo') plaudGo(t.dataset.id,t.dataset.d,t.dataset.n);
+ else if(a==='plaud') plaudPick();
+ else if(a==='gcal') gcalPush();
+ else if(a==='cloud'){ S.cloud = t.dataset.v==='1'; saveLocal(); if(S.cloud && !DB) cloudInit(); if(!S.cloud){ DB = null; syncSt = 'off'; } rerender(); }
+});
+document.addEventListener('keydown',e=>{ if(e.target && e.target.id==='aiq' && e.key==='Enter' && !e.shiftKey && !e.isComposing){ e.preventDefault(); aiSend(); } });
+document.addEventListener('paste',e=>{ if(!e.target || e.target.id!=='aiq') return; const fs = Array.from((e.clipboardData&&e.clipboardData.files)||[]); if(fs.length){ e.preventDefault(); addFiles(fs); } });
+(function(){
+ const box = $('#ai'); if(!box) return;
+ box.addEventListener('dragover',e=>{ e.preventDefault(); box.classList.add('aidrop'); });
+ box.addEventListener('dragleave',e=>{ if(e.target===box) box.classList.remove('aidrop'); });
+ box.addEventListener('drop',e=>{ e.preventDefault(); box.classList.remove('aidrop'); addFiles(e.dataTransfer.files); });
+ $('#aifile').addEventListener('change',e=>{ addFiles(e.target.files).then(()=>{ e.target.value = ''; }); });
+ $('#aifab').addEventListener('click',()=>{ aiMob = true; layout(); renderAI(true); });
+})();
+
 window.addEventListener('hashchange',()=>{ closeSheet(); render(); window.scrollTo(0,0); });
 render();
+setTimeout(()=>{ capInit(); cloudInit(); },0);
 }
 </script>
 </body>
