@@ -71,6 +71,21 @@ a.tile:hover{background:color-mix(in srgb,var(--card) 94%,var(--blueb))}
 .tile small .i{width:16px;height:16px;stroke-width:2.2}
 .tile b{display:block;font-size:clamp(17px,13cqi,28px);line-height:1.1;margin:6px 0 2px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile span{font-size:14px;color:var(--sub)}
+/* 2.4 сводка рисков: плитки и тепловая карта */
+.rkw{container-type:inline-size}
+.rk{display:grid;gap:12px}
+@container (min-width:640px){.rk{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.rk .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rkm{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px}
+.rkm h4{margin:0 0 10px;font-size:14px;font-weight:500;color:var(--sub)}
+.rkg{display:grid;grid-template-columns:20px repeat(5,minmax(0,1fr));gap:4px;align-items:center}
+.rkg i{font-style:normal;font-size:12px;color:var(--ter);text-align:center}
+.rkg b{display:grid;place-items:center;height:34px;border-radius:7px;font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.rkg b.g{background:color-mix(in srgb,var(--greenb) 15%,var(--card))}
+.rkg b.o{background:color-mix(in srgb,var(--orangeb) 20%,var(--card))}
+.rkg b.r{background:color-mix(in srgb,var(--redb) 18%,var(--card))}
+.rkg b.on{box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ink) 55%,transparent)}
+.rkm p{margin:8px 0 0;font-size:12.5px;color:var(--ter)}
 .bar{height:6px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:8px}
 .bar i{display:block;height:100%;background:var(--greenb);border-radius:3px}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:600;font-size:17px;cursor:pointer;padding:10px 16px;text-align:center}
@@ -142,7 +157,7 @@ th{font-weight:600;color:var(--sub);font-size:13px}
 .mt{margin-top:14px}
 .big{font-size:22px;font-weight:600;letter-spacing:-.015em}
 @media (max-width:420px){h1{font-size:30px}}
-.qa{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:8px}.qa .btn{min-height:46px;font-size:15px;padding:6px}
+.qa{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media (max-width:600px){.qa{grid-template-columns:repeat(2,minmax(0,1fr))}}.qa .btn{min-height:46px;font-size:15px;padding:6px}
 .gantt{background:var(--card);border-radius:var(--r);overflow-x:auto;box-shadow:var(--shadow);border:1px solid var(--line);-webkit-overflow-scrolling:touch}
 .gr{display:flex;min-height:44px;border-bottom:1px solid var(--line)}
 .gr.gh{min-height:34px;position:sticky;top:0;background:var(--card);z-index:3}
@@ -222,7 +237,7 @@ th{font-weight:600;color:var(--sub);font-size:13px}
 .plh .tbb{flex:none}
 .plc select{width:100%;min-width:0;text-overflow:ellipsis}
 .tile{container-type:inline-size}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr));gap:12px}
+.kpw{container-type:inline-size}.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}@container (min-width:520px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}}@container (min-width:1060px){.kpis{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .kpis .tile b{font-size:clamp(17px,13cqi,26px)}
 .dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:14px;margin-top:14px;align-items:start}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);border:1px solid var(--line);padding:14px 16px 16px;overflow:hidden}
@@ -236,7 +251,7 @@ th{font-weight:600;color:var(--sub);font-size:13px}
 .card .big{font-size:19px}
 .mini{display:grid;gap:8px}
 .mrow{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:10px;align-items:center;font-size:14px}
-.mrow span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mrow span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.25;overflow-wrap:anywhere}
 .mtr{position:relative;height:14px;background:var(--fill2);border-radius:4px}
 .mtr i{position:absolute;top:0;bottom:0;border-radius:4px;background:color-mix(in srgb,var(--blueb) 32%,var(--card))}
 .mtr i u{display:block;height:100%;background:var(--blueb);border-radius:4px}
@@ -262,6 +277,8 @@ th{font-weight:600;color:var(--sub);font-size:13px}
 .pcard .pm b{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
 .pcard.new{align-items:center;justify-content:center;color:var(--blue);border-style:dashed;background:none;box-shadow:none;font-weight:600;cursor:pointer;font-size:17px}
 .pcard.new .i{width:30px;height:30px}
+@media (max-width:600px){.pcard.new{display:none}}
+.bl>div:first-child span{min-width:0}.bl>div:first-child small{flex:none;white-space:nowrap}
 /* документы */
 .drop{border:2px dashed color-mix(in srgb,var(--blueb) 45%,var(--sep));border-radius:var(--r);padding:22px 16px;text-align:center;color:var(--sub);background:color-mix(in srgb,var(--blueb) 4%,var(--card));cursor:pointer}
 .drop.on{background:color-mix(in srgb,var(--blueb) 12%,var(--card));border-color:var(--blueb)}
@@ -278,6 +295,16 @@ th{font-weight:600;color:var(--sub);font-size:13px}
 .prog{display:flex;align-items:center;gap:12px;padding:12px 16px}
 .prog .meter{flex:1;margin:0}
 /* договор */
+.howw,.kn{container-type:inline-size}
+.how{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+@container (min-width:600px){.how{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.howi{display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:12px;align-content:start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+.howi i{grid-row:span 2;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:color-mix(in srgb,var(--blueb) 14%,var(--card));color:var(--blue);font-style:normal;font-weight:700;font-size:14px}
+.howi b{display:block;font-size:16px;font-weight:600;line-height:26px}
+.howi span{display:block;color:var(--sub);font-size:14px;margin-top:2px;line-height:1.35}
+.terms.k6{grid-template-columns:repeat(2,minmax(0,1fr))}
+@container (min-width:560px){.terms.k6{grid-template-columns:repeat(3,minmax(0,1fr))}}
+a.term{color:inherit;text-decoration:none}a.term:hover{background:color-mix(in srgb,var(--card) 94%,var(--blueb))}
 .terms{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
 .term{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
 .term small{display:block;color:var(--sub);font-size:13px;font-weight:500}
@@ -377,6 +404,7 @@ body.aion #ai{display:flex;flex-direction:column;background:var(--bg)}
 .qk .i{width:16px;height:16px}
 @media (hover:hover){.qk{position:absolute;top:0;bottom:0;right:0;padding:0 12px 0 30px;background:linear-gradient(var(--fill2),var(--fill2)),var(--card);-webkit-mask-image:linear-gradient(90deg,transparent,#000 26px);mask-image:linear-gradient(90deg,transparent,#000 26px);opacity:0;pointer-events:none;transition:opacity .12s}.qrow:hover .qk,.qrow:focus-within .qk{opacity:1;pointer-events:auto}}
 @media (max-width:600px){.qk button:not(.ok){display:none}}
+@media (hover:none){.qrow:has(.qk) .qmain .chev{display:none}}
 .cfoot{padding:10px 0 0}
 .toast .tu{margin-left:14px;background:none;border:0;color:#64d2ff;font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;padding:4px 2px}
 /* 2.3 путь проекта дорожками */
@@ -421,6 +449,8 @@ body.aion #ai{display:flex;flex-direction:column;background:var(--bg)}
 .jxm{position:absolute;top:17px;width:12px;height:12px;margin-left:-6px;transform:rotate(45deg);border-radius:2px;background:var(--card);border:2px solid var(--ink);z-index:1}
 .jxa{position:absolute;top:50%;transform:translateY(-50%);font-size:12.5px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jxa .cr{font-weight:600}
+.jxa{z-index:4;background:var(--card);border-radius:5px;padding:1px 4px;margin-left:-4px}
+.jxr:hover .jxa{background:linear-gradient(var(--fill2),var(--fill2)),var(--card)}
 .jxov{position:absolute;top:0;bottom:0;left:calc(var(--lw) + 12px);right:0;pointer-events:none}
 .jxov>i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
 .jxtop{z-index:3}
@@ -432,7 +462,9 @@ body.aion #ai{display:flex;flex-direction:column;background:var(--bg)}
 .jxlg{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub)}
 .jxlg span{display:inline-flex;align-items:center;gap:7px}
 .jxlg .sw{flex:none;width:18px;height:11px;border-radius:3px;background:var(--c)}
-@media (max-width:700px){.jx{--lw:136px}.jxw{overflow-x:auto;-webkit-overflow-scrolling:touch}.jxg{min-width:640px}.jxl{position:sticky;left:0;z-index:4;background:var(--card);padding-left:4px}.jxl b{font-size:12.5px;gap:6px;white-space:normal}.jxl b span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.2}.jxl small{padding-left:24px;font-size:11px}}
+.jxl b span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;line-height:1.2}
+.jx{container-type:inline-size}
+@container (max-width:620px){.jxw{margin:0;padding:0}.jxhd,.jxr,.jxaxr{grid-template-columns:minmax(0,1fr);column-gap:0}.jxhd>span:first-child,.jxaxr>span:first-child{display:none}.jxhd{height:54px}.jxbr span{white-space:normal;width:max-content;max-width:min(100cqi,420px);text-align:center;font-size:12.5px}.jxr{padding-top:2px}.jxl{padding:6px 4px 0}.jxl b{font-size:15px}.jxl b span{-webkit-line-clamp:1}.jxl small{font-size:12.5px}.jxt{height:auto;min-height:38px;padding-top:36px}.jxb{top:7px}.jxm{top:13px}.jxa{position:static;transform:none;display:block;white-space:normal;overflow:visible;font-size:13.5px;line-height:1.35;padding:0 2px 10px;margin:0;background:none!important}.jxov{left:0}.jxov>i{display:none}.jxnow{background:none}.jxg.hasnow .jxr .jxt::after{content:'';position:absolute;left:var(--now);top:4px;height:30px;width:2px;margin-left:-1px;border-radius:1px;background:color-mix(in srgb,var(--redb) 85%,transparent);z-index:2}}
 /* 2.3 сроки по договору: редактор шагов */
 .btns.three{grid-template-columns:repeat(3,minmax(0,1fr))}
 .cper{padding:2px 0}
@@ -462,7 +494,7 @@ body.aion #ai{display:flex;flex-direction:column;background:var(--bg)}
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script>
 {
-const VER = '2.3.0';
+const VER = '2.4.0';
 const KEY = 'playbook.v1';
 
 /* ---------- Язык ---------- */
@@ -668,6 +700,7 @@ const F99 = [
 /* ---------- План работ, расчёт графика ---------- */
 function kidsMap(p){ const m={}; p.tasks.forEach(t=>{ const k=t.par||''; (m[k]=m[k]||[]).push(t); }); return m; }
 function treeOrder(p){ const K=kidsMap(p), out=[]; const w=par=>(K[par]||[]).forEach(t=>{ out.push(t); w(t.id); }); w(''); return out; }
+function succAll(p,id){ const out = new Set(), q = [id]; while(q.length){ const x = q.shift(); p.tasks.forEach(t=>{ if((t.pred||[]).includes(x) && !out.has(t.id)){ out.add(t.id); q.push(t.id); } }); } return out; }
 function descendants(p,id){ const K=kidsMap(p), out=new Set(); const w=x=>(K[x]||[]).forEach(t=>{ out.add(t.id); w(t.id); }); w(id); return out; }
 let SC = null, SCkey = '';
 function sched(p,pure){
@@ -766,7 +799,7 @@ function seedPlan(p){
  });
  SC=null;
 }
-function setBaseline(p){ SC=null; const s=sched(p,true); p.tasks.forEach(t=>{ const r=s.T[t.id]; if(r){ t.bs=r.es; t.bf=r.ef; } }); p.base=today(); SC=null; SCkey=''; }
+function setBaseline(p,pure){ SC=null; const s=sched(p,!!pure); p.tasks.forEach(t=>{ const r=s.T[t.id]; if(r){ t.bs=r.es; t.bf=r.ef; } }); p.base=today(); SC=null; SCkey=''; }
 
 let planView = 'list', planWho = '', gZoom = 6, planLvl = 0;
 function vPlan(p){
@@ -824,7 +857,8 @@ function taskForm(p,t,isNew){
  const s = sched(p), r = s.T[t.id];
  const bad = isNew? new Set() : descendants(p,t.id); bad.add(t.id);
  const parents = treeOrder(p).filter(x=>!bad.has(x.id) && !x.ms);
- const leaves = treeOrder(p).filter(x=>!bad.has(x.id) && !(s.T[x.id]&&s.T[x.id].sum));
+ const sx = isNew? new Set() : succAll(p,t.id);
+ const leaves = treeOrder(p).filter(x=>!bad.has(x.id) && !sx.has(x.id) && !(s.T[x.id]&&s.T[x.id].sum));
  const names = p.pass.team.filter(x=>x.name);
  const wb = x => (s.T[x.id]?s.T[x.id].wbs+' ':'');
  let b = '<div class="group"><label class="fld"><span>'+L('Что сделать','Task')+'</span><input type="text" id="t-name" value="'+esc(t.name||'')+'"></label>';
@@ -867,7 +901,7 @@ function lineCalc(p,l){
  const paid = p.reg.invoices.filter(r=>r.line===l.id && r.inv==='paid').reduce((a,r)=>a+num(r.amount),0);
  const inv = p.reg.invoices.filter(r=>r.line===l.id && r.inv!=='paid').reduce((a,r)=>a+num(r.amount),0);
  const commit = num(l.committed)+appr;
- const fc = l.fc!==''&&l.fc!=null ? num(l.fc) : Math.max(num(l.budget), commit+pend);
+ const fc = l.fc!==''&&l.fc!=null ? num(l.fc) : Math.max(num(l.budget), commit+pend, paid+inv);
  return {budget:num(l.budget),commit,appr,pend,paid,inv,fc,over:fc>num(l.budget)&&num(l.budget)>0};
 }
 function seedCost(p){
@@ -878,7 +912,9 @@ function vCost(p){
  nav(L('Бюджет','Budget'),['p-'+p.id,L('Проект','Project')]);
  const m = moneyCalc(p);
  let h = '<h1>'+L('Бюджет','Budget')+'</h1><p class="lead">'+L('По статьям: бюджет, обязательства по договорам и изменениям, счета и оплаты, прогноз. Всё считается само из реестров.','By line: budget, commitments from contracts and changes, invoices and payments, forecast. Calculated from the registers.')+'</p>';
- h += '<div class="tiles"><div class="tile"><small>'+L('Бюджет','Budget')+'</small><b>'+short(m.budget,p)+'</b><span>'+L('резерв ','contingency ')+short(m.reserve,p)+'</span></div><div class="tile"><small>'+L('Прогноз','Forecast')+'</small><b class="'+(m.over?'cr':'')+'">'+short(m.forecast,p)+'</b><span>'+(m.budget?Math.round(m.forecast/m.budget*100)+L('% от бюджета','% of budget'):'')+'</span></div><div class="tile"><small>'+L('Обязательства','Commitments')+'</small><b>'+short(m.commit,p)+'</b><span>'+L('договоры и изменения','contracts and changes')+'</span></div><div class="tile"><small>'+L('Оплачено','Paid')+'</small><b>'+short(m.paid,p)+'</b><span>'+L('остаток резерва ','contingency left ')+short(m.resLeft,p)+'</span></div></div>';
+ const invs0 = p.reg.invoices||[], invd = invs0.length ? invs0.reduce((a,r)=>a+num(r.amount),0) : m.paid;
+ const tl = (lb,v,sub,cls) => '<div class="tile"><small>'+lb+'</small><b class="'+(cls||'')+'">'+v+'</b><span>'+(sub||'')+'</span></div>';
+ h += '<div class="kpw"><div class="kpis">'+tl(L('Бюджет','Budget'),short(m.budget,p),L('резерв ','contingency ')+short(m.reserve,p))+tl(L('Прогноз','Forecast'),short(m.forecast,p),m.budget?Math.round(m.forecast/m.budget*100)+L('% от бюджета','% of budget'):'',m.over?'cr':'')+tl(L('Обязательства','Commitments'),short(m.commit,p),L('договоры и изменения','contracts and changes'))+tl(L('Счета','Invoiced'),short(invd,p),invd>m.paid?L('к оплате ','to pay ')+short(invd-m.paid,p):L('всё оплачено','all paid'))+tl(L('Оплачено','Paid'),short(m.paid,p),m.commit?Math.round(m.paid/m.commit*100)+L('% обязательств','% of commitments'):'')+tl(L('Остаток резерва','Contingency left'),short(m.resLeft,p),L('из ','of ')+short(m.reserve,p),m.resLeft<0?'cr':'')+'</div></div>';
  if(!p.cost.length){
   h += '<div class="btns"><button class="btn" data-a="seedCost">'+L('Создать статьи из плейбука','Create lines from playbook')+'</button><button class="btn sec" data-a="addLine">'+L('Добавить статью','Add line')+'</button></div>';
   return h;
@@ -893,7 +929,7 @@ function openLine(p,id){
  const isNew=!id; const l = id? p.cost.find(x=>x.id===id) : {id:uid(),name:'',budget:'',committed:'',fc:'',note:''};
  if(!l) return;
  const c = isNew? null : lineCalc(p,l);
- let b = '<div class="group"><label class="fld"><span>'+L('Статья','Line')+'</span><input type="text" id="l-name" value="'+esc(l.name)+'"></label><label class="fld"><span>'+L('Бюджет статьи','Line budget')+'</span><input type="text" inputmode="decimal" id="l-budget" value="'+esc(l.budget)+'"></label><label class="fld"><span>'+L('Подписанные договоры по статье','Signed contracts on this line')+'</span><input type="text" inputmode="decimal" id="l-com" value="'+esc(l.committed)+'"></label><label class="fld"><span>'+L('Прогноз вручную, если нужно','Manual forecast if needed')+'</span><input type="text" inputmode="decimal" id="l-fc" value="'+esc(l.fc)+'" placeholder="'+L('считается сам','calculated')+'"></label><label class="fld"><span>'+L('Заметка','Note')+'</span><textarea id="l-note" rows="2">'+esc(l.note)+'</textarea></label></div>';
+ let b = '<div class="group"><label class="fld"><span>'+L('Статья','Line')+'</span><input type="text" id="l-name" value="'+esc(l.name)+'"></label><label class="fld"><span>'+L('Бюджет статьи','Line budget')+'</span><input type="text" inputmode="decimal" id="l-budget" value="'+esc(fmtN(l.budget))+'"></label><label class="fld"><span>'+L('Подписанные договоры по статье','Signed contracts on this line')+'</span><input type="text" inputmode="decimal" id="l-com" value="'+esc(fmtN(l.committed))+'"></label><label class="fld"><span>'+L('Прогноз вручную, если нужно','Manual forecast if needed')+'</span><input type="text" inputmode="decimal" id="l-fc" value="'+esc(fmtN(l.fc))+'" placeholder="'+L('считается сам','calculated')+'"></label><label class="fld"><span>'+L('Заметка','Note')+'</span><textarea id="l-note" rows="2">'+esc(l.note)+'</textarea></label></div>';
  if(c) b += '<div class="group mt">'+calc(L('Утверждённые изменения','Approved changes'),money(c.appr,p))+calc(L('Ожидаемые и спорные изменения','Pending and disputed changes'),money(c.pend,p))+calc(L('Оплачено по счетам','Paid invoices'),money(c.paid,p))+calc(L('Счета к оплате','Invoices to pay'),money(c.inv,p))+calc(L('Прогноз','Forecast'),money(c.fc,p))+'</div>';
  sheet(isNew?L('Новая статья','New line'):l.name, b, ()=>{
   const g=i=>document.getElementById(i);
@@ -938,8 +974,20 @@ const addMonths = (s,n) => { const d=pd(s); if(!d) return ''; d.setMonth(d.getMo
 const diff = (a,b) => Math.round((pd(b)-pd(a))/864e5);
 const MON = [['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']];
 const fd = s => { const d=pd(s); if(!d) return L('не указано','not set'); return EN()? d.getDate()+' '+MON[1][d.getMonth()]+' '+d.getFullYear() : d.getDate()+' '+MON[0][d.getMonth()]+' '+d.getFullYear(); };
-const fdn = s => { const d=pd(s); return d? pad(d.getDate())+(EN()?'/':'.')+pad(d.getMonth()+1)+(EN()?'/':'.')+d.getFullYear() : '__'; };
-const num = v => { const n=parseFloat(String(v==null?'':v).replace(/\s/g,'').replace(',','.')); return isFinite(n)?n:0; };
+const fdn = s => { const d=pd(s); if(!d) return '__'; return EN()? d.getDate()+' '+MON[1][d.getMonth()]+' '+d.getFullYear() : pad(d.getDate())+'.'+pad(d.getMonth()+1)+'.'+d.getFullYear(); };
+const num = v => {
+ if(typeof v==='number') return isFinite(v)?v:0;
+ let s = String(v==null?'':v).replace(/[\s  '’_]/g,'').replace(/[^0-9.,\-]/g,'');
+ const c = s.lastIndexOf(','), d = s.lastIndexOf('.');
+ if(c>=0 && d>=0) s = c>d ? s.replace(/\./g,'').replace(',','.') : s.replace(/,/g,'');
+ else if(c>=0){ const pt = s.split(','); s = pt.length>2 || (pt[1].length===3 && !/^-?0?$/.test(pt[0])) ? s.replace(/,/g,'') : s.replace(',','.'); }
+ else if(d>=0 && s.split('.').length>2) s = s.replace(/\./g,'');
+ const n = parseFloat(s); return isFinite(n)?n:0;
+};
+const fmtN = v => { if(v===''||v==null) return ''; const n = num(v); if(typeof v==='string' && !/\d/.test(v)) return v; return Math.abs(n)>=1000 ? n.toLocaleString(EN()?'en-US':'ru-RU',{maximumFractionDigits:2}).replace(/ | /g,' ') : String(n); };
+const qt = s => EN() ? '“'+s+'”' : '«'+s+'»';
+const IS_MAC = /Mac|iPhone|iPad|iPod/.test((navigator.userAgentData&&navigator.userAgentData.platform)||navigator.platform||navigator.userAgent||'');
+const KEYK = IS_MAC ? '⌘K' : 'Ctrl K';
 const loc = () => EN()?'en-US':'ru-RU';
 const money = (n,p) => { const v=Math.round(num(n)); const c=(p&&p.pass.cur)||'AED'; return v.toLocaleString(loc()).replace(/\u202f|\u00a0/g,' ')+' '+c; };
 const f1 = x => (Math.round(x*10)/10).toLocaleString(loc());
@@ -991,7 +1039,7 @@ function fix(p){
  p.ev = p.ev||{ev:'',pv:''};
  p.tasks = p.tasks||[]; p.cost = p.cost||[]; p.base = p.base||'';
  p.tender = p.tender||{w:[50,15,10,15,10],names:['A','B','C'],sc:[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0]]};
- p.tender.names = p.tender.names.map(n=>String(n).replace(/^Участник /,''));
+ p.tender.names = p.tender.names.map((n,j)=>{ n = String(n).replace(/^Участник /,''); return n==='ABCDEFGH'[j] ? '' : n; });
  p.notice = p.notice||{to:'the Engineer',claim:''};
  return p;
 }
@@ -1021,7 +1069,7 @@ function moneyCalc(p){
  const ch = p.reg.changes;
  const appr = ch.filter(r=>r.state==='approved').reduce((a,r)=>a+num(r.cost),0);
  const pend = ch.filter(r=>r.state==='pending'||r.state==='disputed').reduce((a,r)=>a+num(r.cost),0);
- const claims = p.reg.claims.filter(r=>r.status!==CLOSED).reduce((a,r)=>a+num(r.sum),0);
+ const claims = p.reg.claims.filter(r=>r.status!==CLOSED && r.side!=='employer').reduce((a,r)=>a+num(r.sum),0);
  const budget = num(p.pass.budget), reserve = budget*num(p.pass.resP)/100;
  const invs = (p.reg.invoices||[]);
  const paid = invs.length ? invs.filter(r=>r.inv==='paid').reduce((a,r)=>a+num(r.amount),0) : num(p.pass.paid);
@@ -1039,13 +1087,15 @@ function moneyCalc(p){
 }
 function plannedPct(p){ if(p.ev.pv!==''&&p.ev.pv!=null) return num(p.ev.pv); const a=p.pass.start,b=p.pass.end; if(!a||!b) return 0; const t=diff(a,b); if(t<=0) return 0; return Math.max(0,Math.min(100,diff(a,today())/t*100)); }
 function evm(p){
- const m = moneyCalc(p), bac = m.commit;
+ const m = moneyCalc(p), bac = m.budget || m.commit;
  const pe = planEV(p);
  const evp = pe? pe.ev : num(p.ev.ev), pvp = pe? pe.pv : plannedPct(p);
  if(!bac || (!pe && (p.ev.ev==='' || p.ev.ev==null))) return null;
- const EV = bac*evp/100, PV = bac*pvp/100, AC = m.paid;
+ const invs = p.reg.invoices||[];
+ const AC = invs.length ? invs.filter(r=>r.inv==='checked'||r.inv==='paid').reduce((a,r)=>a+num(r.amount),0) : num(p.pass.paid);
+ const EV = bac*evp/100, PV = bac*pvp/100;
  const cpi = AC>0 && (!pe || pe.cost) ? EV/AC : null, spi = PV>0 ? EV/PV : null;
- const eac = cpi ? bac/cpi : null;
+ const eac = m.forecast>0 ? m.forecast : (cpi ? bac/cpi : null);
  return {bac,EV,PV,AC,cpi,spi,eac,vac:eac!=null?bac-eac:null,evp,pvp};
 }
 const idxCls = v => v==null?'':v>=0.98?'g':v>=0.9?'o':'r';
@@ -1071,6 +1121,7 @@ function dueInfo(s,closed){
  if(n<=7) return {c:'o',t:L('через ','in ')+days(n)};
  return {c:'b',t:fd(s)};
 }
+function dueRel(s){ const di = dueInfo(s); if(di.c!=='b') return di; const n = diff(today(),s); if(n<=60) return {c:'b',t:L('через ','in ')+days(n)}; const m = Math.round(n/30.44); return {c:'b',t:L('через '+m+' '+plural(m,'месяц','месяца','месяцев'),'in '+m+(m===1?' month':' months'))}; }
 const noDue = k => ['stake','comms','lessons','decisions'].includes(k);
 function deadlines(p){
  const out = [];
@@ -1134,7 +1185,7 @@ function dlList(list,showProj,max){
  if(!list.length) return '<div class="group"><div class="empty">'+L('Ближайших сроков нет','No upcoming deadlines')+'</div></div>';
  const more = list.length>(max||99) ? srow('','<small>'+L('И ещё ','And ')+(list.length-max)+L(' в разделах проекта',' more in the project sections')+'</small>') : '';
  list = list.slice(0,max||99);
- return '<div class="group">'+list.map(x=>{ const di=dueInfo(x.d); return '<div class="row qrow"><a class="qmain" href="'+x.h+'"><span class="tx"><b>'+esc(x.t)+'</b><small>'+(showProj?esc(x.p.name)+' · ':'')+fd(x.d)+' <span class="pill '+di.c+'">'+esc(di.t)+'</span></small></span>'+(x.q?'':'<span class="chev">›</span>')+'</a>'+(x.q?qaBtns(x.q,x.p.id):'')+'</div>'; }).join('')+more+'</div>';
+ return '<div class="group">'+list.map(x=>{ const di=dueRel(x.d); return '<div class="row qrow"><a class="qmain" href="'+x.h+'"><span class="tx"><b>'+esc(x.t)+'</b><small>'+(showProj?esc(x.p.name)+' · ':'')+fd(x.d)+' <span class="pill '+di.c+'">'+esc(di.t)+'</span></small></span>'+'<span class="chev">›</span></a>'+(x.q?qaBtns(x.q,x.p.id):'')+'</div>'; }).join('')+more+'</div>';
 }
 
 
@@ -1164,7 +1215,7 @@ function fld(p,k,label,type,opt){
  if(type==='ta') inp='<textarea id="'+id+'" data-k="'+k+'" rows="3" placeholder="'+esc(opt.ph||'')+'">'+esc(v)+'</textarea>';
  else if(type==='sel') inp='<select id="'+id+'" data-k="'+k+'">'+opt.o.map(o=>'<option value="'+esc(o[0])+'"'+(o[0]===v?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select>';
  else if(type==='date') inp='<input type="date" id="'+id+'" data-k="'+k+'" value="'+esc(v||'')+'">';
- else if(type==='num') inp='<input type="text" inputmode="decimal" id="'+id+'" data-k="'+k+'" data-n="1" value="'+esc(v||v===0?v:'')+'" placeholder="'+esc(opt.ph||'0')+'">';
+ else if(type==='num') inp='<input type="text" inputmode="decimal" id="'+id+'" data-k="'+k+'" data-n="1" value="'+esc(v||v===0?fmtN(v):'')+'" placeholder="'+esc(opt.ph||'0')+'">';
  else inp='<input type="text" id="'+id+'" data-k="'+k+'" value="'+esc(v||'')+'" placeholder="'+esc(opt.ph||'')+'">';
  return '<label class="fld"><span>'+label+'</span>'+inp+(opt.hint?'<div class="hint">'+opt.hint+'</div>':'')+'</label>';
 }
@@ -1180,7 +1231,7 @@ function vPass(p){
  h += '<h2>'+L('Тип проекта','Project type')+'</h2><div class="group" style="padding:12px">'+seg('type',p.type,eopts('type'))+'</div>';
  h += '<h2>'+L('Цель, ценность и объём','Goal, value and scope')+'</h2><div class="group">'+fld(p,'pass.goal',L('Цель одной фразой','Goal in one sentence'),'ta',{ph:L('Офис на 120 рабочих мест к переезду команды в сентябре','Office for 120 workstations ready for the team move in September')})+fld(p,'pass.value',L('Ценность для владельца и как её измерим','Value for the owner and how we measure it'),'ta',{ph:L('Например, рост продаж, экономия аренды, удобство сотрудников','For example sales growth, rent savings, staff satisfaction')})+fld(p,'pass.success',L('Критерии успеха, от 3 до 5 измеримых','Success criteria, 3 to 5 measurable'),'ta',{ph:L('Дата сдачи, бюджет, класс качества, разрешение на эксплуатацию','Handover date, budget, quality level, occupancy permit')})+fld(p,'pass.scope',L('Что входит','In scope'),'ta')+fld(p,'pass.out',L('Что не входит','Out of scope'),'ta')+'</div>';
  h += '<h2>'+L('Сроки','Dates')+'</h2><div class="group">'+fld(p,'pass.start',L('Старт','Start'),'date')+fld(p,'pass.end',L('Сдача объекта','Handover'),'date')+fld(p,'pass.wm',L('Гарантия, месяцев','Defects period, months'),'num')+calc(L('Конец гарантии','End of defects period'),we?fd(we):L('укажите дату сдачи','set the handover date'),L('Считается сам: сдача плюс срок гарантии','Calculated: handover plus defects period'))+calc(L('Масштаб проекта','Project size'),sc.t,sc.h)+'</div>';
- h += '<h2>'+L('Бюджет','Budget')+'</h2><div class="group">'+fld(p,'pass.budget',L('Бюджет','Budget'),'num')+fld(p,'pass.cur',L('Валюта','Currency'),'sel',{o:['AED','USD','EUR','GBP','SAR','₽'].map(x=>[x,x])})+fld(p,'pass.resP',L('Резерв на непредвиденное, %','Contingency, %'),'num',{hint:L('Обычно от 5 до 10%','Usually 5 to 10%')})+fld(p,'pass.contracts',L('Подписанные договоры, сумма','Signed contracts, total'),'num')+fld(p,'pass.paid',L('Оплачено','Paid to date'),'num')+fld(p,'pass.limit',L('Лимит решений руководителя проекта','Project manager approval limit'),'num',{hint:L('Изменения дороже требуют решения владельца','Changes above it need the owner decision')})+'</div>';
+ h += '<h2>'+L('Бюджет','Budget')+'</h2><div class="group">'+fld(p,'pass.budget',L('Бюджет','Budget'),'num')+fld(p,'pass.cur',L('Валюта','Currency'),'sel',{o:['AED','USD','EUR','GBP','SAR','₽'].map(x=>[x,x])})+fld(p,'pass.resP',L('Резерв на непредвиденное, %','Contingency, %'),'num',{hint:L('Обычно от 5 до 10%','Usually 5 to 10%')})+(p.cost.length?'':fld(p,'pass.contracts',L('Подписанные договоры, сумма','Signed contracts, total'),'num'))+((p.reg.invoices||[]).length?'':fld(p,'pass.paid',L('Оплачено','Paid to date'),'num'))+fld(p,'pass.limit',L('Лимит решений руководителя проекта','Project manager approval limit'),'num',{hint:L('Изменения дороже требуют решения владельца','Changes above it need the owner decision')})+'</div>';
  h += '<h2>'+L('Четыре цифры, считаются сами','Four figures, calculated')+'</h2><div class="group">'+calc(L('Бюджет','Budget'),money(m.budget,p),L('Резерв ','Contingency ')+money(m.reserve,p)+L(', остаток резерва ',', remaining ')+money(m.resLeft,p))+calc(L('Обязательства','Commitments'),money(m.commit,p),L('Договоры плюс утверждённые изменения','Contracts plus approved changes'))+calc(L('Оплачено','Paid'),money(m.paid,p))+calc(L('Прогноз итоговой стоимости','Forecast final cost'),'<span style="color:'+(m.over?'var(--red)':'inherit')+'">'+money(m.forecast,p)+'</span>',L('Обязательства, ожидаемые и спорные изменения, открытые претензии','Commitments, pending and disputed changes, open claims')+(m.over?L('. Прогноз выше бюджета','. Forecast is above budget'):''))+'</div>';
  h += '<h2>'+L('Ограничения и допущения','Constraints and assumptions')+'</h2><div class="group">'+fld(p,'pass.constraints',L('Ограничения','Constraints'),'ta',{ph:L('Разрешения, часы работ, доступ на объект','Permits, working hours, site access')})+fld(p,'pass.assume',L('Допущения и дата проверки','Assumptions and when we check them'),'ta')+'</div>';
  h += '<h2>'+L('Модель контракта','Contract model')+'</h2><div class="group" style="padding:12px">'+seg('pass.model',P_.model,eopts('model'))+'</div><div class="group mt">'+fld(p,'pass.form',L('Форма договора','Contract form'),'sel',{o:eopts('form')})+'</div><p class="lead" style="margin-top:8px;font-size:15px">'+L('От формы договора зависят порядок и сроки уведомлений и претензий. Настроить их под ваш договор можно в разделе ','The contract form sets the notice and claim procedure and periods. Adjust them to your contract in ')+'<a href="#p-'+p.id+'-fidic">'+L('Сроки по договору','Contract deadlines')+'</a>.</p>';
@@ -1316,7 +1367,7 @@ function reportText(p){
  const li = (a,n) => a.length ? a.slice(0,n||3).map(x=>'• '+(x.t||x)).join('\n')+(a.length>(n||3)?'\n• '+L('и ещё ','and ')+(a.length-(n||3))+L('',' more'):'') : '• '+L('нет','none');
  const fid = deadlines(p).filter(x=>x.f && diff(t,x.d)<=28);
  const ev = evmText(p);
- return L('Неделя ','Week ')+week(t)+' · '+fdn(t)+' · '+L('проект','project')+' «'+p.name+'»\n'+
+ return L('Неделя ','Week ')+week(t)+' · '+fdn(t)+' · '+L('проект','project')+' '+qt(p.name)+'\n'+
   L('Этап: ','Stage: ')+(stopped(p)?L('проект остановлен','project stopped'):cs<STAGES.length?STAGES[cs].n+'. '+tx(STAGES[cs].t):L('все этапы пройдены','all stages passed'))+'\n\n'+
   L('Статус: ','Status: ')+schedStatus(p)+'\n'+
   L('Деньги: бюджет ','Money: budget ')+money(m.budget,p)+L(', прогноз ',', forecast ')+money(m.forecast,p)+L(', остаток резерва ',', contingency left ')+money(m.resLeft,p)+'\n'+
@@ -1336,7 +1387,7 @@ function vRep(p){
  let h = '<h1>'+L('Недельный отчёт','Weekly report')+'</h1><p class="lead">'+L('Собирается сам из паспорта, этапов и реестров. Нужно только указать отставание и процент выполнения.','Built from the charter, stages and registers. You only enter the delay and percent complete.')+'</p>';
  const al = autoLag(p), pe = planEV(p);
  h += '<div class="group">'+(al!=null?calc(L('Отставание от базового плана','Slip against baseline'),schedStatus(p),L('Считается само из плана и графика','Calculated from the plan and schedule')):fld(p,'lag',L('Отставание по критическому пути, дней','Critical path delay, days'),'num',{hint:L('0, если идём в графике. Сейчас: ','0 if on schedule. Now: ')+schedStatus(p)+L('. Зафиксируйте базовый план, и отставание будет считаться само','. Set a baseline in the plan and the delay is calculated automatically')}))+(pe?calc(L('Выполнено и по плану','Complete and planned'),f1(pe.ev)+'% · '+f1(pe.pv)+'%',L('Из процентов выполнения задач плана','From task progress in the plan')):fld(p,'ev.ev',L('Фактически выполнено, % от договора','Actual percent complete of contract'),'num',{ph:'',hint:L('По оценке выполнения за месяц','From the monthly valuation')})+fld(p,'ev.pv',L('По плану должно быть, %','Planned percent complete'),'num',{ph:f1(plannedPct(p)),hint:L('Пусто, значит считается само по датам старта и сдачи: ','Leave empty to calculate from start and handover dates: ')+f1(plannedPct(p))+'%'}))+'</div>';
- if(e) h += '<h2>'+L('Освоенный объём','Earned value')+'</h2><div class="tiles"><div class="tile"><small>'+L('CPI, стоимость','CPI, cost')+'</small><b class="c'+idxCls(e.cpi)+'">'+(e.cpi==null?NA():f2(e.cpi))+'</b><span>'+L('освоено / оплачено','earned / paid')+'</span></div><div class="tile"><small>'+L('SPI, сроки','SPI, schedule')+'</small><b class="c'+idxCls(e.spi)+'">'+(e.spi==null?NA():f2(e.spi))+'</b><span>'+L('освоено / по плану','earned / planned')+'</span></div><div class="tile"><small>EAC</small><b style="font-size:20px">'+(e.eac==null?NA():short(e.eac,p))+'</b><span>'+L('прогноз по завершении','estimate at completion')+'</span></div><div class="tile"><small>VAC</small><b style="font-size:20px" class="c'+(e.vac!=null&&e.vac<0?'r':'g')+'">'+(e.vac==null?NA():short(e.vac,p))+'</b><span>'+L('отклонение от договоров','variance to commitments')+'</span></div></div><p class="lead" style="font-size:15px;margin-top:8px">'+L('Ниже 1 значит дороже или медленнее плана.','Below 1 means over cost or behind plan.')+'</p>';
+ if(e) h += '<h2>'+L('Освоенный объём','Earned value')+'</h2><div class="tiles"><div class="tile"><small>'+L('CPI, стоимость','CPI, cost')+'</small><b class="c'+idxCls(e.cpi)+'">'+(e.cpi==null?NA():f2(e.cpi))+'</b><span>'+L('освоено / по счетам','earned / certified')+'</span></div><div class="tile"><small>'+L('SPI, сроки','SPI, schedule')+'</small><b class="c'+idxCls(e.spi)+'">'+(e.spi==null?NA():f2(e.spi))+'</b><span>'+L('освоено / по плану','earned / planned')+'</span></div><div class="tile"><small>EAC</small><b style="font-size:20px">'+(e.eac==null?NA():short(e.eac,p))+'</b><span>'+L('прогноз итоговой стоимости','forecast final cost')+'</span></div><div class="tile"><small>VAC</small><b style="font-size:20px" class="c'+(e.vac!=null&&e.vac<0?'r':'g')+'">'+(e.vac==null?NA():short(e.vac,p))+'</b><span>'+L('бюджет минус прогноз','budget minus forecast')+'</span></div></div><p class="lead" style="font-size:15px;margin-top:8px">'+L('Ниже 1 значит дороже или медленнее плана.','Below 1 means over cost or behind plan.')+'</p>';
  h += '<div class="group">'+fld(p,'rep.ask',L('Дополнительные вопросы владельцу, каждый с новой строки','Extra questions for the owner, one per line'),'ta')+'</div>';
  h += '<h2>'+L('Текст отчёта, можно поправить перед отправкой','Report text, edit before sending if needed')+'</h2><textarea class="out" id="out">'+esc(reportText(p))+'</textarea>';
  h += '<div class="btns two"><button class="btn" data-a="copy">'+L('Скопировать','Copy')+'</button><button class="btn sec" data-a="saveOut" data-n="'+L('Отчёт','Report')+'">'+L('Сохранить файл','Save file')+'</button></div>';
@@ -1359,7 +1410,7 @@ function meetText(p){
  const three = deadlines(p).filter(x=>x.d<=addDays(t,21)&&x.d>=t).slice(0,6);
  const Ls = (a,f) => a.length? a.map(f).join('\n') : '   '+L('нет','none');
  return L('Протокол № ','Minutes No. ')+no+(d.party&&E.party[d.party]?' · '+L('встреча с: ','meeting with: ')+tx(E.party[d.party]):'')+' · '+L('дата ','date ')+fdn(t)+' · '+L('присутствовали: ','attendees: ')+(d.att.join(', ')||'__')+'\n'+
-  L('Проект','Project')+' «'+p.name+'»\n\n'+
+  L('Проект','Project')+' '+qt(p.name)+'\n\n'+
   '1. '+L('Безопасность: ','Safety: ')+(d.safety||L('происшествий и замечаний за неделю нет','no incidents or observations this week'))+'\n\n'+
   '2. '+L('Действия из прошлого протокола:','Actions from previous minutes:')+'\n'+Ls(prev,a=>'   '+a.t+' ('+a.who+', '+L('до ','by ')+fdn(a.due)+'): '+(d.done[a.id]?L('выполнено','done'):L('не выполнено','not done')))+'\n\n'+
   '3. '+L('График: ','Programme: ')+schedStatus(p)+'\n   '+L('План на три недели:','Three-week look-ahead:')+'\n'+Ls(three,x=>'   '+fdn(x.d)+' '+x.t)+'\n\n'+
@@ -1399,7 +1450,7 @@ function vTpls(p){
  const H = '#p-'+p.id;
  return '<h1>'+L('Шаблоны','Templates')+'</h1><p class="lead">'+L('Данные проекта подставляются сами. Структуру не меняйте: люди привыкают искать нужное в одном и том же месте.','Project data fills in automatically. Keep the structure the same so people always know where to look.')+'</p><div class="group">'+
   row(H+'-tpl-pass','#8e8e93','1',L('Паспорт проекта','Project charter'),L('Одна страница для подписи владельца','One page for the owner to sign'))+
-  row(H+'-meet','#5856d6','2',L('Протокол еженедельного совещания','Weekly meeting minutes'),L('Повестка из восьми пунктов','Eight point agenda'))+
+  row(H+'-meet','#5856d6','2',L('Протокол еженедельного совещания','Weekly meeting minutes'),L('Повестка из восьми пунктов','Eight-point agenda'))+
   row(H+'-rep','#007aff','3',L('Недельный отчёт владельцу','Weekly owner report'),L('Один экран','One screen'))+
   row(H+'-tpl-notice','#af52de','4',L('Уведомление по договору','Contract notice'),L('На языке договора, из реестра претензий','In the contract language, from the claims register'))+
   row(H+'-tpl-raci','#34c759','5',L('Матрица ответственности (RACI)','Responsibility matrix (RACI)'),L('С именами из команды','With names from the team'))+
@@ -1408,7 +1459,7 @@ function vTpls(p){
 function passText(p){
  const P_=p.pass, m=moneyCalc(p);
  const top = p.reg.risks.filter(r=>r.status!==CLOSED&&r.kind!=='opp').sort((a,b)=>riskScore(b)-riskScore(a)).slice(0,5);
- return L('ПАСПОРТ ПРОЕКТА','PROJECT CHARTER')+' «'+p.name+'»\n'+L('Тип: ','Type: ')+el('type',p.type)+L(', масштаб: ',', size: ')+scale(p).t.toLowerCase()+'\n\n'+
+ return L('ПАСПОРТ ПРОЕКТА','PROJECT CHARTER')+' '+qt(p.name)+'\n'+L('Тип: ','Type: ')+el('type',p.type)+L(', масштаб: ',', size: ')+scale(p).t.toLowerCase()+'\n\n'+
  L('Цель: ','Goal: ')+(P_.goal||'__')+'\n'+L('Ценность для владельца: ','Value for the owner: ')+(P_.value||'__')+'\n'+L('Критерии успеха: ','Success criteria: ')+(P_.success||'__')+'\n'+L('Объём: ','Scope: ')+(P_.scope||'__')+'\n'+L('Не входит: ','Out of scope: ')+(P_.out||'__')+'\n\n'+
  L('Бюджет: ','Budget: ')+money(m.budget,p)+L(', резерв ',', contingency ')+num(P_.resP)+'% ('+money(m.reserve,p)+L('). Изменения до ','). Changes up to ')+money(P_.limit,p)+L(' утверждает руководитель проекта, выше лимита владелец',' are approved by the project manager, above that by the owner')+'\n'+
  L('Ключевые даты: старт ','Key dates: start ')+fdn(P_.start)+L(', сдача ',', handover ')+fdn(P_.end)+L(', конец гарантии ',', end of defects period ')+fdn(warrantyEnd(p))+'\n'+
@@ -1423,9 +1474,9 @@ function passText(p){
 
 function raciText(p){ return L('Матрица ответственности (RACI). R исполняет, A отвечает и утверждает, C консультирует, I информируется.','Responsibility matrix (RACI). R responsible, A accountable, C consulted, I informed.')+'\n\n'+L('Решение или работа','Decision or task')+' | '+RACI_COLS.map(c=>roleName(c)+(person(p,c)!==roleName(c)?' ('+person(p,c)+')':'')).join(' | ')+'\n'+RACI_ROWS.map(r=>tx(r[0])+' | '+r[1].split('').join(' | ')).join('\n'); }
 function tenderCalc(p){ const T=p.tender; return T.names.map((n,j)=>T.w.reduce((a,w,i)=>a+num(w)*num(T.sc[i][j])/5,0)); }
-const bidder = n => L('Участник ','Bidder ')+n;
+const bidder = (n,j) => { n = String(n==null?'':n).trim(); return n.length>1 ? n : L('Участник ','Bidder ')+(n||'ABCDEFGH'[j||0]); };
 function tenderText(p){ const T=p.tender, tot=tenderCalc(p), wsum=T.w.reduce((a,b)=>a+num(b),0); const best=tot.indexOf(Math.max(...tot));
- return L('Сравнение предложений. Веса утверждены до вскрытия, баллы от 1 до 5','Bid comparison. Weights approved before opening, scores 1 to 5')+'\n\n'+L('Критерий | Вес, % | ','Criterion | Weight, % | ')+T.names.map(bidder).join(' | ')+'\n'+TENDER.map((c,i)=>tx(c)+' | '+num(T.w[i])+' | '+T.sc[i].map(num).join(' | ')).join('\n')+'\n'+L('Итого','Total')+' | '+wsum+' | '+tot.map(f1).join(' | ')+'\n\n'+L('Лучший результат: ','Best result: ')+bidder(T.names[best])+' ('+f1(tot[best])+L(' из 100)',' of 100)'); }
+ return L('Сравнение предложений. Веса утверждены до вскрытия, баллы от 1 до 5','Bid comparison. Weights approved before opening, scores 1 to 5')+'\n\n'+L('Критерий | Вес, % | ','Criterion | Weight, % | ')+T.names.map(bidder).join(' | ')+'\n'+TENDER.map((c,i)=>tx(c)+' | '+num(T.w[i])+' | '+T.sc[i].map(num).join(' | ')).join('\n')+'\n'+L('Итого','Total')+' | '+wsum+' | '+tot.map(f1).join(' | ')+'\n\n'+(tot[best]>0 ? L('Лучший результат: ','Best result: ')+tot.map((v,j)=>v===tot[best]?bidder(T.names[j],j):'').filter(Boolean).join(L(' и ',' and '))+' ('+f1(tot[best])+L(' из 100)',' of 100)') : L('Баллы ещё не выставлены.','No scores yet.')); }
 function vTpl(p,k){
  nav(L('Шаблон','Template'),['p-'+p.id+'-tpl',L('Шаблоны','Templates')]);
  let h='', txt='';
@@ -1445,9 +1496,9 @@ function vTpl(p,k){
  else if(k==='tender'){
   const T=p.tender, tot=tenderCalc(p), wsum=T.w.reduce((a,b)=>a+num(b),0), best=tot.indexOf(Math.max(...tot));
   h='<h1>'+L('Сравнение предложений','Bid comparison')+'</h1><p class="lead">'+L('Веса утверждаются до вскрытия предложений, баллы от 1 до 5. Итог из 100 считается сам.','Weights are approved before bids are opened, scores 1 to 5. The total out of 100 is calculated.')+'</p>';
-  h += '<h2>'+L('Участники','Bidders')+'</h2><div class="group">'+T.names.map((n,j)=>fld(p,'tender.names.'+j,bidder(j+1),'text')).join('')+'</div>';
-  TENDER.forEach((c,i)=>{ h += '<h2>'+tx(c)+'</h2><div class="group">'+fld(p,'tender.w.'+i,L('Вес, %','Weight, %'),'num')+T.names.map((n,j)=>'<div class="fld"><span>'+esc(bidder(n))+'</span><div class="seg">'+[1,2,3,4,5].map(v=>'<button data-tsc="'+i+'-'+j+'" data-v="'+v+'" class="'+(num(T.sc[i][j])===v?'on':'')+'">'+v+'</button>').join('')+'</div></div>').join('')+'</div>'; });
-  h += '<h2>'+L('Итог','Result')+'</h2><div class="group">'+T.names.map((n,j)=>calc(esc(bidder(n)),'<b style="color:'+(j===best&&tot[j]>0?'var(--green)':'inherit')+'">'+f1(tot[j])+L(' из 100',' of 100')+'</b>')).join('')+'</div>';
+  h += '<h2>'+L('Участники','Bidders')+'</h2><div class="group">'+T.names.map((n,j)=>fld(p,'tender.names.'+j,L('Участник ','Bidder ')+'ABCDEFGH'[j],'text',{ph:L('Название компании','Company name')})).join('')+'</div>';
+  TENDER.forEach((c,i)=>{ h += '<h2>'+tx(c)+'</h2><div class="group">'+fld(p,'tender.w.'+i,L('Вес, %','Weight, %'),'num')+T.names.map((n,j)=>'<div class="fld"><span>'+esc(bidder(n,j))+'</span><div class="seg">'+[1,2,3,4,5].map(v=>'<button data-tsc="'+i+'-'+j+'" data-v="'+v+'" class="'+(num(T.sc[i][j])===v?'on':'')+'">'+v+'</button>').join('')+'</div></div>').join('')+'</div>'; });
+  h += '<h2>'+L('Итог','Result')+'</h2><div class="group">'+T.names.map((n,j)=>calc(esc(bidder(n,j)),'<b style="color:'+(j===best&&tot[j]>0?'var(--green)':'inherit')+'">'+f1(tot[j])+L(' из 100',' of 100')+'</b>')).join('')+'</div>';
   if(wsum!==100) h += '<div class="note warn mt">'+L('Сумма весов ','Weights total ')+wsum+L('%. Должно быть 100%.','%. It must be 100%.')+'</div>';
   txt=tenderText(p);
  }
@@ -1486,7 +1537,7 @@ function recForm(p,def,r){
   let inp;
   if(type==='ta') inp='<textarea id="'+id+'" rows="3">'+esc(val)+'</textarea>';
   else if(type==='date') inp='<input type="date" id="'+id+'" value="'+esc(val||'')+'">';
-  else if(type==='num'||type==='money') inp='<input type="text" inputmode="decimal" id="'+id+'" value="'+esc(val==null?'':val)+'" placeholder="0">';
+  else if(type==='num'||type==='money') inp='<input type="text" inputmode="decimal" id="'+id+'" value="'+esc(val==null?'':(type==='money'?fmtN(val):val))+'" placeholder="0">';
   else if(type==='n15') inp='<div class="seg" id="'+id+'" data-val="'+esc(val||'')+'">'+[1,2,3,4,5].map(v=>'<button type="button" data-pick="'+id+'" data-v="'+v+'" class="'+(num(val)===v?'on':'')+'">'+v+'</button>').join('')+'</div>';
   else if(type.startsWith('sel:')) inp='<select id="'+id+'">'+eopts(type.slice(4)).map(o=>'<option value="'+esc(o[0])+'"'+(o[0]===val?' selected':'')+'>'+esc(o[1])+'</option>').join('')+'</select>';
   else if(type==='line') inp='<select id="'+id+'"><option value="">'+L('Не указана','Not set')+'</option>'+p.cost.map(l=>'<option value="'+l.id+'"'+(l.id===val?' selected':'')+'>'+esc(l.name)+'</option>').join('')+'</select>';
@@ -1522,6 +1573,12 @@ function newRec(p,def,data){
  if(def.k==='comms' && data && !data.owner) r.owner = person(p,'pm');
  return r;
 }
+// счёт оплачен: запись закрыта. Оплату отменили: запись снова открыта
+function invSync(def,r,inv0){
+ if(def.k!=='invoices') return;
+ if(r.inv==='paid' && r.status!==CLOSED){ r.status = CLOSED; r.closed = today(); }
+ else if(inv0==='paid' && r.inv!=='paid' && r.status===CLOSED){ r.status = OPEN; r.closed = ''; }
+}
 function pushRec(p,def,r){ if(window._pinNext){ r.pin = window._pinNext; window._pinNext = null; } p.seq[def.k]=(p.seq[def.k]||0)+1; p.reg[def.k].push(r); }
 function openRec(p,k,id){
  const def = REGK[k];
@@ -1529,9 +1586,10 @@ function openRec(p,k,id){
  if(!r) return;
  const isNew = !id;
  window._cur = {p,key:'r:'+k+':'+r.id,obj:r};
+ const inv0 = r.inv;
  sheet(isNew?noLbl(def,r):r.no, recForm(p,def,r), ()=>{
   readForm(def,r);
-  if(def.k==='invoices'){ if(r.inv==='paid'&&r.status!==CLOSED){ r.status=CLOSED; r.closed=today(); } }
+  invSync(def,r,inv0);
   if(isNew) pushRec(p,def,r);
   save(); closeSheet(); rerender(); toast(isNew?L('Запись ','Record ')+r.no+L(' добавлена',' added'):L('Сохранено','Saved'));
  }, isNew?L('Добавить','Add'):L('Готово','Done'));
@@ -1557,7 +1615,7 @@ function gate(p,si,v){
    g.risks = open.length;
   }
   p.st[s.id].g.push(g);
-  const dd = REGK.decisions; pushRec(p,dd,newRec(p,dd,{text:L('Контрольная точка этапа ','Stage gate ')+s.n+' «'+tx(s.t)+'»: '+lbl.toLowerCase()+(g.note?'. '+g.note:''),by:g.by,basis:L('Чек-лист выхода: выполнено ','Exit checklist: done ')+(it.length-open.length)+L(' из ',' of ')+it.length,date:g.date,status:CLOSED,closed:g.date}));
+  const dd = REGK.decisions; pushRec(p,dd,newRec(p,dd,{text:L('Контрольная точка этапа ','Stage gate ')+s.n+' '+qt(tx(s.t))+': '+lbl.toLowerCase()+(g.note?'. '+g.note:''),by:g.by,basis:L('Чек-лист выхода: выполнено ','Exit checklist: done ')+(it.length-open.length)+L(' из ',' of ')+it.length,date:g.date,status:CLOSED,closed:g.date}));
   save(); closeSheet();
   if(v==='go' && si<STAGES.length-1) go('p-'+p.id+'-st-'+(si+1)); else if(v==='stop') go('p-'+p.id+'-st-'+(STAGES.length-1)); else rerender();
   toast(L('Решение записано','Decision recorded'));
@@ -1588,11 +1646,15 @@ function hash(s){ let h=0; for(const c of String(s)) h=(h*31+c.charCodeAt(0))|0;
 function icsText(list){
  const st = d => d.replace(/-/g,'');
  const escI = s => String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,' ');
+ const enc = new TextEncoder();
+ const fold = l => { if(enc.encode(l).length<=75) return l; let out = '', cur = '', n = 0, lim = 75; for(const ch of l){ const b = enc.encode(ch).length; if(n+b>lim){ out += cur+'\r\n '; cur = ''; n = 0; lim = 74; } cur += ch; n += b; } return out+cur; };
+ const seen = {};
+ const uidOf = x => { let k = 'fitova-'+x.p.id+'-'+Math.abs(hash(x.q ? x.q : 'x:'+x.t)).toString(36); seen[k] = (seen[k]||0)+1; return k+(seen[k]>1?'-'+seen[k]:'')+'@fitova'; };
  const now = new Date(), stamp = now.getUTCFullYear()+pad(now.getUTCMonth()+1)+pad(now.getUTCDate())+'T'+pad(now.getUTCHours())+pad(now.getUTCMinutes())+'00Z';
  const out = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Fitova//EN','CALSCALE:GREGORIAN'];
- list.forEach((x,i)=>{ out.push('BEGIN:VEVENT','UID:fitova-'+st(x.d)+'-'+i+'-'+Math.abs(hash(x.t)),'DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+st(x.d),'DTEND;VALUE=DATE:'+st(addDays(x.d,1)),'SUMMARY:'+escI(x.p.name+'. '+x.t),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+escI(x.t),'TRIGGER:-P7D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+escI(x.t),'TRIGGER:-P1D','END:VALARM','END:VEVENT'); });
+ list.forEach((x,i)=>{ out.push('BEGIN:VEVENT','UID:'+uidOf(x),'DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+st(x.d),'DTEND;VALUE=DATE:'+st(addDays(x.d,1)),'SUMMARY:'+escI(x.p.name+'. '+x.t),'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+escI(x.t),'TRIGGER:-P7D','END:VALARM','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+escI(x.t),'TRIGGER:-P1D','END:VALARM','END:VEVENT'); });
  out.push('END:VCALENDAR');
- return out.join('\r\n');
+ return out.map(fold).join('\r\n')+'\r\n';
 }
 function importData(text){
  let o; try { o = JSON.parse(text); } catch(e) { toast(L('Это не файл проекта','This is not a project file')); return; }
@@ -1601,6 +1663,8 @@ function importData(text){
  const clash = list.filter(x=>S.projects.some(y=>y.id===x.id));
  const done = mode => {
   list.forEach(x=>{
+   if(!x.id || !/^[a-z0-9]+$/.test(String(x.id))) x.id = uid();
+   if(!x.name) x.name = L('Проект','Project');
    fix(x);
    const i = S.projects.findIndex(y=>y.id===x.id);
    if(i>=0 && mode==='replace') S.projects[i]=x;
@@ -1611,7 +1675,7 @@ function importData(text){
  };
  if(!clash.length){ done('add'); return; }
  window._imp = done;
- sheet(L('Загрузка','Load'),'<p class="lead" style="margin-top:6px">'+L('Такой проект уже есть: ','This project already exists: ')+clash.map(x=>'«'+esc(x.name)+'»').join(', ')+L('. Что сделать?','. What should we do?')+'</p><div class="btns"><button class="btn" data-a="impReplace">'+L('Заменить данными из файла','Replace with the file')+'</button><button class="btn sec" data-a="impCopy">'+L('Добавить копией','Add as a copy')+'</button></div>');
+ sheet(L('Загрузка','Load'),'<p class="lead" style="margin-top:6px">'+L('Такой проект уже есть: ','This project already exists: ')+clash.map(x=>esc(qt(x.name))).join(', ')+L('. Что сделать?','. What should we do?')+'</p><div class="btns"><button class="btn" data-a="impReplace">'+L('Заменить данными из файла','Replace with the file')+'</button><button class="btn sec" data-a="impCopy">'+L('Добавить копией','Add as a copy')+'</button></div>');
 }
 
 /* ---------- Пример ---------- */
@@ -1644,7 +1708,7 @@ function demo(){
  seedPlan(p);
  SC=null; let s0=sched(p);
  p.tasks.forEach(x=>{ const w=s0.T[x.id].wbs; if(!x.ms && !s0.T[x.id].sum) x.who = /^[13]\./.test(w)?person(p,'pm'):/^2\./.test(w)?person(p,'designer'):person(p,'contractor'); });
- SC=null; setBaseline(p);
+ SC=null; setBaseline(p,true); p.base = addDays(t,-94);
  s0 = sched(p);
  p.tasks.forEach(x=>{ const r=s0.T[x.id]; if(r.sum) return; if(x.bf<t0) { x.pct=100; x.done=x.bf; } else if(x.bs<=t0) x.pct = 50; });
  const CST={'1.1':20000,'1.2':20000,'1.3':20000,'2.1':120000,'2.2':180000,'2.3':40000,'2.4':40000,'3.1':15000,'3.2':15000,'3.3':15000,'4.1':150000,'4.2':1400000,'4.3':1200000,'4.4':600000,'5.1':100000,'5.2':100000};
@@ -1705,6 +1769,7 @@ document.addEventListener('click',e=>{
    sheet(L('Новый проект','New project'),b,()=>{
     const p2 = blankProject({name:$('#n-name').value.trim()||L('Новый проект','New project'),type:$('#n-type').dataset.val});
     p2.pass.start=$('#n-start').value||today(); p2.pass.end=$('#n-end').value||addMonths(today(),6); p2.pass.budget=num($('#n-budget').value);
+    seedPlan(p2); if(p2.pass.budget) seedCost(p2);
     S.projects.push(p2); save(); closeSheet(); go('p-'+p2.id);
    },L('Создать','Create'));
    setTimeout(()=>{ const n=$('#n-name'); if(n) n.focus(); },80);
@@ -1714,8 +1779,8 @@ document.addEventListener('click',e=>{
   case 'exportAll': exportProj(S.projects,'Fitova '+L('все проекты','all projects')+' '+today()); break;
   case 'exportOne': exportProj([p],'Fitova '+safeName(p.name)+' '+today()); break;
   case 'ics': { const l=deadlines(p).filter(x=>x.d>=today()); if(!l.length){ toast(L('Будущих сроков нет','No future deadlines')); break; } saveFile('Fitova '+L('сроки','deadlines')+' '+safeName(p.name)+'.ics',icsText(l),'text/calendar'); break; }
-  case 'delProj': sheet(L('Удалить проект','Delete project'),'<p class="lead" style="margin-top:6px">'+L('Проект «','Project «')+esc(p.name)+L('» будет удалён с этого устройства. Вернуть его можно только из сохранённого файла.','» will be deleted from this device. It can only be restored from a saved file.')+'</p><div class="btns"><button class="btn sec" data-a="exportOne">'+L('Сначала сохранить в файл','Save to file first')+'</button><button class="btn rd" data-a="delYes">'+L('Удалить','Delete')+'</button></div>'); break;
-  case 'delYes': S.projects = S.projects.filter(x=>x.id!==p.id); save(); closeSheet(); go(''); toast(L('Проект удалён','Project deleted')); break;
+  case 'delProj': sheet(L('Удалить проект','Delete project'),'<p class="lead" style="margin-top:6px">'+L('Проект ','Project ')+esc(qt(p.name))+L(' и его документы будут удалены'+(cloudOn()?' на всех устройствах':' с этого устройства')+'. Данные проекта можно вернуть только из сохранённого файла.',' and its documents will be deleted'+(cloudOn()?' on all your devices':' from this device')+'. Only the project data can be restored from a saved file.')+'</p><div class="btns"><button class="btn sec" data-a="exportOne">'+L('Сначала сохранить в файл','Save to file first')+'</button><button class="btn rd" data-a="delYes">'+L('Удалить','Delete')+'</button></div>'); break;
+  case 'delYes': docsOf(p.id).slice().forEach(d=>delDoc(p,d,true)); (p.plans||[]).forEach(pl=>{ const r = pl.ref; if(!r) return; if(r.k==='a' && ASSETS) ASSETS.delete(r.id).catch(()=>{}); else idbDel('blobs',r.id); }); S.projects = S.projects.filter(x=>x.id!==p.id); save(); closeSheet(); go(''); toast(L('Проект удалён','Project deleted')); break;
   case 'impReplace': window._imp && window._imp('replace'); break;
   case 'impCopy': window._imp && window._imp('copy'); break;
   case 'addRole': p.pass.team.push({role:'',name:'',org:'',contact:''}); save(); rerender(); break;
@@ -1999,9 +2064,9 @@ function projTools0(p,acts){
  const str = {type:'string'}, numt = {type:'number'};
  return [
   {name:'add_record',description:'Add a record to a project register. register is one of: '+regKeys.join(', ')+'. fields holds the register specific fields listed in the instructions.',inputSchema:{type:'object',properties:{register:{type:'string',enum:regKeys},text:str,owner:str,due:{type:'string',description:'YYYY-MM-DD'},fields:{type:'object'}},required:['register','text']},
-   execute:i=>{ const def = REGK[i.register]; if(!def) throw new Error('Unknown register'); const r = newRec(p,def,{}); r.text = String(i.text||'').trim(); if(i.owner) r.owner = String(i.owner); if(isoOk(i.due)) r.due = i.due; setFields(p,def,r,i.fields); r.ai = true; pushRec(p,def,r); acts.push('+ '+noLbl(def,r)+': '+recTitle(r)); return {ok:true,no:r.no}; }},
+   execute:i=>{ const def = REGK[i.register]; if(!def) throw new Error('Unknown register'); const r = newRec(p,def,{}); r.text = String(i.text||'').trim(); if(i.owner) r.owner = String(i.owner); if(isoOk(i.due)) r.due = i.due; setFields(p,def,r,i.fields); invSync(def,r,''); r.ai = true; pushRec(p,def,r); acts.push('+ '+noLbl(def,r)+': '+recTitle(r)); return {ok:true,no:r.no}; }},
   {name:'update_record',description:'Change an existing register record found by its number. status can be open or closed.',inputSchema:{type:'object',properties:{register:{type:'string',enum:regKeys},no:str,text:str,owner:str,due:str,status:{type:'string',enum:['open','closed']},fields:{type:'object'}},required:['register','no']},
-   execute:i=>{ const def = REGK[i.register], r = def && findRec(i.register,i.no); if(!r) throw new Error('Record not found'); if(i.text) r.text = String(i.text); if(i.owner) r.owner = String(i.owner); if(isoOk(i.due)) r.due = i.due; setFields(p,def,r,i.fields); if(i.status==='closed'){ r.status = CLOSED; r.closed = today(); } if(i.status==='open'){ r.status = OPEN; r.closed = ''; } acts.push('✎ '+r.no+(i.status==='closed'?L(' закрыт',' closed'):L(' изменён',' updated'))); return {ok:true}; }},
+   execute:i=>{ const def = REGK[i.register], r = def && findRec(i.register,i.no); if(!r) throw new Error('Record not found'); if(i.text) r.text = String(i.text); if(i.owner) r.owner = String(i.owner); if(isoOk(i.due)) r.due = i.due; const inv0 = r.inv; setFields(p,def,r,i.fields); invSync(def,r,inv0); if(i.status==='closed'){ r.status = CLOSED; r.closed = today(); } if(i.status==='open'){ r.status = OPEN; r.closed = ''; } acts.push('✎ '+r.no+(i.status==='closed'?L(' закрыт',' closed'):L(' изменён',' updated'))); return {ok:true}; }},
   {name:'add_task',description:'Add a task or milestone to the WBS plan. after is a list of WBS numbers this task follows. parent is the WBS number of the summary task it belongs to.',inputSchema:{type:'object',properties:{name:str,dur:{type:'number',description:'working duration in calendar days'},start:{type:'string',description:'start no earlier than, YYYY-MM-DD'},after:{type:'array',items:str},parent:str,who:str,milestone:{type:'boolean'},cost:numt},required:['name']},
    execute:i=>{ const t = {id:uid(),name:String(i.name).slice(0,200),par:'',dur:Math.max(1,Math.round(num(i.dur))||5),pred:[],pct:0,who:i.who?String(i.who):'',links:[],ai:true};
     if(i.milestone) t.ms = true; if(isFinite(num(i.cost))&&num(i.cost)>0) t.cost = num(i.cost);
@@ -2011,7 +2076,7 @@ function projTools0(p,acts){
     let at = p.tasks.length; if(t.par){ const d = descendants(p,t.par); const idx = p.tasks.map((x,j)=>d.has(x.id)||x.id===t.par?j:-1).filter(j=>j>=0); at = Math.max(...idx)+1; }
     p.tasks.splice(at,0,t); SC = null; const w = wbsOf(t); acts.push('+ '+L('Задача ','Task ')+w+' '+t.name); return {ok:true,wbs:w}; }},
   {name:'update_task',description:'Change a task found by WBS number: progress percent, duration, start, assignee, name, predecessors.',inputSchema:{type:'object',properties:{wbs:str,pct:numt,dur:numt,start:str,who:str,name:str,after:{type:'array',items:str}},required:['wbs']},
-   execute:i=>{ const t = byWbs(i.wbs); if(!t) throw new Error('Task not found'); if(i.pct!=null){ const v = Math.max(0,Math.min(100,Math.round(num(i.pct)))); t.pct = v; t.done = v>=100 ? (t.done||today()) : ''; } if(i.dur) t.dur = Math.max(1,Math.round(num(i.dur))); if(isoOk(i.start)) t.start = i.start; if(i.who!=null) t.who = String(i.who); if(i.name) t.name = String(i.name); if(Array.isArray(i.after)){ t.pred = i.after.map(byWbs).filter(x=>x && x.id!==t.id).map(x=>x.id); } SC = null; acts.push('✎ '+L('Задача ','Task ')+i.wbs+(i.pct!=null?' '+t.pct+'%':'')); return {ok:true}; }},
+   execute:i=>{ const t = byWbs(i.wbs); if(!t) throw new Error('Task not found'); if(i.pct!=null){ const v = Math.max(0,Math.min(100,Math.round(num(i.pct)))); t.pct = v; t.done = v>=100 ? (t.done||today()) : ''; } if(i.dur) t.dur = Math.max(1,Math.round(num(i.dur))); if(isoOk(i.start)) t.start = i.start; if(i.who!=null) t.who = String(i.who); if(i.name) t.name = String(i.name); if(Array.isArray(i.after)){ const sx = succAll(p,t.id), sm = sched(p); t.pred = i.after.map(byWbs).filter(x=>x && x.id!==t.id && !sx.has(x.id) && !(sm.T[x.id]||{}).sum).map(x=>x.id); } SC = null; acts.push('✎ '+L('Задача ','Task ')+i.wbs+(i.pct!=null?' '+t.pct+'%':'')); return {ok:true}; }},
   {name:'add_meeting_action',description:'Add an agreed action to the draft minutes of the next meeting.',inputSchema:{type:'object',properties:{text:str,who:str,due:str},required:['text']},
    execute:i=>{ const d = draft(p); d.acts.push({id:uid(),t:String(i.text),who:i.who?String(i.who):'',due:isoOk(i.due)?i.due:addDays(d.date||today(),7),done:false}); acts.push('+ '+L('Действие в протокол: ','Minutes action: ')+cut(i.text,80)); return {ok:true}; }},
   {name:'set_meeting_notes',description:'Fill the draft minutes: date, safety notes and other discussion summary.',inputSchema:{type:'object',properties:{date:str,safety:str,misc:str}},
@@ -2111,7 +2176,12 @@ function unwrap(r){
  if(typeof r==='string'){ try { return JSON.parse(r); } catch(e) { return r; } }
  return r;
 }
-function mcpErr(e,name){ const c = e && e.code; if(c==='server_not_connected'||c==='not_granted'||c==='tool_not_allowed') return L('Подключите '+name+' в Claude (Настройки, Коннекторы) и разрешите доступ, потом повторите.','Connect '+name+' in Claude (Settings, Connectors) and allow access, then try again.'); return name+': '+((e&&e.message)||c||L('ошибка','error')); }
+function mcpErr(e,name){ const c = e && e.code;
+ if(c==='needs_reauth') return L(name+' просит войти заново. В Claude откройте Настройки, Коннекторы и переподключите '+name+'.',name+' asks you to sign in again. In Claude open Settings, Connectors and reconnect '+name+'.');
+ if(c==='not_in_manifest'||c==='blocked_by_policy') return L('Доступ Fitova к '+name+' выключен. Разрешите его в настройках приложения в Claude.','Fitova access to '+name+' is turned off. Allow it in the app settings in Claude.');
+ if(c==='approval_required') return L('Подтвердите действие в окне Claude и повторите.','Approve the action in the Claude window, then try again.');
+ if(c==='rate_limited') return L(name+' занят. Повторите через минуту.',name+' is busy. Try again in a minute.');
+ if(c==='server_not_connected'||c==='not_granted') return L('Подключите '+name+' в Claude (Настройки, Коннекторы) и разрешите доступ, потом повторите.','Connect '+name+' in Claude (Settings, Connectors) and allow access, then try again.'); return name+': '+((e&&e.message)||c||L('ошибка','error')); }
 async function plaudPick(){
  const p = P(); if(!p) return;
  if(!MCP){ aiNote(L('Plaud доступен, когда Fitova открыта в Claude с подключённым Plaud.','Plaud works when Fitova is open in Claude with Plaud connected.')); return; }
@@ -2122,21 +2192,28 @@ async function plaudPick(){
  if(!items.length){ aiNote(L('В Plaud не нашлось записей.','No recordings found in Plaud.')); return; }
  sheet(L('Запись совещания','Meeting recording'),'<p class="lead" style="margin-top:6px">'+L('Выберите запись. Помощник прочитает расшифровку и заполнит протокол, действия и реестры.','Choose a recording. The assistant reads the transcript and fills the minutes, actions and registers.')+'</p><div class="group">'+items.map(x=>{ const d = String(x.start_at||x.created_at||'').slice(0,10); return '<button class="row" data-ai="plaudGo" data-id="'+esc(x.id)+'" data-d="'+esc(d)+'" data-n="'+esc(x.name||'')+'"><span class="tx"><b>'+esc(x.name||x.id)+'</b><small>'+fd(d)+(x.duration?' · '+Math.round(num(x.duration)/60000)+L(' мин',' min'):'')+'</small></span><span class="chev">›</span></button>'; }).join('')+'</div>');
 }
+async function plaudText(sv,id,block){
+ let text = '', cur = null;
+ for(let i=0;i<10;i++){
+  const a = {file_id:id,block,limit:500}; if(cur) a.cursor = cur;
+  const r = unwrap(await sv.get_transcript(a));
+  if(typeof r==='string'){ text += r; break; }
+  const seg = (r && (r.segments||r.items||r.data)) || [];
+  text += (Array.isArray(seg)?seg:[]).map(s=>(s.speaker?s.speaker+': ':'')+(s.content||s.text||'')).join('\n')+'\n';
+  if(!r || r.complete || !r.next_cursor || text.length>150000) break;
+  cur = r.next_cursor;
+ }
+ return text;
+}
 async function plaudGo(id,d,n){
  closeSheet(); const p = P(); if(!p) return;
  toast(L('Читаю расшифровку…','Reading the transcript…'));
- let text = '', cur = null;
+ let text = '';
  try {
   const sv = await MCP.server('Plaud');
-  for(let i=0;i<10;i++){
-   const a = {file_id:id,block:'transaction_polish',limit:500}; if(cur) a.cursor = cur;
-   const r = unwrap(await sv.get_transcript(a));
-   const seg = (r && (r.segments||r.items||r.data)) || [];
-   text += (Array.isArray(seg)?seg:[]).map(s=>(s.speaker?s.speaker+': ':'')+(s.content||s.text||'')).join('\n')+'\n';
-   if(typeof r==='string'){ text += r; break; }
-   if(!r || r.complete || !r.next_cursor || text.length>150000) break;
-   cur = r.next_cursor;
-  }
+  // сначала очищенная расшифровка, если её нет, то исходная
+  try { text = await plaudText(sv,id,'transaction_polish'); } catch(e) { text = ''; }
+  if(!text.trim()) text = await plaudText(sv,id,'transaction');
  } catch(e) { aiNote(mcpErr(e,'Plaud')); return; }
  if(!text.trim()){ aiNote(L('Расшифровка этой записи пустая или ещё не готова.','The transcript is empty or not ready yet.')); return; }
  if(isoOk(d)){ draft(p).date = d; save(); }
@@ -2292,7 +2369,7 @@ function row(href,icoCol,ico,title,sub,right){
 function nav(title,back){
  const p = R.pid ? P() : null;
  const lb = '<button class="lang" data-a="lang" title="'+L('Switch to English','Переключить на русский')+'">'+L('EN','RU')+'</button>';
- let tb = '<div class="tb"><button class="tbb" data-ui="pal" title="'+L('Поиск','Search')+' (Ctrl K)">'+ic('search')+'<span class="lbl">'+L('Поиск','Search')+'</span></button>';
+ let tb = '<div class="tb"><button class="tbb" data-ui="pal" title="'+L('Поиск','Search')+' ('+KEYK+')">'+ic('search')+'<span class="lbl">'+L('Поиск','Search')+'</span></button>';
  if(p) tb += '<button class="tbb" data-ui="upload" title="'+L('Загрузить документы','Upload documents')+'">'+ic('up')+'<span class="lbl">'+L('Загрузить','Upload')+'</span></button>';
  tb += lb+'</div>';
  $('#nav').innerHTML = (back ? '<button class="back" data-go="'+esc(back[0])+'"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+esc(back[1])+'</button>' : '<span class="sp"></span>')+'<div class="t">'+esc(title)+'</div>'+tb;
@@ -2302,7 +2379,7 @@ function side(){
  const p = R.pid ? P() : null, sec = R.sec||'';
  const it = (h,icoH,t,on,extra) => '<a class="sl'+(on?' on':'')+'" href="'+h+'">'+icoH+'<span class="st">'+t+'</span>'+(extra||'')+'</a>';
  let h = '<a class="brand" href="#"><span class="logo">'+ic('building')+'</span>Fitova</a>';
- h += '<button class="srch" data-ui="pal">'+ic('search')+L('Поиск','Search')+'<kbd>Ctrl K</kbd></button>';
+ h += '<button class="srch" data-ui="pal">'+ic('search')+L('Поиск','Search')+'<kbd>'+KEYK+'</kbd></button>';
  const inbox = plaudInbox().length;
  h += '<div class="sg">'+L('Проекты','Projects')+'</div>';
  h += it('#','<span class="si" style="background:#8e8e93">'+ic('home')+'</span>',L('Все проекты','All projects'),!p && sec!=='about',inbox?'<span class="bd" title="Plaud">'+inbox+'</span>':'');
@@ -2455,7 +2532,8 @@ const DQ = [];
 let dqBusy = false, dqStop = false;
 function pickDocs(p,opts){
  const inp = document.createElement('input'); inp.type = 'file'; inp.multiple = !opts.contract && !opts.minutes; if(opts.folder) inp.webkitdirectory = true; if(opts.accept) inp.accept = opts.accept;
- inp.style.display = 'none'; document.body.appendChild(inp);
+ inp.style.display = 'none'; document.querySelectorAll('body>input[type=file].pick').forEach(x=>x.remove()); inp.className = 'pick'; document.body.appendChild(inp);
+ inp.addEventListener('cancel',()=>inp.remove());
  inp.addEventListener('change',()=>{ const fs = Array.from(inp.files||[]); inp.remove(); if(!fs.length) return; if(opts.contract) setContractDoc(p,fs); else if(opts.plan) addPlans(p,fs); else if(opts.minutes) addDocs(p,fs.slice(0,1),{cat:'minutes',reg:false,after:d=>minutesFromDoc(p,d)}); else addDocs(p,fs,opts); });
  inp.click();
 }
@@ -2652,6 +2730,7 @@ function vDocs(p){
  else if(!ASSETS) h += '<p class="foot" style="text-align:left;margin:8px 2px 0">'+L('Файлы хранятся на этом устройстве. В Claude они хранятся в облаке.','Files are stored on this device. In Claude they are stored in the cloud.')+'</p>';
  if(work) h += '<div class="group mt"><div class="prog">'+ic('refresh')+'<span>'+L('Обрабатываю: ','Processing: ')+work+'</span><div class="meter"><i style="width:'+Math.round((all.length-work)/Math.max(1,all.length)*100)+'%"></i></div><button class="chip x" data-dk="stop">'+L('Пауза','Pause')+'</button></div></div>';
  if(!work) h += regNote(p);
+ if(!all.length) return h+howTo([[L('Перетащите файлы','Drop the files'),L('Письма, RFI, согласования, чертежи, протоколы, счета. Можно целую папку.','Letters, RFIs, submittals, drawings, minutes, invoices. A whole folder works too.')],[L('Fitova читает их','Fitova reads them'),L('Текст из PDF, Word, Excel и писем. У каждого файла карточка: номер, дата, отправитель, кратко.','Text from PDF, Word, Excel and emails. Each file gets a card: number, date, sender, summary.')],[L('Записи появляются сами','Records appear'),L('Помощник заводит письма, RFI, счета и претензии в реестры, связывает их с файлом и отвечает на вопросы по всем документам.','The assistant registers letters, RFIs, invoices and claims, links each to its file and answers questions across all documents.')]]);
  const cnt = {}; all.forEach(d=>{ cnt[d.cat] = (cnt[d.cat]||0)+1; });
  h += '<div class="srow mt"><label class="sbox">'+ic('search')+'<input type="search" id="docq" value="'+esc(docQ)+'" placeholder="'+L('Поиск по названию, номеру, отправителю, тексту','Search title, number, sender, text')+'"></label>'+(AI&&all.length?'<button class="tbb pri" data-dk="ask">'+ic('spark')+L('Спросить по документам','Ask about documents')+'</button>':'')+'</div>';
  h += '<div class="chips mt"><button class="chip'+(docCat?'':' x')+'" data-dcat="" style="'+(docCat?'':'font-weight:700;color:var(--ink)')+'">'+L('Все ','All ')+all.length+'</button>'+Object.keys(DCAT).filter(k=>cnt[k]).map(k=>'<button class="chip" data-dcat="'+k+'" style="'+(docCat===k?'background:var(--blue);color:#fff':'')+'">'+esc(tx(DCAT[k]))+' '+cnt[k]+'</button>').join('')+'</div>';
@@ -2710,11 +2789,12 @@ async function pdfPreview(d){
 async function dlDoc(d){
  try { const b = await getBlob(d.blob); if(!b) throw 0; saveFile(d.name,b,b.type||'application/octet-stream'); } catch(e) { toast(L('Оригинал недоступен','Original is not available')); }
 }
-async function delDoc(p,d){
+async function delDoc(p,d,quiet){
  const a = docsOf(p.id), i = a.indexOf(d); if(i>=0) a.splice(i,1);
  idbDel('docs',d.id); idbDel('blobs',d.id+':o'); idbDel('blobs',d.id+':t');
  const col = docCol(p.id); if(col) docChain = docChain.then(()=>col.doc(d.id).delete()).catch(()=>{});
  if(ASSETS){ for(const r of [d.blob,d.text].filter((r,i,a)=>r && a.findIndex(x=>x&&x.id===r.id)===i)) if(r.k==='a') try { await ASSETS.delete(r.id); if(AUSE){ AUSE.bytes -= r.n||0; AUSE.files--; } } catch(e) {} }
+ if(quiet) return;
  closeSheet(); rerender(); toast(L('Документ удалён','Document deleted'));
 }
 document.addEventListener('click',e=>{
@@ -2735,7 +2815,7 @@ document.addEventListener('click',e=>{
  else if(k==='toplan' && d){ closeSheet(); getBlob(d.blob).then(b=>{ if(!b) throw 0; importPlanFile(p,new File([b],d.name)); }).catch(()=>toast(L('Оригинал недоступен','Original is not available'))); }
  else if(k==='toplan2' && d){ closeSheet(); getBlob(d.blob).then(b=>{ if(!b) throw 0; addPlans(p,[new File([b],d.name,{type:b.type})]); go('p-'+p.id+'-lay'); }).catch(()=>toast(L('Оригинал недоступен','Original is not available'))); }
  else if(k==='unlink' && d){ d.links = (d.links||[]).filter(x=>x!==dz.dataset.k); saveDoc(d); openDoc(p,d.id); }
- else if(k==='del' && d){ sheet(L('Удалить документ','Delete document'),'<p class="lead" style="margin-top:8px">'+L('Файл «','File «')+esc(d.name)+L('» и его текст будут удалены навсегда.','» and its text will be deleted for good.')+'</p><div class="btns"><button class="btn rd" data-dk="delyes">'+L('Удалить','Delete')+'</button></div>'); }
+ else if(k==='del' && d){ sheet(L('Удалить документ','Delete document'),'<p class="lead" style="margin-top:8px">'+L('Файл ','File ')+esc(qt(d.name))+L(' и его текст будут удалены навсегда.',' and its text will be deleted for good.')+'</p><div class="btns"><button class="btn rd" data-dk="delyes">'+L('Удалить','Delete')+'</button></div>'); }
  else if(k==='delyes' && d) delDoc(p,d);
  else if(k==='attach'){ pickDocs(p,{link:dz.dataset.key,reg:true}); }
  else if(k==='fillreg') fillRegs(p);
@@ -2763,15 +2843,30 @@ function vContract(p){
  let h = '<div class="hero"><div><h1>'+L('Договор','Contract')+'</h1><p class="lead">'+L('Загрузите договор, и помощник выпишет ключевые условия, заполнит паспорт, сроки по договору и риски. Потом можно задавать вопросы по пунктам договора.','Upload the contract and the assistant extracts the key terms, fills the charter, the contract deadlines and risks. Then ask questions about any clause.')+'</p></div></div>';
  if(!d){
   h += '<div class="drop" data-dz="contract" data-ck="pick">'+ic('sign')+'<b>'+L('Перетащите договор сюда','Drop the contract here')+'</b>'+L('или ','or ')+'<a href="#" data-ck="pick">'+L('выберите файл','choose a file')+'</a><br><small>PDF, Word '+L('или текст. Лучше весь пакет: соглашение, Contract Data, Particular Conditions','or text. Best as the full set: agreement, Contract Data, Particular Conditions')+'</small></div>';
-  if(c.terms && c.terms.length) h += termsHtml(c);
-  return h;
+  if(c.terms && c.terms.length) return h+termsHtml(c);
+  h += howTo([[L('Загрузите договор','Upload the contract'),L('PDF или Word, лучше вместе с Contract Data и Particular Conditions.','PDF or Word, best with the Contract Data and Particular Conditions.')],[L('Ключевые условия','Key terms'),L('Сумма, даты, неустойка, удержание, гарантии, сроки платежей и уведомлений с номерами пунктов.','Sum, dates, damages, retention, securities, payment and notice periods with clause numbers.')],[L('Сроки и риски','Deadlines and risks'),L('Сроки уведомлений попадают в сроки по договору, тяжёлые условия становятся рисками.','Notice periods go to Contract deadlines, onerous clauses become risks.')]]);
+  return h+ctrKnown(p);
  }
  h += '<div class="group"><button class="row" data-doc="'+d.id+'">'+fileIcon(d)+'<span class="tx"><b>'+esc(d.title||d.name)+'</b><small>'+esc(d.name)+', '+fmtSize(d.size)+(d.pages?', '+d.pages+L(' стр.',' pages'):'')+'</small></span>'+(d.st==='q'||d.st==='w'?'<span class="pill b">'+L('читаю…','reading…')+'</span>':'')+'<span class="chev">›</span></button></div>';
  h += '<div class="btns two">'+(AI?'<button class="btn" data-ck="analyze">'+ic('spark')+(c.terms&&c.terms.length?L('Разобрать заново','Analyse again'):L('Разобрать договор','Analyse the contract'))+'</button><button class="btn sec" data-ck="ask">'+ic('qbub')+L('Вопрос по договору','Ask about the contract')+'</button>':'')+'<button class="btn sec" data-ck="pick">'+ic('up')+L('Заменить файл','Replace file')+'</button></div>';
  if(c.summary) h += '<h2>'+L('Коротко','In short')+'</h2><div class="note" style="color:var(--ink)">'+esc(c.summary).replace(/\n/g,'<br>')+'</div>';
  h += termsHtml(c);
- if(!c.terms || !c.terms.length) h += '<div class="empty">'+ic('sign')+(AI?L('Нажмите «Разобрать договор». Помощник прочитает его и выпишет условия.','Press «Analyse the contract». The assistant reads it and lists the terms.'):L('Разбор доступен, когда Fitova открыта в Claude.','Analysis works when Fitova is open in Claude.'))+'</div>';
+ if(!c.terms || !c.terms.length) h += '<div class="empty">'+ic('sign')+(AI?L('Нажмите «Разобрать договор». Помощник прочитает его и выпишет условия.','Press “Analyse the contract”. The assistant reads it and lists the terms.'):L('Разбор доступен, когда Fitova открыта в Claude.','Analysis works when Fitova is open in Claude.'))+'</div>';
  return h;
+}
+function howTo(items){ return '<div class="howw mt"><div class="how">'+items.map((x,i)=>'<div class="howi"><i>'+(i+1)+'</i><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('')+'</div></div>'; }
+// что о договоре уже известно из паспорта: пока договор не загружен
+function ctrKnown(p){
+ const a = p.pass, H = '#p-'+p.id, st = ctrSteps(p)[0], ns = L('не задано','not set');
+ const t = (n,v,href,sub) => '<a class="term" href="'+href+'"><small>'+n+'</small><b>'+v+'</b>'+(sub?'<span>'+sub+'</span>':'')+'</a>';
+ return '<h2>'+L('Уже известно из паспорта','Already in the charter')+'</h2><div class="kn"><div class="terms k6">'+
+  t(L('Форма договора','Contract form'),a.form?esc(el('form',a.form)):ns,H+'-pass')+
+  t(L('Сумма договоров','Contract sum'),num(a.contracts)?money(a.contracts,p):ns,H+'-pass')+
+  t(L('Начало','Commencement'),a.start?fd(a.start):ns,H+'-pass')+
+  t(L('Завершение','Completion'),a.end?fd(a.end):ns,H+'-pass')+
+  t(L('Гарантийный период','Defects period'),num(a.wm)?num(a.wm)+L(' мес.',' months'):ns,H+'-pass')+
+  (st?t(esc(tx(st.t)),days(num(st.d)),H+'-fidic',esc(tx(st.fr))):'')+
+  '</div></div><p class="foot">'+L('После загрузки помощник сверит эти данные с текстом договора.','After the upload the assistant checks these against the contract text.')+'</p>';
 }
 function termsHtml(c){
  if(!c.terms || !c.terms.length) return '';
@@ -2808,13 +2903,13 @@ document.addEventListener('click',e=>{
 
 /* ---------- 2.1: импорт графика ---------- */
 const MONS = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12,янв:1,фев:2,мар:3,апр:4,мая:5,май:5,июн:6,июл:7,авг:8,сен:9,окт:10,ноя:11,дек:12};
-function anyDate(v){
+function anyDate(v,ord){
  if(v==null||v==='') return '';
  if(v instanceof Date && !isNaN(v)) return iso(v);
- let s = String(v).trim().replace(/\*|A$/,'').trim();
+ let s = String(v).trim().replace(/\*|A$/,'').trim().replace(/^(mon|tue|wed|thu|fri|sat|sun|пн|вт|ср|чт|пт|сб|вс)[a-zа-я]*\.?,?\s+/i,'');
  let m;
  if((m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/))) return m[1]+'-'+pad(+m[2],2)+'-'+pad(+m[3],2);
- if((m = s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})/))){ const y = +m[3]<100?2000+(+m[3]):+m[3]; return y+'-'+pad(+m[2],2)+'-'+pad(+m[1],2); }
+ if((m = s.match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})/))){ const y = +m[3]<100?2000+(+m[3]):+m[3]; const us = (ord==='mdy' && +m[1]<=12) || +m[2]>12; const dd = us?+m[2]:+m[1], mm = us?+m[1]:+m[2]; if(mm<1||mm>12||dd<1||dd>31) return ''; return y+'-'+pad(mm,2)+'-'+pad(dd,2); }
  if((m = s.match(/^(\d{1,2})[-\s]([A-Za-zА-Яа-я]{3})[a-zа-я]*[-\s,]*(\d{2,4})/))){ const mo = MONS[m[2].toLowerCase()]; if(mo){ const y = +m[3]<100?2000+(+m[3]):+m[3]; return y+'-'+pad(mo,2)+'-'+pad(+m[1],2); } }
  if((m = s.match(/^[A-Za-z]{3}\s+([A-Za-z]{3})[a-z]*\s+(\d{1,2}),?\s+(\d{4})/)) || (m = s.match(/^([A-Za-z]{3})[a-z]*\s+(\d{1,2}),?\s+(\d{4})/))){ const mo = MONS[m[1].toLowerCase()]; if(mo) return m[3]+'-'+pad(mo,2)+'-'+pad(+m[2],2); }
  if(/^\d{5}(\.\d+)?$/.test(s)){ const d = new Date(Date.UTC(1899,11,30)+num(s)*864e5); return d.toISOString().slice(0,10); }
@@ -2862,9 +2957,12 @@ function parseRows(rows){
  const col = re => H.findIndex(h=>re.test(h));
  const cN = col(/activity name|task name|^name$|наимен|^задача|^работа|description|activity$|^task$/), cId = col(/activity id|^id$|^code|^код|task id|unique/), cS = col(/start|начал/), cF = col(/finish|^end|окончан|заверш/), cP = col(/%|complete|выполн/), cPr = col(/pred|предш/), cL = col(/level|outline|уровень/), cW = col(/^wbs|^сдр/), cD = col(/^dur|длит|original dur/);
  const items = [], stack = [], byId = {};
+ let nd = 0, nm = 0, wd = 0;
+ rows.slice(hi+1).forEach(r=>{ if(!r) return; [cS,cF].forEach(c=>{ if(c<0 || r[c]==null || r[c] instanceof Date) return; const s0 = String(r[c]).trim(); if(/^(mon|tue|wed|thu|fri|sat|sun)/i.test(s0)) wd++; const x = s0.replace(/^[A-Za-zА-Яа-я]{2,4}\.?,?\s+/,'').match(/^(\d{1,2})[\/.](\d{1,2})[\/.](\d{2,4})/); if(x){ if(+x[1]>12) nd++; if(+x[2]>12) nm++; } }); });
+ const ord = nm>nd ? 'mdy' : nd>nm ? 'dmy' : wd ? 'mdy' : 'dmy';
  rows.slice(hi+1).forEach((r,i)=>{
   if(!r) return; const name = String(r[cN>=0?cN:0]||'').trim(); if(!name) return;
-  const it = {key:'x'+i,name:(cId>=0&&r[cId]?String(r[cId]).trim()+' ':'')+name,start:anyDate(r[cS]),finish:anyDate(r[cF]),pct:cP>=0?Math.round(num(String(r[cP]).replace('%',''))):0};
+  const it = {key:'x'+i,name:(cId>=0&&r[cId]?String(r[cId]).trim()+' ':'')+name,start:anyDate(r[cS],ord),finish:anyDate(r[cF],ord),pct:cP>=0?Math.round(num(String(r[cP]).replace('%',''))):0};
   if(!it.start && !it.finish) { it.sum = true; }
   const lvl = cL>=0 ? num(r[cL]) : cW>=0 ? String(r[cW]||'').split('.').length : 0;
   if(lvl){ while(stack.length && stack[stack.length-1].lvl>=lvl) stack.pop(); it.par = stack.length?stack[stack.length-1].key:''; stack.push({lvl,key:it.key}); } else it.par = '';
@@ -2877,12 +2975,13 @@ function parseRows(rows){
  const kids = new Set(items.map(i=>i.par).filter(Boolean)); items.forEach(i=>{ if(kids.has(i.key)) i.sum = true; });
  return {items};
 }
+function csvRows(t,sep){ const rows = []; let row = [], cell = '', q = false; for(let i=0;i<t.length;i++){ const c = t[i]; if(q){ if(c==='"'){ if(t[i+1]==='"'){ cell += '"'; i++; } else q = false; } else cell += c; } else if(c==='"' && cell==='') q = true; else if(c===sep){ row.push(cell); cell = ''; } else if(c==='\n' || c==='\r'){ if(c==='\r' && t[i+1]==='\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; } else cell += c; } if(cell!=='' || row.length){ row.push(cell); rows.push(row); } return rows; }
 async function parsePlanFile(f){
  const ext = extOf(f.name);
  if(ext==='xer') return parseXER(await f.text());
  if(ext==='xml') return parseMSP(await f.text());
  if(ext==='mpp') throw new Error(L('Файл .mpp не читается в браузере. В MS Project сохраните как XML (Файл, Сохранить как, XML) и загрузите его.','.mpp files cannot be read in a browser. In MS Project save as XML (File, Save As, XML) and upload that.'));
- if(ext==='csv'||ext==='tsv'){ const t = await f.text(); const sep = ext==='tsv'||t.split('\n')[0].split('\t').length>3?'\t':(t.split('\n')[0].split(';').length>t.split('\n')[0].split(',').length?';':','); return parseRows(t.split(/\r?\n/).map(l=>l.split(sep).map(c=>c.replace(/^"|"$/g,'')))); }
+ if(ext==='csv'||ext==='tsv'){ const t = (await f.text()).replace(/^\ufeff/,''); const h0 = t.split(/\r?\n/)[0]; const sep = ext==='tsv'||h0.split('\t').length>3?'\t':(h0.split(';').length>h0.split(',').length?';':','); return parseRows(csvRows(t,sep)); }
  if(ext==='xlsx'||ext==='xls'){ const X = await xlsxLib(); const wb = X.read(await f.arrayBuffer(),{type:'array',cellDates:true}); let best = {items:[]}; wb.SheetNames.forEach(n=>{ const r = parseRows(X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true})); if(r.items.length>best.items.length) best = r; }); return best; }
  if(ext==='pdf' || ext==='docx'){
   if(!AI) throw new Error(L('График из PDF читает помощник. Откройте Fitova в Claude.','A PDF programme is read by the assistant. Open Fitova in Claude.'));
@@ -2936,7 +3035,7 @@ function applyImport(p,items,o){
   p.tasks.push(t);
  });
  SC = null; SCkey = '';
- if(o.base) setBaseline(p);
+ if(o.base) setBaseline(p,true);
  save();
  return list.length;
 }
@@ -2978,8 +3077,8 @@ async function addPlans(p,files){
 function vLay(p){
  nav(L('Планировка','Floor plans'),['p-'+p.id,L('Проект','Project')]);
  const pls = p.plans||[];
- let h = '<div class="hero"><div><h1>'+L('Планировка','Floor plans')+'</h1><p class="lead">'+L('План объекта с метками замечаний, RFI, проблем и рисков. Нажмите «Поставить метку», выберите вид и точку на плане.','The site plan with pins for snags, RFIs, issues and risks. Press «Add pin», choose the type and a point on the plan.')+'</p></div>'+(pls.length?'<button class="tbb" data-lk="add">'+ic('plus')+L('Ещё план','Add plan')+'</button>':'')+'</div>';
- if(!pls.length) return h+'<div class="drop" data-dz="plan" data-lk="add">'+ic('map')+'<b>'+L('Перетащите план сюда','Drop a plan here')+'</b>'+L('или ','or ')+'<a href="#" data-lk="add">'+L('выберите файл','choose a file')+'</a><br><small>'+L('PDF с чертежом или картинка PNG и JPG','A PDF drawing or a PNG or JPG image')+'</small></div>';
+ let h = '<div class="hero"><div><h1>'+L('Планировка','Floor plans')+'</h1><p class="lead">'+L('План объекта с метками замечаний, RFI, проблем и рисков. Нажмите «Поставить метку», выберите вид и точку на плане.','The site plan with pins for snags, RFIs, issues and risks. Press “Add pin”, choose the type and a point on the plan.')+'</p></div>'+(pls.length?'<button class="tbb" data-lk="add">'+ic('plus')+L('Ещё план','Add plan')+'</button>':'')+'</div>';
+ if(!pls.length) return h+'<div class="drop" data-dz="plan" data-lk="add">'+ic('map')+'<b>'+L('Перетащите план сюда','Drop a plan here')+'</b>'+L('или ','or ')+'<a href="#" data-lk="add">'+L('выберите файл','choose a file')+'</a><br><small>'+L('PDF с чертежом или картинка PNG и JPG','A PDF drawing or a PNG or JPG image')+'</small></div>'+howTo([[L('Загрузите план','Upload a plan'),L('Чертёж в PDF или фото плана. Можно несколько этажей.','A PDF drawing or a photo of the plan. Several floors are fine.')],[L('Поставьте метки','Add pins'),L('Нажмите на точку и выберите вид: замечание, RFI, проблема, риск или согласование. Карточка записи откроется сразу.','Tap a point and choose: snag, RFI, issue, risk or submittal. The record card opens right away.')],[L('Видно, что горит','See what is late'),L('Просроченные метки красные, закрытые серые. Нажмите на метку, чтобы открыть запись.','Overdue pins turn red, closed ones grey. Tap a pin to open its record.')]]);
  if(!pls.some(x=>x.id===planCur)) planCur = pls[0].id;
  const pl = pls.find(x=>x.id===planCur);
  if(pls.length>1) h += '<div class="chips">'+pls.map(x=>'<button class="chip" data-lk="sel" data-id="'+x.id+'" style="'+(x.id===planCur?'background:var(--blue);color:#fff':'')+'">'+esc(x.name)+'</button>').join('')+'</div>';
@@ -3131,7 +3230,7 @@ document.addEventListener('keydown',e=>{
  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); palSel = Math.max(0,Math.min(palItems.length-1,palSel+(e.key==='ArrowDown'?1:-1))); document.querySelectorAll('.pal .pi').forEach((b,i)=>{ b.classList.toggle('on',i===palSel); if(i===palSel) b.scrollIntoView({block:'nearest'}); }); }
  if(e.key==='Enter'){ e.preventDefault(); palGo(palSel); }
 });
-function pickPlanImport(p){ const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xer,.xml,.mpp,.csv,.tsv,.xlsx,.xls,.pdf'; inp.style.display = 'none'; document.body.appendChild(inp); inp.addEventListener('change',()=>{ const f = inp.files[0]; inp.remove(); if(f){ importPlanFile(p,f); addDocs(p,[f],{cat:'programme',reg:false}); } }); inp.click(); }
+function pickPlanImport(p){ const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.xer,.xml,.mpp,.csv,.tsv,.xlsx,.xls,.pdf'; inp.style.display = 'none'; document.querySelectorAll('body>input[type=file].pick').forEach(x=>x.remove()); inp.className = 'pick'; document.body.appendChild(inp); inp.addEventListener('cancel',()=>inp.remove()); inp.addEventListener('change',()=>{ const f = inp.files[0]; inp.remove(); if(f){ importPlanFile(p,f); addDocs(p,[f],{cat:'programme',reg:false}); } }); inp.click(); }
 document.addEventListener('click',e=>{ const t = e.target.closest('[data-tog]'); if(t) t.classList.toggle('on'); });
 
 /* ---------- 2.1: главная и панель проекта ---------- */
@@ -3175,7 +3274,7 @@ function journey(p){
  const sc = p.tasks.length ? sched(p) : null;
  const C0 = p.pass.end || sp[N-1][0];
  const appr = p.reg.changes.filter(r=>r.state==='approved').reduce((a,r)=>a+Math.max(0,num(r.days)),0);
- const pend = p.reg.changes.filter(r=>r.state==='pending'||r.state==='disputed').reduce((a,r)=>a+Math.max(0,num(r.days)),0) + p.reg.claims.filter(r=>r.status!==CLOSED).reduce((a,r)=>a+Math.max(0,num(r.days)),0);
+ const pend = p.reg.changes.filter(r=>r.state==='pending'||r.state==='disputed').reduce((a,r)=>a+Math.max(0,num(r.days)),0) + p.reg.claims.filter(r=>r.status!==CLOSED && r.side!=='employer').reduce((a,r)=>a+Math.max(0,num(r.days)),0);
  const C1 = appr ? addDays(C0,appr) : C0, F = sc && sc.end ? sc.end : '', late = F && F>C1 ? diff(C1,F) : 0;
  let a = sp.reduce((m,x)=>x[0]<m?x[0]:m,sp[0][0]), b = sp.reduce((m,x)=>x[1]>m?x[1]:m,sp[0][1]);
  const we = sp[N-1][1], span0 = Math.max(1,diff(a,C0));
@@ -3228,7 +3327,7 @@ function journey(p){
   '<span><i class="sw c4 plan"></i>'+L('План','Planned')+'</span><span><i class="sw late"></i>'+L('Задержка','Delay')+'</span>'+(pend>0?'<span><i class="sw c3 claim"></i>'+L('Запрошено продление','Time claimed')+'</span>':'')+'<span><i class="sw c4 dp"></i>'+L('Гарантийный период','Defects period')+'</span>';
  const left = p.pass.end ? diff(now,p.pass.end) : null;
  const top = left===null ? '' : left>=0 ? L('до сдачи ','to handover ')+days(left) : L('сдача прошла ','handover passed ')+days(-left)+L(' назад',' ago');
- return '<div class="journey jx"><div class="jtop"><b>'+L('Путь проекта','Project journey')+'</b><span>'+top+'</span></div><div class="jxw"><div class="jxg"><div class="jxhd"><span></span><span class="jxt">'+brk+'</span></div><div class="jxbody">'+grid+rows+nowM+'</div>'+axis+'</div></div><div class="jxlg">'+lg+'</div></div>';
+ return '<div class="journey jx"><div class="jtop"><b>'+L('Путь проекта','Project journey')+'</b><span>'+top+'</span></div><div class="jxw"><div class="jxg'+(now>=a&&now<=b?' hasnow" style="--now:'+pos(now).toFixed(3)+'%':'')+'"><div class="jxhd"><span></span><span class="jxt">'+brk+'</span></div><div class="jxbody">'+grid+rows+nowM+'</div>'+axis+'</div></div><div class="jxlg">'+lg+'</div></div>';
 }
 function jxFit(g){
  if(!g || !g.isConnected) return;
@@ -3240,13 +3339,15 @@ function jxFit(g){
   const h = a.dataset.h || '';
   a.innerHTML = pre.concat(h?[h]:[]).join(' · ');
   a.style.left = ''; a.style.maxWidth = '';
-  if(!a.innerHTML || !bars.length) return;
+  if(!a.innerHTML || !bars.length || getComputedStyle(a).position==='static') return;
   const s0 = Math.min.apply(null,bars.map(b=>b.offsetLeft)), e0 = Math.max.apply(null,bars.map(b=>b.offsetLeft+b.offsetWidth)), aw = a.scrollWidth;
   if(e0+8+aw <= tw) a.style.left = (e0+8)+'px';
   else if(s0-8-aw >= 0) a.style.left = (s0-8-aw)+'px';
   else if(tw-e0 >= s0){ a.style.left = (e0+8)+'px'; a.style.maxWidth = Math.max(0,tw-e0-8)+'px'; }
   else { a.style.left = '0px'; a.style.maxWidth = Math.max(0,s0-8)+'px'; }
  });
+ const ax = g.querySelector('.jxax'), nb = g.querySelector('.jxnow em');
+ if(ax){ const nr = nb ? nb.getBoundingClientRect() : null, A = ax.getBoundingClientRect(); let last = -1e9; ax.querySelectorAll('span').forEach(s=>{ s.style.visibility = ''; s.style.marginLeft = ''; let r = s.getBoundingClientRect(); if(!r.width) return; const dx = r.left<A.left ? A.left-r.left : r.right>A.right ? A.right-r.right : 0; if(dx){ s.style.marginLeft = dx+'px'; r = s.getBoundingClientRect(); } const hit = nr && nr.width && r.right+6>nr.left && r.left-6<nr.right; if(r.left<last+8 || hit) s.style.visibility = 'hidden'; else last = r.right; }); }
  const br = g.querySelector('.jxbr span'), bt = g.querySelector('.jxhd .jxt');
  if(br && bt){ br.style.marginLeft = '0px'; const r = br.getBoundingClientRect(), t = bt.getBoundingClientRect(); let dx = 0; if(r.left<t.left) dx = t.left-r.left; else if(r.right>t.right) dx = t.right-r.right; br.style.marginLeft = dx+'px'; }
 }
@@ -3267,7 +3368,7 @@ function vProj(p){
  let h = '<div class="hero"><div><h1>'+esc(p.name)+'</h1><p class="lead">'+esc(el('type',p.type))+', '+scale(p).t.toLowerCase()+L(' проект',' project')+(p.pass.goal?'. '+esc(cut(p.pass.goal,140)):'')+'</p></div><div class="tb">'+(AI?'<button class="tbb" data-ai="chip" data-c="today">'+ic('spark')+L('План на сегодня','Plan for today')+'</button>':'')+'<button class="tbb pri" data-ui="upload">'+ic('up')+L('Загрузить','Upload')+'</button></div></div>';
  h += journey(p);
  const kt = (href,icn,col,label,val,sub,cls) => '<a class="tile" href="'+href+'"><small style="color:'+col+'">'+ic(icn)+label+'</small><b class="'+(cls||'')+'">'+val+'</b><span>'+(sub||'')+'</span></a>';
- h += '<div class="kpis">';
+ h += '<div class="kpw"><div class="kpis">';
  h += kt(H+'-st'+(cs<STAGES.length?'-'+cs:''),'flag','#5856d6',L('Этап','Stage'),st?L('Остановлен','Stopped'):cs<STAGES.length?STAGES[cs].n:L('Завершён','Done'),cs<STAGES.length&&!st?(function(){ const pr = stageProgress(p,cs); return L('чек-лист ','checklist ')+pr.done+L(' из ',' of ')+pr.all; })():'');
  h += kt(H+'-cost','money','#1f9d45',L('Прогноз стоимости','Cost forecast'),m.budget?Math.round(m.forecast/m.budget*100)+'%':NA(),m.budget?L('от ','of ')+short(m.budget,p):L('нет бюджета','no budget'),m.over?'cr':'');
  if(sc) h += kt(H+'-plan','gantt','#ff3b30',L('Окончание','Finish'),fdn(sc.end),sc.bend?(sc.slip>0?'<span class="cr">'+L('отставание ','behind ')+days(sc.slip)+'</span>':L('по базовому плану','on baseline')):L('без базового плана','no baseline'),sc.bend&&sc.slip>0?'cr':'');
@@ -3275,7 +3376,8 @@ function vProj(p){
  h += kt(H+'-reg-risks','warn','#ff9500',L('Риски и проблемы','Risks and issues'),risks.length+' / '+iss,hi?'<span class="cr">'+L('высоких ','high ')+hi+'</span>':L('высоких нет','none high'));
  h += kt(H+'-rep','people','#af52de',L('Ждёт владельца','Waiting for owner'),String(asks.length),EN()?(asks.length===1?'decision':'decisions'):plural(asks.length,'решение','решения','решений'),asks.length?'co':'');
  if(e) h += kt(H+'-rep','bolt','#0a84ff','CPI · SPI','<span class="c'+idxCls(e.cpi)+'">'+(e.cpi==null?NA():f2(e.cpi))+'</span> · <span class="c'+idxCls(e.spi)+'">'+(e.spi==null?NA():f2(e.spi))+'</span>',L('стоимость и сроки','cost and schedule'));
- h += '</div>';
+ else h += kt(H+'-cost','money','#34aadc',L('Остаток резерва','Contingency left'),m.budget?short(m.resLeft,p):NA(),m.budget?L('из ','of ')+short(m.reserve,p):L('нет бюджета','no budget'),m.resLeft<0?'cr':'');
+ h += '</div></div>';
  const dl = deadlines(p), now = today(), wk = addDays(now,7);
  const g1 = dl.filter(x=>x.d<now), g2 = dl.filter(x=>x.d===now), g3 = dl.filter(x=>x.d>now&&x.d<=wk);
  const cnt = (n,c,t) => '<span class="pill '+(n?c:'')+'" title="'+t+'">'+n+'</span>';
@@ -3328,7 +3430,7 @@ function vHome(){
   h += '<div class="dash">'+'<div class="card"><h3><span class="hl">'+ic('cal')+L('Ближайшие сроки','Upcoming deadlines')+'</span></h3>'+dlList(soon(all),true,10)+'</div>'+pc+'</div>';
  }
  h += '<h2>'+L('Настройки','Settings')+'</h2><div class="group"><div class="fld"><span>'+L('Язык','Language')+'</span><div class="seg"><button data-a="setLang" data-v="ru" class="'+(EN()?'':'on')+'">Русский</button><button data-a="setLang" data-v="en" class="'+(EN()?'on':'')+'">English</button></div></div><div class="fld"><span>'+L('Где хранить проекты','Where to keep projects')+'</span><div class="seg"><button data-ai="cloud" data-v="1" class="'+(cloudOn()?'on':'')+'">'+L('Облако Claude, только у меня','Claude cloud, private to me')+'</button><button data-ai="cloud" data-v="0" class="'+(cloudOn()?'':'on')+'">'+L('Только это устройство','This device only')+'</button></div><div class="hint">'+L('В облаке проекты и документы открываются на любом компьютере и телефоне, где вы вошли в Claude.','In the cloud, projects and documents open on any computer or phone where you are signed in to Claude.')+'</div></div>'+(ASSETS?'<div class="fld"><span>'+L('Оригиналы документов','Document originals')+'</span><div class="seg"><button data-ui2="keep" data-v="1" class="'+(S.keepOrig!==false?'on':'')+'">'+L('Хранить в Fitova','Keep in Fitova')+'</button><button data-ui2="keep" data-v="0" class="'+(S.keepOrig===false?'on':'')+'">'+L('Только текст и краткое содержание','Text and summary only')+'</button></div>'+(AUSE?'<div class="hint">'+L('Занято ','Used ')+fmtSize(AUSE.bytes)+L(' из ',' of ')+fmtSize(AUSE.maxBytes)+'</div>':'')+'</div>':'')+'</div>';
- if(ps.length) h += '<div class="btns two"><button class="btn sec" data-a="exportAll">'+ic('down')+L('Все проекты в файл','All projects to file')+'</button><button class="btn sec" data-a="import">'+ic('up')+L('Загрузить из файла','Load from file')+'</button></div><div class="btns"><button class="btn sec" data-a="demo">'+L('Открыть пример проекта','Open example project')+'</button></div>';
+ if(ps.length) h += '<div class="btns two"><button class="btn sec" data-a="exportAll">'+ic('down')+L('Все проекты в файл','Save to file')+'</button><button class="btn sec" data-a="import">'+ic('up')+L('Загрузить из файла','Load from file')+'</button></div><div class="btns"><button class="btn sec" data-a="demo">'+L('Открыть пример проекта','Open example project')+'</button></div>';
  h += '<div class="group" style="margin-top:22px">'+row('#about','#8e8e93','i:help',L('Правила и стандарты','Rules and standards'),L('Шесть правил, принципы PMBOK, ритм управления','Six rules, PMBOK principles, management rhythm'))+'</div>';
  h += '<p class="foot">Fitova, '+L('версия ','version ')+VER+'<br>'+esc(syncText())+(S.lastExport?'<br>'+L('Последнее сохранение в файл: ','Last saved to file: ')+fd(S.lastExport):'')+'</p>';
  return h;
@@ -3408,8 +3510,20 @@ document.addEventListener('click',e=>{
 
 /* Реестры: цифры, поиск, выгрузка в Excel */
 let regQ = '', regQk = '';
+function riskKpis(p){
+ const all = p.reg.risks; if(!all.length) return '';
+ const now = today(), open = all.filter(r=>r.status!==CLOSED), thr = open.filter(r=>r.kind!=='opp'), opp = open.filter(r=>r.kind==='opp');
+ const hi = thr.filter(r=>riskScore(r)>=15).length, late = open.filter(r=>r.due && r.due<now).length;
+ const t = (lab,val,sub,cls) => '<div class="tile"><small>'+lab+'</small><b class="'+(cls||'')+'">'+val+'</b><span>'+sub+'</span></div>';
+ const cell = {}; thr.forEach(r=>{ const k = Math.min(5,Math.max(1,Math.round(num(r.p))))+'-'+Math.min(5,Math.max(1,Math.round(num(r.i)))); (cell[k]=cell[k]||[]).push(r.no); });
+ let g = '';
+ for(let pr=5;pr>=1;pr--){ g += '<i>'+pr+'</i>'; for(let im=1;im<=5;im++){ const s = pr*im, c = s>=15?'r':s>=8?'o':'g', xs = cell[pr+'-'+im]||[]; g += '<b class="'+c+(xs.length?' on':'')+'"'+(xs.length?' title="'+esc(xs.join(', '))+'"':'')+'>'+(xs.length||'')+'</b>'; } }
+ g += '<i></i>'+[1,2,3,4,5].map(x=>'<i>'+x+'</i>').join('');
+ return '<div class="rkw mt"><div class="rk"><div class="tiles">'+t(L('Открытые угрозы','Open threats'),thr.length,L('из ','of ')+all.length+L(' рисков',' risks'))+t(L('Высокие','High'),hi,L('оценка от 15','score 15 and above'),hi?'cr':'')+t(L('Просрочен ответ','Response overdue'),late,late?L('нужно действовать','needs action'):L('всё в срок','all on time'),late?'cr':'')+t(L('Возможности','Opportunities'),opp.length,L('открыты','open'))+'</div><div class="rkm"><h4>'+L('Карта открытых угроз','Heat map, open threats')+'</h4><div class="rkg">'+g+'</div><p>'+L('Строки: вероятность. Столбцы: влияние.','Rows: probability. Columns: impact.')+'</p></div></div></div>';
+}
 function regKpis(p,def){
- if(['risks','stake','comms','claims'].includes(def.k) || noDue(def.k)) return '';
+ if(def.k==='risks') return riskKpis(p);
+ if(['stake','comms','claims'].includes(def.k) || noDue(def.k)) return '';
  const all = p.reg[def.k]; if(!all.length) return '';
  const now = today(), wk = addDays(now,7), open = all.filter(r=>r.status!==CLOSED);
  const dueOf = r => recDue(p,def,r);
@@ -3422,13 +3536,14 @@ function regKpis(p,def){
 }
 function regBar(p,def){
  const late = !noDue(def.k) && !['risks','stake','comms'].includes(def.k);
- return '<div class="srow mt"><label class="sbox">'+ic('search')+'<input type="search" id="regq" value="'+esc(regQ)+'" placeholder="'+L('Поиск по номеру, тексту, людям','Search number, text, people')+'" aria-label="'+L('Поиск в реестре','Search the register')+'"></label><button class="tbb" data-rx="csv" data-k="'+def.k+'">'+ic('down')+'Excel</button></div>'
+ return '<div class="srow mt"><label class="sbox">'+ic('search')+'<input type="search" id="regq" value="'+esc(regQ)+'" placeholder="'+L('Поиск по номеру, тексту, людям','Search records')+'" aria-label="'+L('Поиск в реестре','Search the register')+'"></label><button class="tbb" data-rx="csv" data-k="'+def.k+'">'+ic('down')+'Excel</button></div>'
   +'<div class="group mt" style="padding:10px">'+seg('_filter',regFilter==='late'&&!late?'open':regFilter,[['open',L('Открытые','Open')]].concat(late?[['late',L('Просроченные','Overdue')]]:[],[['all',L('Все','All')]]))+'</div><div style="height:14px"></div>';
 }
 function regCsv(p,def){
  const cell = v => { const s = String(v==null?'':v); return /[",\n\r]/.test(s) ? '"'+s.replace(/"/g,'""')+'"' : s; };
  const val = (f,r) => { const v = r[f[0]], t = f[2]; if(t.startsWith('sel:')) return el(t.slice(4),v); if(t==='line'){ const l = p.cost.find(x=>x.id===v); return l ? l.name : ''; } return v==null ? '' : v; };
- const head = [L('Номер','No.'),L('Дата','Date')].concat(def.f.map(f=>tx(f[1])),[L('Владелец','Owner'),L('Срок','Due'),L('Статус','Status'),L('Закрыт','Closed'),L('Файлы','Files')]);
+ const fh = def.f.map(f=>tx(f[1])), stH = fh.includes(L('Статус','Status')) ? L('Запись','Record') : L('Статус','Status');
+ const head = [L('Номер','No.'),L('Дата','Date')].concat(fh,[L('Владелец','Owner'),L('Срок','Due'),stH,L('Закрыт','Closed'),L('Файлы','Files')]);
  const rows = p.reg[def.k].map(r=>[r.no,r.date].concat(def.f.map(f=>val(f,r)),[r.owner,recDue(p,def,r),r.status===CLOSED?L('закрыт','closed'):L('открыт','open'),r.closed||'',docLinked(p,'r:'+def.k+':'+r.id).map(d=>d.name).join(' | ')]));
  const csv = '﻿'+[head].concat(rows).map(x=>x.map(cell).join(',')).join('\r\n');
  saveFile(safeName(p.name)+' '+safeName(tx(def.t))+' '+today()+'.csv',csv,'text/csv');
@@ -3549,7 +3664,7 @@ function vFidic(p){
   h += '<div class="group">'+fidicSteps(p,r).map(s=>{
    let pre = '';
    if(s.ifno && !shownIf){ shownIf = true; pre = '<div class="step" style="padding-top:14px"><span class="tx"><small>'+L('Если согласия нет','If there is no agreement')+'</small></span></div>'; }
-   const di = s.done?{c:'g',t:L('сделано','done')}:dueInfo(s.date);
+   const di = s.done?{c:'g',t:L('сделано','done')}:dueRel(s.date);
    return pre+'<div class="step"><span class="dot '+(s.done?'g':di.c==='r'?'r':di.c==='o'?'o':s.firm?'b':'')+'"></span><span class="tx"><b>'+esc(tx(s.t))+'</b><small>'+esc(ctrWhen(s))+(s.cl?' · '+esc(F.cl)+' '+esc(s.cl):'')+(s.eng?' · '+L('ход за: ','with the ')+esc(ctrBy(p,s)):'')+'</small><small>'+L('Срок: ','Due: ')+'<b style="color:var(--ink)">'+fd(s.date)+'</b>'+(s.firm?'':L(' (ориентир)',' (estimate)'))+' <span class="pill '+di.c+'">'+esc(di.t)+'</span></small><div style="margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><small>'+L('Сделано:','Done on:')+'</small><input type="date" id="fd-'+r.id+'-'+s.k+'" data-fact="'+r.id+'" data-step="'+s.k+'" value="'+esc(s.done)+'"></div></span></div>';
   }).join('')+'</div>';
   h += '<div class="btns two"><button class="btn sec" data-a="editRec" data-k="claims" data-id="'+r.id+'">'+L('Изменить','Edit')+'</button><a class="btn sec" href="#p-'+p.id+'-tpl-notice" data-notice="'+r.id+'">'+L('Уведомление','Notice')+'</a></div>';
