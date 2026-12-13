@@ -127,3 +127,7 @@
  body.rail .pswb{padding:6px;justify-content:center}
  body.rail .sgp{border-top:1px solid var(--line);padding-top:4px}
 }
+.budbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r);padding:14px 18px;margin:0 0 14px}
+.budbar>div{flex:1;min-width:220px}.budbar small{display:block;color:var(--sub);font-size:13px}.budbar b{display:block;font-size:26px;margin:2px 0}.budbar span{font-size:14px;color:var(--sub)}
+.budbar .btn{width:auto;padding:0 22px}
+.wzk a{font-size:13.5px}

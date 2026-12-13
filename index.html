@@ -661,6 +661,10 @@ details.set[open]>summary:after{transform:rotate(90deg)}
  body.rail .pswb{padding:6px;justify-content:center}
  body.rail .sgp{border-top:1px solid var(--line);padding-top:4px}
 }
+.budbar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:var(--r);padding:14px 18px;margin:0 0 14px}
+.budbar>div{flex:1;min-width:220px}.budbar small{display:block;color:var(--sub);font-size:13px}.budbar b{display:block;font-size:26px;margin:2px 0}.budbar span{font-size:14px;color:var(--sub)}
+.budbar .btn{width:auto;padding:0 22px}
+.wzk a{font-size:13.5px}
 </style>
 </head>
 <body>
@@ -669,7 +673,7 @@ details.set[open]>summary:after{transform:rotate(90deg)}
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script>
 {
-const VER = '2.6.1';
+const VER = '2.6.2';
 const KEY = 'playbook.v1';
 
 /* ---------- Язык ---------- */
@@ -1068,7 +1072,7 @@ function seedCost(p){
 function vCost(p){
  nav(L('Бюджет','Budget'),['p-'+p.id,L('Проект','Project')]);
  const m = moneyCalc(p);
- let h = '<h1>'+L('Бюджет','Budget')+'</h1><p class="lead">'+L('По статьям: бюджет, обязательства по договорам и изменениям, счета и оплаты, прогноз. Всё считается само из реестров.','By line: budget, commitments from contracts and changes, invoices and payments, forecast. Calculated from the registers.')+'</p>';
+ let h = '<h1>'+L('Бюджет','Budget')+'</h1><p class="lead">'+L('По статьям: бюджет, обязательства по договорам и изменениям, счета и оплаты, прогноз. Всё считается само из реестров.','By line: budget, commitments from contracts and changes, invoices and payments, forecast. Calculated from the registers.')+'</p>'+budBar(p);
  const invs0 = p.reg.invoices||[], invd = invs0.length ? invs0.reduce((a,r)=>a+num(r.amount),0) : m.paid;
  const tl = (lb,v,sub,cls) => '<div class="tile"><small>'+lb+'</small><b class="'+(cls||'')+'">'+v+'</b><span>'+(sub||'')+'</span></div>';
  h += '<div class="kpw"><div class="kpis">'+tl(L('Бюджет','Budget'),short(m.budget,p),L('резерв ','contingency ')+short(m.reserve,p))+tl(L('Прогноз','Forecast'),short(m.forecast,p),m.budget?Math.round(m.forecast/m.budget*100)+L('% от бюджета','% of budget'):'',m.over?'cr':'')+tl(L('Обязательства','Commitments'),short(m.commit,p),L('договоры и изменения','contracts and changes'))+tl(L('Счета','Invoiced'),short(invd,p),invd>m.paid?L('к оплате ','to pay ')+short(invd-m.paid,p):L('всё оплачено','all paid'))+tl(L('Оплачено','Paid'),short(m.paid,p),m.commit?Math.round(m.paid/m.commit*100)+L('% обязательств','% of commitments'):'')+tl(L('Остаток резерва','Contingency left'),short(m.resLeft,p),L('из ','of ')+short(m.reserve,p),m.resLeft<0?'cr':'')+'</div></div>';
@@ -1265,7 +1269,7 @@ function profDur(pr){
  let d;
  if(w==='newb') d = {s01:4+2*k,s23:16+10*k,s4:8+2*k,s5:Math.min(200,30+25*k),s6:4+2*k};
  else if(w==='move') d = {s01:2+k,s23:0,s4:3+2*k,s5:2+3*k,s6:1+k};
- else d = {s01:2+2*k,s23:3+9*k,s4:4+3*k,s5:4+11*k,s6:1+2*k};
+ else { const q = Math.pow(A/1000,.4); d = {s01:2+q,s23:4+4*q,s4:4+1.5*q,s5:6+6*q,s6:1+q}; }
  const ff = {basic:.9,med:1,high:1.15,lux:1.35}[pr.fin]||1;
  if(w!=='move'){ d.s23 *= ff; d.s5 *= ff; }
  if(w==='fitout' && pr.cond==='shell'){ d.s5 *= 1.25; d.s23 *= 1.1; }
@@ -1511,7 +1515,7 @@ function profBasis(p){
  const wk = d => Math.round(d/7)+L(' нед.',' wk');
  A(L('Вид проекта','Project type'), esc(profLabel(p)), L('Из ваших ответов: вид работ ','From your answers: work ')+qt(pf('work',pr.work))+L(' и назначение ',' and use ')+qt(pf('use',pr.use))+'.');
  const ord = profOrder(pr).map(s=>{ const st = STAGES.find(x=>x.id===s); return tx(st.t)+' '+(ST[s]==='pre'?L('(уже сделано)','(already done)'):ST[s]==='na'?L('(не нужен)','(not needed)'):wk(D[s])); });
- A(L('Этапы и порядок','Stages and order'), ord.join(' → '), (pr.route==='dnb'?L('Схема «проектирование и стройка»: подрядчик выбирается до проекта. ','Design and build: the contractor is chosen before the design. '):'')+(Object.keys(ST).length?L('Пройденные этапы отмечены по ответу «что уже сделано». ','Stages already done come from your answer on what exists. '):'')+L('Длительности по площади ','Durations from the area ')+(m2of(pr)?fmtN(Math.round(m2of(pr)))+' m²':L('(не указана, взята типовая)','(not given, a typical one is used)'))+(pr.work==='move'?L('. Оценка по опыту: переезд 2–4 месяца.','. Rule of thumb: a move takes 2 to 4 months.'):pr.work==='newb'?L(', классу отделки и назначению. Оценка по опыту для ОАЭ: стройка виллы около года, здания от 1,5 до 3 лет.',', finish level and use. UAE rule of thumb: a villa takes about a year to build, a building 1.5 to 3 years.'):L(', классу отделки и назначению. Ориентир: CBRE, офис 1 985 м² это 16 недель проект и 28 недель закупки и стройка. K2 Space: стройка 8–12 недель для небольшого офиса.',', finish level and use. Benchmark: CBRE, a 1,985 m² office takes 16 weeks of design and 28 weeks of procurement and construction. K2 Space: 8 to 12 weeks of construction for a small office.')));
+ A(L('Этапы и порядок','Stages and order'), ord.join(' → '), (pr.route==='dnb'?L('Схема «проектирование и стройка»: подрядчик выбирается до проекта. ','Design and build: the contractor is chosen before the design. '):'')+(Object.keys(ST).length?L('Пройденные этапы отмечены по ответу «что уже сделано». ','Stages already done come from your answer on what exists. '):'')+L('Длительности по площади ','Durations from the area ')+(m2of(pr)?fmtN(Math.round(m2of(pr)))+' m²':L('(не указана, взята типовая)','(not given, a typical one is used)'))+(pr.work==='move'?L('. Оценка по опыту: переезд 2–4 месяца.','. Rule of thumb: a move takes 2 to 4 months.'):pr.work==='newb'?L(', классу отделки и назначению. Оценка по опыту для ОАЭ: стройка виллы около года, здания от 1,5 до 3 лет.',', finish level and use. UAE rule of thumb: a villa takes about a year to build, a building 1.5 to 3 years.'):L(', классу отделки и назначению. Ориентиры по Дубаю: офис 100–280 м² это 10–16 недель от утверждения проекта до сдачи, от 465 м² с мебелью на заказ 20–28 недель (Officemaster). Офис 4 000 м² у нас выходит около 9 месяцев с проектом и тендером.',', finish level and use. Dubai benchmarks: a 100–280 m² office takes 10–16 weeks from design sign-off to handover, 465 m² and up with bespoke joinery 20–28 weeks (Officemaster). A 4,000 m² office comes out at about 9 months here including design and tender.')));
  const tot = profOrder(pr).filter(s=>!ST[s]).reduce((a,s)=>a+(D[s]||0),0);
  A(L('Сдача','Handover'), fd(p.pass.end), pr.target ? (L('Ваша дата. ','Your date. ')+(pr.why!=='none'?L('Причина: ','Reason: ')+pf('why',pr.why).toLowerCase()+'. ':'')+L('Обычный срок для такого проекта около ','A typical duration for this project is about ')+wk(tot)+'.') : L('Своей даты нет, поэтому сдача посчитана: старт плюс обычный срок ','No fixed date, so handover is calculated: start plus a typical ')+wk(tot)+'.');
  if(pr.bmode==='known' && num(pr.budget)>0) A(L('Бюджет','Budget'), money(pr.budget,p), L('Ваша цифра. ','Your figure. ')+(rt&&rt.fx?L('Для сравнения, рынок: ','For comparison, the market: ')+short(rt.lo*rt.fx,p)+' – '+short(rt.hi*rt.fx,p)+'. ':''));
@@ -1612,8 +1616,8 @@ function vWizard(){
  let side = '';
  if(st<6){ const {t,x} = wzTmp(); SC = null; const rt = x.rate; const ST = profStages(t.prof), D = profDur(t.prof);
   side = '<div class="card wzpv"><h3><span class="hl">'+ic('spark')+L('Получается','So far')+'</span></h3>'+
-   '<div class="wzk"><small>'+L('Сдача','Handover')+'</small><b>'+fd(t.pass.end)+'</b><span>'+(x.tight?'<span class="cr">'+L('короче обычного на ','shorter than typical by ')+Math.round(x.tight/7)+L(' нед.',' wk')+'</span>':L('обычно ','typically ')+Math.round(x.typ/7)+L(' нед. от старта',' wk from start'))+'</span></div>'+
-   '<div class="wzk"><small>'+L('Бюджет','Budget')+'</small><b>'+(num(t.pass.budget)?short(t.pass.budget,t):L('нужна площадь','needs the area'))+'</b><span>'+L('резерв ','contingency ')+t.pass.resP+'%'+(x.lowBudget?' · <span class="cr">'+L('ниже рынка','below market')+'</span>':'')+'</span></div>'+
+   '<div class="wzk"><small>'+L('Сдача','Handover')+' <button type="button" class="lnk" data-wza="step" data-v="3">'+L('изменить','change')+'</button></small><b>'+fd(t.pass.end)+'</b><span>'+(x.tight?'<span class="cr">'+L('короче обычного на ','shorter than typical by ')+Math.round(x.tight/7)+L(' нед.',' wk')+'</span>':L('обычно ','typically ')+Math.round(x.typ/7)+L(' нед. от старта',' wk from start'))+'</span></div>'+
+   '<div class="wzk"><small>'+L('Бюджет','Budget')+' <button type="button" class="lnk" data-wza="step" data-v="4">'+L('изменить','change')+'</button></small><b>'+(num(t.pass.budget)?short(t.pass.budget,t):L('нужна площадь','needs the area'))+'</b><span>'+L('резерв ','contingency ')+t.pass.resP+'%'+(x.lowBudget?' · <span class="cr">'+L('ниже рынка','below market')+'</span>':'')+'</span></div>'+
    '<div class="mini">'+profOrder(t.prof).map(s=>{ const S_ = STAGES.find(z=>z.id===s); return '<div class="wzst"><span>'+esc(tx(S_.t))+'</span><small>'+(ST[s]==='pre'?L('сделано','done'):ST[s]==='na'?L('не нужен','not needed'):Math.round(D[s]/7)+L(' нед.',' wk'))+'</small></div>'; }).join('')+'</div>'+
    '<p class="foot" style="text-align:left;margin:8px 0 0">'+t.reg.permits.length+L(' разрешений, ',' permits, ')+t.reg.risks.length+L(' рисков, ',' risks, ')+t.tasks.filter(z=>!z.ms&&z.par).length+L(' задач',' tasks')+'</p></div>';
  }
@@ -1854,6 +1858,30 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('click',e=>{ if(!navOpen) return; if(e.target.closest('#side a, #side [data-a], #side [data-ui]') || (!e.target.closest('#side') && !e.target.closest('[data-nav]'))){ navOpen = false; document.body.classList.remove('navopen'); } });
 window.addEventListener('hashchange',()=>{ swOpen = false; navOpen = false; });
+
+/* 2.6.2: сменить бюджет в одном месте. Сумма, резерв, статьи пересчитываются пропорционально */
+function budBar(p){
+ const pr = p.prof, rt = pr ? profRate(pr) : null;
+ const src = pr ? (pr.bmode==='known' && num(pr.budget)>0 ? L('Бюджет введён вами при настройке.','Budget entered by you during setup.') : rt && rt.fx ? L('Бюджет оценён по рынку при настройке.','Budget estimated from the market during setup.') : '') : '';
+ return '<div class="budbar"><div><small>'+L('Бюджет проекта с резервом','Project budget with contingency')+'</small><b>'+(num(p.pass.budget)?money(p.pass.budget,p):L('не задан','not set'))+'</b><span>'+L('резерв ','contingency ')+num(p.pass.resP)+'% · '+esc(src)+(pr?' <a href="#p-'+p.id+'-setup">'+L('Откуда','Where from')+'</a>':'')+'</span></div><button class="btn" data-bud="1">'+L('Изменить бюджет','Change budget')+'</button></div>';
+}
+function openBudget(p){
+ const lines = p.cost.length, comm = p.cost.some(l=>num(l.committed)>0) || (p.reg.invoices||[]).length>0;
+ let b = '<div class="group"><label class="fld"><span>'+L('Бюджет с резервом, ','Budget including contingency, ')+esc(p.pass.cur||'AED')+'</span><input type="text" inputmode="decimal" id="bd-v" value="'+esc(fmtN(p.pass.budget||''))+'"></label><label class="fld"><span>'+L('Резерв на непредвиденное, %','Contingency, %')+'</span><input type="text" inputmode="decimal" id="bd-r" value="'+esc(String(num(p.pass.resP)))+'"><div class="hint">'+L('Обычно 5–15%. Чем меньше готово, тем больше.','Usually 5 to 15%. The less is done, the more you need.')+'</div></label></div>';
+ b += '<div class="group mt"><label class="fld"><span>'+L('Валюта','Currency')+'</span><select id="bd-c">'+['AED','USD','EUR','GBP','SAR','₽'].map(c=>'<option'+(c===(p.pass.cur||'AED')?' selected':'')+'>'+c+'</option>').join('')+'</select></label></div>';
+ b += '<div class="group mt"><button type="button" class="chk'+(lines?' on':'')+'" data-tog id="bd-s"><span class="box">'+CHECK+'</span><span class="tx"><b>'+(lines?L('Пересчитать статьи пропорционально','Rescale budget lines proportionally'):L('Разбить на статьи','Split into budget lines'))+'</b><small>'+(comm?L('Подписанные договоры и счета не меняются, только бюджет статей.','Signed contracts and invoices stay, only line budgets change.'):L('Доли статей сохранятся.','Line shares are kept.'))+'</small></span></button></div>';
+ sheet(L('Бюджет проекта','Project budget'),b,()=>{
+  const snap = JSON.stringify(p), v = num($('#bd-v').value), rp = Math.max(0,Math.min(50,num($('#bd-r').value))), sc = $('#bd-s').classList.contains('on');
+  const oldBase = num(p.pass.budget)*(1-num(p.pass.resP)/100);
+  p.pass.budget = v; p.pass.resP = rp; p.pass.cur = $('#bd-c').value;
+  const nb = v*(1-rp/100);
+  if(sc){ if(p.cost.length){ const tot = p.cost.reduce((a,l)=>a+num(l.budget),0)||oldBase; if(tot>0) p.cost.forEach(l=>{ l.budget = Math.round(num(l.budget)/tot*nb); }); } else if(v>0) seedCost(p); }
+  if(p.prof){ p.prof.bmode = 'known'; p.prof.budget = v; p.prof.cur = p.pass.cur; }
+  save(); closeSheet(); rerender(); toastUndo(L('Бюджет изменён','Budget changed'),p.id,snap);
+ },L('Сохранить','Save'));
+ setTimeout(()=>{ const i = $('#bd-v'); if(i){ i.focus(); i.select(); } },80);
+}
+document.addEventListener('click',e=>{ const t = e.target.closest('[data-bud]'); if(!t) return; const p = P(); if(p) openBudget(p); });
 
 
 /* ---------- Вычисления ---------- */

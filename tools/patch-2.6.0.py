@@ -99,5 +99,10 @@ rep(""" $('#nav').innerHTML = (back ? '<button class="back\"""",""" $('#nav').in
 rep(""" if(!canStore) h += '<div class="note warn">'+L('Браузер не даёт сохранять данные на этом устройстве.""",""" h += draftCard();
  if(!canStore) h += '<div class="note warn">'+L('Браузер не даёт сохранять данные на этом устройстве.""")
 
+# 2.6.2: сроки по Дубаю, смена бюджета
+rep("const VER = '2.6.1';","const VER = '2.6.2';")
+src=src.replace(rd('nav.js')+"\n",rd('nav.js')+"\n"+rd('budget.js')+"\n",1)
+rep("Calculated from the registers.')+'</p>';","Calculated from the registers.')+'</p>'+budBar(p);")
+
 open(sys.argv[2],'w',encoding='utf-8').write(src)
 print('ok',len(src))
