@@ -324,10 +324,13 @@ function profBasis(p){
 let WZ = null;
 const WZSTEPS = () => [L('Что за проект','What'),L('Где и какой','Where and size'),L('Что уже есть','What exists'),L('Сроки','Dates'),L('Деньги','Money'),L('Договор и команда','Contract and team'),L('Проверка','Review')];
 function wzStart(p){
- if(p){ const pr = JSON.parse(JSON.stringify(p.prof || profFromProject(p))); WZ = {pr,step:p.prof?6:0,pid:p.id}; }
- else WZ = {pr:profDefault(),step:0,pid:null};
+ if(p){ if(S.draftE && S.draftE.pid===p.id) WZ = S.draftE; else { const pr = JSON.parse(JSON.stringify(p.prof || profFromProject(p))); WZ = {pr,step:p.prof?6:0,pid:p.id}; } }
+ else WZ = S.draft && S.draft.pr ? S.draft : {pr:profDefault(),step:0,pid:null};
  go('new');
 }
+/* Черновик мастера хранится на устройстве при каждом изменении: можно уйти и вернуться */
+function wzSave(){ if(!WZ) return; WZ.at = Date.now(); if(WZ.pid) S.draftE = WZ; else S.draft = WZ; saveLocal(); }
+function wzDrop(){ if(WZ && WZ.pid) delete S.draftE; else delete S.draft; WZ = null; saveLocal(); }
 function profFromProject(p){
  const pr = profDefault(); pr.name = p.name;
  pr.work = p.type==='newbuild'?'newb':p.type==='relocation'?'move':p.type==='other'?'other':'fitout';
@@ -346,10 +349,10 @@ const wzOpt = (k,v,title,sub,on) => '<button type="button" class="wzo'+(on?' on'
 const wzOpts = (k,keys,cur,desc) => '<div class="wzg">'+keys.map(v=>wzOpt(k,v,pf(k,v),desc?pf(k,v,2):'',cur===v)).join('')+'</div>';
 const wzIn = (k,label,val,o) => { o = o||{}; return '<label class="fld"><span>'+label+'</span>'+(o.ta?'<textarea data-wzi="'+k+'" rows="'+(o.rows||3)+'" placeholder="'+esc(o.ph||'')+'">'+esc(val||'')+'</textarea>':'<input type="'+(o.type||'text')+'" data-wzi="'+k+'"'+(o.num?' inputmode="decimal" data-n="1"':'')+' value="'+esc(o.num?fmtN(val):(val||''))+'" placeholder="'+esc(o.ph||'')+'">')+(o.hint?'<div class="hint">'+o.hint+'</div>':'')+'</label>'; };
 function vWizard(){
- if(!WZ) WZ = {pr:profDefault(),step:0,pid:null};
+ if(!WZ) WZ = S.draft && S.draft.pr ? S.draft : {pr:profDefault(),step:0,pid:null};
  const pr = profNorm(WZ.pr), st = WZ.step, steps = WZSTEPS(), ep = WZ.pid ? S.projects.find(x=>x.id===WZ.pid) : null;
  nav(ep?L('Настройка проекта','Project setup'):L('Новый проект','New project'), ep?['p-'+ep.id,L('Проект','Project')]:['',L('Проекты','Projects')]);
- let h = '<div class="hero"><div><h1>'+(ep?L('Настройка проекта','Project setup'):L('Новый проект','New project'))+'</h1><p class="lead">'+L('Введите всё, что уже известно. Чего не знаете, пропускайте. Этапы, сроки, план, бюджет, реестры, разрешения и риски Fitova построит из ответов и покажет, откуда каждая цифра.','Enter everything you already know. Skip what you do not know. Fitova builds the stages, dates, plan, budget, registers, permits and risks from your answers and shows where every figure comes from.')+'</p></div></div>';
+ let h = '<div class="hero"><div><h1>'+(ep?L('Настройка проекта','Project setup'):L('Новый проект','New project'))+'</h1><p class="lead">'+L('Введите всё, что уже известно. Чего не знаете, пропускайте. Этапы, сроки, план, бюджет, реестры, разрешения и риски Fitova построит из ответов и покажет, откуда каждая цифра.','Enter everything you already know. Skip what you do not know. Fitova builds the stages, dates, plan, budget, registers, permits and risks from your answers and shows where every figure comes from.')+'</p><p class="wzsave">'+ic('check')+L('Ответы сохраняются сами. Можно уйти и вернуться, ничего не пропадёт.','Answers save automatically. You can leave and come back, nothing is lost.')+(WZ.pr.name||WZ.step||Object.keys(WZ.pr.have||{}).length?' <button type="button" class="lnk" data-wza="reset">'+L('Начать заново','Start over')+'</button>':'')+'</p></div></div>';
  h += '<div class="wzsteps">'+steps.map((s,i)=>'<button type="button" class="'+(i===st?'on':i<st?'ok':'')+'" data-wza="step" data-v="'+i+'"><i>'+(i<st?ic('check'):i+1)+'</i><span>'+esc(s)+'</span></button>').join('')+'</div>';
  let b = '';
  if(st===0){
@@ -424,12 +427,15 @@ function wzSet(k,v){
  if(k==='work' && v==='newb') pr.occ = false;
 }
 document.addEventListener('click',e=>{
- const t = e.target.closest('[data-wz],[data-wza]'); if(!t || !WZ) return;
- if(t.dataset.wz){ wzSet(t.dataset.wz,t.dataset.v); rerender(); return; }
+ const t = e.target.closest('[data-wz],[data-wza]'); if(!t) return;
+ if(t.dataset.wza==='discard'){ delete S.draft; if(WZ && !WZ.pid) WZ = null; saveLocal(); rerender(); toast(L('Черновик удалён','Draft deleted')); return; }
+ if(!WZ) return;
+ if(t.dataset.wza==='reset'){ sheet(L('Начать заново','Start over'),'<p class="lead" style="margin-top:6px">'+L('Все ответы в этом черновике будут стёрты.','All answers in this draft will be cleared.')+'</p>',()=>{ const pid = WZ.pid; wzDrop(); closeSheet(); if(pid){ const p = S.projects.find(x=>x.id===pid); if(p) wzStart(p); else go(''); } else { WZ = {pr:profDefault(),step:0,pid:null}; render(); } },L('Стереть','Clear')); return; }
+ if(t.dataset.wz){ wzSet(t.dataset.wz,t.dataset.v); wzSave(); rerender(); return; }
  const a = t.dataset.wza;
- if(a==='next'){ WZ.step = Math.min(6,WZ.step+1); render(); window.scrollTo(0,0); }
- if(a==='back'){ WZ.step = Math.max(0,WZ.step-1); render(); window.scrollTo(0,0); }
- if(a==='step'){ WZ.step = +t.dataset.v; render(); window.scrollTo(0,0); }
+ if(a==='next'){ WZ.step = Math.min(6,WZ.step+1); wzSave(); render(); window.scrollTo(0,0); }
+ if(a==='back'){ WZ.step = Math.max(0,WZ.step-1); wzSave(); render(); window.scrollTo(0,0); }
+ if(a==='step'){ WZ.step = +t.dataset.v; wzSave(); render(); window.scrollTo(0,0); }
  if(a==='ai') wzAI(t);
  if(a==='done') wzDone();
 });
@@ -438,11 +444,11 @@ document.addEventListener('input',e=>{
  const k = t.dataset.wzi, v = t.value;
  if(k.startsWith('team.')) WZ.pr.team[k.slice(5)] = v; else WZ.pr[k] = t.dataset.n ? (v.trim()===''?'':num(v)) : v;
  if(k==='target' && !v) WZ.pr.why = 'none';
- clearTimeout(wzT); wzT = setTimeout(wzSide,250);
+ wzSave(); clearTimeout(wzT); wzT = setTimeout(wzSide,250);
 });
 document.addEventListener('change',e=>{
  const t = e.target; if(!WZ) return;
- if(t.dataset.wzs){ WZ.pr[t.dataset.wzs] = t.value; rerender(); }
+ if(t.dataset.wzs){ WZ.pr[t.dataset.wzs] = t.value; wzSave(); rerender(); }
  else if(t.dataset.wzi && (t.type==='date')) rerender();
  else if(t.dataset.wzi && t.dataset.n){ t.value = fmtN(WZ.pr[t.dataset.wzi]); }
 });
@@ -462,7 +468,7 @@ async function wzAI(btn){
    if(typeof j.occ==='boolean') pr.occ = j.occ;
    if(j.have && typeof j.have==='object') Object.keys(PF.have).forEach(k=>{ if(j.have[k]===true) pr.have[k] = true; });
    if(j.team && typeof j.team==='object') ['owner','pm','designer','contractor'].forEach(k=>{ if(j.team[k]) pr.team[k] = String(j.team[k]).slice(0,120); });
-   toast(L('Ответы заполнены. Проверьте каждый шаг','Answers filled in. Check each step'));
+   wzSave(); toast(L('Ответы заполнены. Проверьте каждый шаг','Answers filled in. Check each step'));
   }
  } catch(e) { toast(L('Не получилось прочитать описание','Could not read the description')); }
  rerender();
@@ -476,12 +482,12 @@ function wzDone(){
   p.prof = pr;
   profBuild(p,{plan:def('plan'),cost:def('cost'),seeds:def('seeds')});
   if(!def('plan')){ SC = null; }
-  SC = null; save(); WZ = null; go('p-'+p.id+'-setup'); toastUndo(L('Проект обновлён','Project updated'),p.id,snap);
+  SC = null; delete S.draftE; save(); WZ = null; go('p-'+p.id+'-setup'); toastUndo(L('Проект обновлён','Project updated'),p.id,snap);
   return;
  }
  const p = blankProject({name:pr.name||L('Новый проект','New project')});
  p.prof = pr; profBuild(p);
- S.projects.push(p); save(); WZ = null; go('p-'+p.id);
+ S.projects.push(p); delete S.draft; save(); WZ = null; go('p-'+p.id);
  toast(L('Проект создан. Откуда каждая цифра, видно в разделе «Настройка»','Project created. Where every figure comes from is in Setup'));
 }
 /* Раздел «Настройка»: ответы и откуда что взялось */
@@ -501,3 +507,8 @@ function vSetup(p){
  return h;
 }
 document.addEventListener('click',e=>{ const t = e.target.closest('[data-wza0]'); if(!t) return; const p = P(); if(p) wzStart(p); });
+
+function draftCard(){
+ const d = S.draft; if(!d || !d.pr) return '';
+ return '<div class="card dcard"><span class="logo">'+ic('plus')+'</span><div class="tx"><b>'+esc(d.pr.name||L('Новый проект без названия','Untitled new project'))+'</b><small>'+L('Черновик, шаг ','Draft, step ')+(d.step+1)+L(' из 7',' of 7')+(d.at?' · '+L('сохранён ','saved ')+fd(iso(new Date(d.at))):'')+'</small></div><div class="dbt"><button class="btn" data-a="new">'+L('Продолжить','Continue')+'</button><button class="btn ghost" data-wza="discard">'+L('Удалить','Delete')+'</button></div></div>';
+}

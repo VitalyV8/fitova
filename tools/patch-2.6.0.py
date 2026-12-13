@@ -90,5 +90,14 @@ src=src[:i]+r"""function vRegs(p){
 
 """+src[j:]
 
+# 2.6.1: черновик мастера, новое меню
+rep("const VER = '2.6.0';","const VER = '2.6.1';")
+i=src.index("function side(){"); j=src.index("document.addEventListener('click',e=>{\n const t = e.target.closest('[data-ui]');")
+src=src[:i]+src[j:]
+src=src.replace(rd('gantt.js')+"\n",rd('gantt.js')+"\n"+rd('nav.js')+"\n",1)
+rep(""" $('#nav').innerHTML = (back ? '<button class="back\"""",""" $('#nav').innerHTML = '<button class="hmb" data-nav="open" aria-label="'+L('Меню','Menu')+'">'+ic('sidebar')+'</button>'+(back ? '<button class="back\"""")
+rep(""" if(!canStore) h += '<div class="note warn">'+L('Браузер не даёт сохранять данные на этом устройстве.""",""" h += draftCard();
+ if(!canStore) h += '<div class="note warn">'+L('Браузер не даёт сохранять данные на этом устройстве.""")
+
 open(sys.argv[2],'w',encoding='utf-8').write(src)
 print('ok',len(src))

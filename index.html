@@ -592,6 +592,75 @@ details.set[open]>summary:after{transform:rotate(90deg)}
 .sw.gcr{background:none;box-shadow:inset 0 0 0 2px var(--redb)}.sw.gbs{height:4px;background:var(--sep)}
 .gm.lg{position:relative;display:inline-block;top:0;width:11px;height:11px;margin-right:6px;vertical-align:-1px}
 @media (max-width:700px){.gnb small{display:none}.g2 .gr{min-height:42px}.gbar2{top:11px}.gbar2.sum{top:9px}.g2 .gm{top:12px}.gl{top:13px}.g2 .gb{top:34px}}
+/* 2.6.1 меню */
+.wzsave{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;color:var(--green);margin:6px 0 0}
+.wzsave .i{width:15px;height:15px}
+.lnk{border:0;background:none;color:var(--blue);font:inherit;cursor:pointer;padding:4px 6px;border-radius:6px}
+.lnk:hover{background:var(--fill2)}
+.dcard{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 16px;border:1.5px dashed color-mix(in srgb,var(--blue) 45%,transparent)}
+.dcard .tx{flex:1;min-width:180px}.dcard .tx b{display:block;font-size:17px}.dcard .tx small{color:var(--sub);font-size:14px}
+.dcard .dbt{display:flex;gap:8px}.dcard .dbt .btn{min-height:40px;padding:0 18px;width:auto}
+#side{gap:0}
+.sbt{display:flex;align-items:center;gap:4px;margin:0 0 6px}
+.sbt .brand{flex:1;min-width:0;padding:6px 6px}
+.sbx{flex:none;width:34px;height:34px;border:0;background:none;border-radius:8px;color:var(--sub);display:grid;place-items:center;cursor:pointer}
+.sbx:hover{background:var(--fill)}.sbx .i{width:19px;height:19px}
+.sbx.mclose{display:none}
+.snew{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;margin:0 0 6px;padding:0 10px;border:0;border-radius:10px;background:var(--blueb);color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.snew:hover{filter:brightness(1.07)}
+.snew .ni{background:rgba(255,255,255,.22);color:#fff;border-radius:50%}
+.snew .st{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ni{width:24px;height:24px;flex:none;display:grid;place-items:center;color:var(--sub)}
+.ni .i{width:18px;height:18px;stroke-width:1.9}
+.sl{min-height:36px;font-size:15px;position:relative;color:var(--ink)}
+.sl kbd{margin-left:auto;font:12px -apple-system,system-ui,sans-serif;color:var(--ter)}
+.sl.on{background:color-mix(in srgb,var(--blueb) 12%,transparent);font-weight:600;color:var(--blue)}
+.sl.on .ni{color:var(--blue)}
+.sl .bd{background:var(--redb)}.sl .bd.b{background:var(--blueb)}.sl .bd.o{background:var(--orangeb)}
+.sgp{display:grid;gap:1px;margin:2px 0 4px}
+.sgh{display:flex;align-items:center;gap:6px;width:100%;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--ter);padding:10px 10px 4px;cursor:pointer;text-align:left;border-radius:6px}
+.sgh:hover{color:var(--sub)}
+.sgh .st{flex:1}
+.sgh .chv{display:inline-block;transition:transform .15s;font-size:15px}.sgh .chv.open{transform:rotate(90deg)}
+.dotb{width:7px;height:7px;border-radius:50%;background:var(--redb)}
+.psw{margin:10px 0 4px;position:relative}
+.pswb{display:flex;align-items:center;gap:10px;width:100%;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 10px;font:inherit;color:var(--ink);cursor:pointer;text-align:left;box-shadow:var(--shadow)}
+.pswb:hover,.pswb.on{border-color:color-mix(in srgb,var(--blueb) 40%,transparent)}
+.pswb .si{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:14px;flex:none}
+.pswb .st{flex:1;min-width:0}.pswb .st b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pswb .st small{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pswb .chv{color:var(--ter)}.pswb .chv .i{width:16px;height:16px}
+.swl{margin-top:4px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 8px 24px rgba(0,0,0,.12);display:grid;gap:1px;max-height:320px;overflow:auto}
+.hmb{display:none;width:44px;height:44px;border:0;background:none;color:var(--ink);border-radius:10px;place-items:center;flex:none;cursor:pointer}
+.hmb .i{width:22px;height:22px}
+#tabbar{display:none}
+@media (max-width:999px){
+ .hmb{display:grid}
+ #side{display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;width:min(300px,86vw);z-index:30;background:var(--bg);padding:calc(12px + env(safe-area-inset-top)) 12px 16px;overflow:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 0 40px rgba(0,0,0,.25)}
+ body.navopen #side{transform:none}
+ body.navopen:after{content:'';position:fixed;inset:0;background:rgba(0,0,0,.32);z-index:29}
+ .sbx[data-nav=rail]{display:none}.sbx.mclose{display:grid}
+ .sl{min-height:44px;font-size:16px}
+ body.hastab #tabbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:11;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom))}
+ #tabbar a,#tabbar button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border:0;background:none;color:var(--ter);font:inherit;font-size:11.5px;font-weight:500;cursor:pointer;min-height:50px}
+ #tabbar .i{width:24px;height:24px}
+ #tabbar .on{color:var(--blue)}
+ body.hastab .wrap{padding-bottom:96px}
+ body.hastab #aifab{bottom:calc(76px + env(safe-area-inset-bottom))}
+ .mob{display:none}
+}
+@media (min-width:1000px){
+ body.rail #shell{grid-template-columns:64px minmax(0,1fr)}
+ body.rail.aion #shell{grid-template-columns:64px minmax(0,1fr) 380px}
+ body.rail .sheet{left:64px}
+ body.rail #side{padding:12px 8px;align-items:stretch}
+ body.rail #side .st,body.rail #side kbd,body.rail #side .sg,body.rail #side .sgh,body.rail #side .ss,body.rail #side .chv,body.rail #side .bd,body.rail .swl{display:none}
+ body.rail .sbt{flex-direction:column}
+ body.rail .sbt .brand{padding:4px}
+ body.rail .sl,body.rail .snew{justify-content:center;padding:0}
+ body.rail .snew{width:44px;margin:0 auto 6px;border-radius:50%;padding:0}
+ body.rail .pswb{padding:6px;justify-content:center}
+ body.rail .sgp{border-top:1px solid var(--line);padding-top:4px}
+}
 </style>
 </head>
 <body>
@@ -600,7 +669,7 @@ details.set[open]>summary:after{transform:rotate(90deg)}
 <input type="file" id="file" accept=".json,application/json" hidden>
 <script>
 {
-const VER = '2.6.0';
+const VER = '2.6.1';
 const KEY = 'playbook.v1';
 
 /* ---------- Язык ---------- */
@@ -1458,10 +1527,13 @@ function profBasis(p){
 let WZ = null;
 const WZSTEPS = () => [L('Что за проект','What'),L('Где и какой','Where and size'),L('Что уже есть','What exists'),L('Сроки','Dates'),L('Деньги','Money'),L('Договор и команда','Contract and team'),L('Проверка','Review')];
 function wzStart(p){
- if(p){ const pr = JSON.parse(JSON.stringify(p.prof || profFromProject(p))); WZ = {pr,step:p.prof?6:0,pid:p.id}; }
- else WZ = {pr:profDefault(),step:0,pid:null};
+ if(p){ if(S.draftE && S.draftE.pid===p.id) WZ = S.draftE; else { const pr = JSON.parse(JSON.stringify(p.prof || profFromProject(p))); WZ = {pr,step:p.prof?6:0,pid:p.id}; } }
+ else WZ = S.draft && S.draft.pr ? S.draft : {pr:profDefault(),step:0,pid:null};
  go('new');
 }
+/* Черновик мастера хранится на устройстве при каждом изменении: можно уйти и вернуться */
+function wzSave(){ if(!WZ) return; WZ.at = Date.now(); if(WZ.pid) S.draftE = WZ; else S.draft = WZ; saveLocal(); }
+function wzDrop(){ if(WZ && WZ.pid) delete S.draftE; else delete S.draft; WZ = null; saveLocal(); }
 function profFromProject(p){
  const pr = profDefault(); pr.name = p.name;
  pr.work = p.type==='newbuild'?'newb':p.type==='relocation'?'move':p.type==='other'?'other':'fitout';
@@ -1480,10 +1552,10 @@ const wzOpt = (k,v,title,sub,on) => '<button type="button" class="wzo'+(on?' on'
 const wzOpts = (k,keys,cur,desc) => '<div class="wzg">'+keys.map(v=>wzOpt(k,v,pf(k,v),desc?pf(k,v,2):'',cur===v)).join('')+'</div>';
 const wzIn = (k,label,val,o) => { o = o||{}; return '<label class="fld"><span>'+label+'</span>'+(o.ta?'<textarea data-wzi="'+k+'" rows="'+(o.rows||3)+'" placeholder="'+esc(o.ph||'')+'">'+esc(val||'')+'</textarea>':'<input type="'+(o.type||'text')+'" data-wzi="'+k+'"'+(o.num?' inputmode="decimal" data-n="1"':'')+' value="'+esc(o.num?fmtN(val):(val||''))+'" placeholder="'+esc(o.ph||'')+'">')+(o.hint?'<div class="hint">'+o.hint+'</div>':'')+'</label>'; };
 function vWizard(){
- if(!WZ) WZ = {pr:profDefault(),step:0,pid:null};
+ if(!WZ) WZ = S.draft && S.draft.pr ? S.draft : {pr:profDefault(),step:0,pid:null};
  const pr = profNorm(WZ.pr), st = WZ.step, steps = WZSTEPS(), ep = WZ.pid ? S.projects.find(x=>x.id===WZ.pid) : null;
  nav(ep?L('Настройка проекта','Project setup'):L('Новый проект','New project'), ep?['p-'+ep.id,L('Проект','Project')]:['',L('Проекты','Projects')]);
- let h = '<div class="hero"><div><h1>'+(ep?L('Настройка проекта','Project setup'):L('Новый проект','New project'))+'</h1><p class="lead">'+L('Введите всё, что уже известно. Чего не знаете, пропускайте. Этапы, сроки, план, бюджет, реестры, разрешения и риски Fitova построит из ответов и покажет, откуда каждая цифра.','Enter everything you already know. Skip what you do not know. Fitova builds the stages, dates, plan, budget, registers, permits and risks from your answers and shows where every figure comes from.')+'</p></div></div>';
+ let h = '<div class="hero"><div><h1>'+(ep?L('Настройка проекта','Project setup'):L('Новый проект','New project'))+'</h1><p class="lead">'+L('Введите всё, что уже известно. Чего не знаете, пропускайте. Этапы, сроки, план, бюджет, реестры, разрешения и риски Fitova построит из ответов и покажет, откуда каждая цифра.','Enter everything you already know. Skip what you do not know. Fitova builds the stages, dates, plan, budget, registers, permits and risks from your answers and shows where every figure comes from.')+'</p><p class="wzsave">'+ic('check')+L('Ответы сохраняются сами. Можно уйти и вернуться, ничего не пропадёт.','Answers save automatically. You can leave and come back, nothing is lost.')+(WZ.pr.name||WZ.step||Object.keys(WZ.pr.have||{}).length?' <button type="button" class="lnk" data-wza="reset">'+L('Начать заново','Start over')+'</button>':'')+'</p></div></div>';
  h += '<div class="wzsteps">'+steps.map((s,i)=>'<button type="button" class="'+(i===st?'on':i<st?'ok':'')+'" data-wza="step" data-v="'+i+'"><i>'+(i<st?ic('check'):i+1)+'</i><span>'+esc(s)+'</span></button>').join('')+'</div>';
  let b = '';
  if(st===0){
@@ -1558,12 +1630,15 @@ function wzSet(k,v){
  if(k==='work' && v==='newb') pr.occ = false;
 }
 document.addEventListener('click',e=>{
- const t = e.target.closest('[data-wz],[data-wza]'); if(!t || !WZ) return;
- if(t.dataset.wz){ wzSet(t.dataset.wz,t.dataset.v); rerender(); return; }
+ const t = e.target.closest('[data-wz],[data-wza]'); if(!t) return;
+ if(t.dataset.wza==='discard'){ delete S.draft; if(WZ && !WZ.pid) WZ = null; saveLocal(); rerender(); toast(L('Черновик удалён','Draft deleted')); return; }
+ if(!WZ) return;
+ if(t.dataset.wza==='reset'){ sheet(L('Начать заново','Start over'),'<p class="lead" style="margin-top:6px">'+L('Все ответы в этом черновике будут стёрты.','All answers in this draft will be cleared.')+'</p>',()=>{ const pid = WZ.pid; wzDrop(); closeSheet(); if(pid){ const p = S.projects.find(x=>x.id===pid); if(p) wzStart(p); else go(''); } else { WZ = {pr:profDefault(),step:0,pid:null}; render(); } },L('Стереть','Clear')); return; }
+ if(t.dataset.wz){ wzSet(t.dataset.wz,t.dataset.v); wzSave(); rerender(); return; }
  const a = t.dataset.wza;
- if(a==='next'){ WZ.step = Math.min(6,WZ.step+1); render(); window.scrollTo(0,0); }
- if(a==='back'){ WZ.step = Math.max(0,WZ.step-1); render(); window.scrollTo(0,0); }
- if(a==='step'){ WZ.step = +t.dataset.v; render(); window.scrollTo(0,0); }
+ if(a==='next'){ WZ.step = Math.min(6,WZ.step+1); wzSave(); render(); window.scrollTo(0,0); }
+ if(a==='back'){ WZ.step = Math.max(0,WZ.step-1); wzSave(); render(); window.scrollTo(0,0); }
+ if(a==='step'){ WZ.step = +t.dataset.v; wzSave(); render(); window.scrollTo(0,0); }
  if(a==='ai') wzAI(t);
  if(a==='done') wzDone();
 });
@@ -1572,11 +1647,11 @@ document.addEventListener('input',e=>{
  const k = t.dataset.wzi, v = t.value;
  if(k.startsWith('team.')) WZ.pr.team[k.slice(5)] = v; else WZ.pr[k] = t.dataset.n ? (v.trim()===''?'':num(v)) : v;
  if(k==='target' && !v) WZ.pr.why = 'none';
- clearTimeout(wzT); wzT = setTimeout(wzSide,250);
+ wzSave(); clearTimeout(wzT); wzT = setTimeout(wzSide,250);
 });
 document.addEventListener('change',e=>{
  const t = e.target; if(!WZ) return;
- if(t.dataset.wzs){ WZ.pr[t.dataset.wzs] = t.value; rerender(); }
+ if(t.dataset.wzs){ WZ.pr[t.dataset.wzs] = t.value; wzSave(); rerender(); }
  else if(t.dataset.wzi && (t.type==='date')) rerender();
  else if(t.dataset.wzi && t.dataset.n){ t.value = fmtN(WZ.pr[t.dataset.wzi]); }
 });
@@ -1596,7 +1671,7 @@ async function wzAI(btn){
    if(typeof j.occ==='boolean') pr.occ = j.occ;
    if(j.have && typeof j.have==='object') Object.keys(PF.have).forEach(k=>{ if(j.have[k]===true) pr.have[k] = true; });
    if(j.team && typeof j.team==='object') ['owner','pm','designer','contractor'].forEach(k=>{ if(j.team[k]) pr.team[k] = String(j.team[k]).slice(0,120); });
-   toast(L('Ответы заполнены. Проверьте каждый шаг','Answers filled in. Check each step'));
+   wzSave(); toast(L('Ответы заполнены. Проверьте каждый шаг','Answers filled in. Check each step'));
   }
  } catch(e) { toast(L('Не получилось прочитать описание','Could not read the description')); }
  rerender();
@@ -1610,12 +1685,12 @@ function wzDone(){
   p.prof = pr;
   profBuild(p,{plan:def('plan'),cost:def('cost'),seeds:def('seeds')});
   if(!def('plan')){ SC = null; }
-  SC = null; save(); WZ = null; go('p-'+p.id+'-setup'); toastUndo(L('Проект обновлён','Project updated'),p.id,snap);
+  SC = null; delete S.draftE; save(); WZ = null; go('p-'+p.id+'-setup'); toastUndo(L('Проект обновлён','Project updated'),p.id,snap);
   return;
  }
  const p = blankProject({name:pr.name||L('Новый проект','New project')});
  p.prof = pr; profBuild(p);
- S.projects.push(p); save(); WZ = null; go('p-'+p.id);
+ S.projects.push(p); delete S.draft; save(); WZ = null; go('p-'+p.id);
  toast(L('Проект создан. Откуда каждая цифра, видно в разделе «Настройка»','Project created. Where every figure comes from is in Setup'));
 }
 /* Раздел «Настройка»: ответы и откуда что взялось */
@@ -1635,6 +1710,11 @@ function vSetup(p){
  return h;
 }
 document.addEventListener('click',e=>{ const t = e.target.closest('[data-wza0]'); if(!t) return; const p = P(); if(p) wzStart(p); });
+
+function draftCard(){
+ const d = S.draft; if(!d || !d.pr) return '';
+ return '<div class="card dcard"><span class="logo">'+ic('plus')+'</span><div class="tx"><b>'+esc(d.pr.name||L('Новый проект без названия','Untitled new project'))+'</b><small>'+L('Черновик, шаг ','Draft, step ')+(d.step+1)+L(' из 7',' of 7')+(d.at?' · '+L('сохранён ','saved ')+fd(iso(new Date(d.at))):'')+'</small></div><div class="dbt"><button class="btn" data-a="new">'+L('Продолжить','Continue')+'</button><button class="btn ghost" data-wza="discard">'+L('Удалить','Delete')+'</button></div></div>';
+}
 
 /* 2.6: Гантт понятнее. Цвет по этапу, подписи на полосах, две строки шкалы, сворачивание этапов, линия «сегодня», легенда, по умолчанию весь проект на экран */
 const GCOL = {s01:'#5856d6',s23:'#0a84ff',s4:'#ff9500',s5:'#1f9d45',s6:'#af52de',s7:'#8e8e93'};
@@ -1709,6 +1789,71 @@ document.addEventListener('click',e=>{
  else { if(gCol.has(v)) gCol.delete(v); else gCol.add(v); }
  rerender();
 },true);
+
+/* 2.6.1: меню как в современных приложениях (claude.ai, Linear): кнопка «Новый проект» сверху, переключатель проекта, частые разделы сверху без заголовка, редкие группы сворачиваются, одноцветные значки, меню сворачивается в полоску значков, на телефоне выезжает слева и есть нижняя панель */
+S.ui = S.ui || {};
+let navOpen = false, swOpen = false;
+const NAVG = () => [[null,['','plan','cost','reg','fidic','meet']],['docs',L('Документы','Documents'),['docs','contract','lay','tpl']],['gov',L('Управление','Manage'),['rep','st','pass','setup','file']]];
+function side(){
+ const s = $('#side'); if(!s) return;
+ const p = R.pid ? P() : null, sec = R.sec||'', rail = !!S.ui.rail && window.innerWidth>=1000;
+ document.body.classList.toggle('rail',rail);
+ const it = (h,icoH,t,on,extra,attr) => '<a class="sl'+(on?' on':'')+'" href="'+h+'" title="'+esc(t)+'"'+(attr||'')+'>'+icoH+'<span class="st">'+t+'</span>'+(extra||'')+'</a>';
+ const ni = k => '<span class="ni">'+ic(k)+'</span>';
+ const dr = S.draft && S.draft.pr;
+ let h = '<div class="sbt"><a class="brand" href="#" title="Fitova"><span class="logo">'+ic('building')+'</span><span class="st">Fitova</span></a><button class="sbx" data-nav="rail" title="'+(rail?L('Развернуть меню','Expand menu'):L('Свернуть меню','Collapse menu'))+'" aria-label="'+L('Меню','Menu')+'">'+ic('sidebar')+'</button><button class="sbx mclose" data-nav="close" aria-label="'+L('Закрыть','Close')+'">'+ic('x')+'</button></div>';
+ h += '<button class="snew" data-a="new" title="'+esc(dr?L('Продолжить новый проект','Continue new project'):L('Новый проект','New project'))+'"><span class="ni">'+ic('plus')+'</span><span class="st">'+(dr?L('Продолжить новый проект','Continue new project'):L('Новый проект','New project'))+'</span></button>';
+ h += '<button class="sl" data-ui="pal" title="'+L('Поиск','Search')+'">'+ni('search')+'<span class="st">'+L('Поиск','Search')+'</span><kbd>'+KEYK+'</kbd></button>';
+ const inbox = plaudInbox().length;
+ h += it('#',ni('home'),L('Все проекты','All projects'),!p && sec!=='about' && sec!=='new',inbox?'<span class="bd" title="Plaud">'+inbox+'</span>':'');
+ if(p){
+  const cs = curStage(p);
+  h += '<div class="psw"><button class="pswb'+(swOpen?' on':'')+'" data-nav="sw" title="'+esc(p.name)+'">'+avatar(p,'si')+'<span class="st"><b>'+esc(p.name)+'</b><small>'+esc(stopped(p)?L('остановлен','stopped'):cs<STAGES.length?L('Этап ','Stage ')+STAGES[cs].n+' · '+tx(STAGES[cs].t):L('завершён','completed'))+'</small></span><span class="chv"><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6.5L8 3l3.5 3.5M4.5 9.5L8 13l3.5-3.5"/></svg></span></button>';
+  if(swOpen) h += '<div class="swl">'+S.projects.map(x=>'<a class="sl'+(x.id===p.id?' on':'')+'" href="#p-'+x.id+'" data-nav="swgo">'+avatar(x,'si')+'<span class="st">'+esc(x.name)+'</span></a>').join('')+'<button class="sl add" data-a="new">'+ni('plus')+'<span class="st">'+L('Новый проект','New project')+'</span></button></div>';
+  h += '</div>';
+  const H = '#p-'+p.id, now = today(), dls = deadlines(p), odl = dls.filter(x=>x.d<now), od = odl.length, nd = docsOf(p.id).filter(d=>d.st==='q'||d.st==='w').length;
+  const secOf2 = x => ((x.h.split('#p-'+p.id)[1]||'').split('-')[1]||'');
+  const bySec = {}; odl.forEach(x=>{ const s2 = secOf2(x); bySec[s2] = (bySec[s2]||0)+1; });
+  const fid = dls.filter(x=>x.f && x.d<=addDays(now,7)).length;
+  const badge = k => !k ? (od?'<span class="bd">'+od+'</span>':'') : k==='docs' ? (nd?'<span class="bd b">'+nd+'</span>':'') : k==='fidic' ? (fid?'<span class="bd'+(bySec.fidic?'':' o')+'">'+fid+'</span>':'') : ['reg','plan','meet'].includes(k) && bySec[k] ? '<span class="bd">'+bySec[k]+'</span>' : '';
+  const byK = Object.fromEntries(SECS.map(x=>[x[0],x])), col = S.ui.col||{};
+  NAVG().forEach(g=>{
+   const ks = (g[0]?g[2]:g[1]).filter(k=>byK[k]);
+   const items = ks.map(k=>{ const x = byK[k]; return it(H+(x[0]?'-'+x[0]:''),ni(x[1]),tx(x[3]),sec===x[0],badge(x[0])); }).join('');
+   if(!g[0]){ h += '<div class="sgp">'+items+'</div>'; return; }
+   const shut = col[g[0]] && !ks.includes(sec), cnt = ks.reduce((a,k)=>a+(badge(k)?1:0),0);
+   h += '<div class="sgp"><button class="sgh" data-nav="grp" data-g="'+g[0]+'" aria-expanded="'+(!shut)+'"><span class="st">'+g[1]+'</span>'+(shut&&cnt?'<i class="dotb"></i>':'')+'<span class="chv'+(shut?'':' open')+'">›</span></button>'+(shut?'':items)+'</div>';
+  });
+ } else if(S.projects.length){
+  h += '<div class="sg">'+L('Недавние','Recent')+'</div><div class="sgp">'+S.projects.slice().sort((a,b)=>(b.upd||0)-(a.upd||0)).slice(0,8).map(x=>it('#p-'+x.id,avatar(x,'si'),esc(x.name),false)).join('')+'</div>';
+ }
+ h += '<div class="sfoot">'+(AI?'<button class="sl" data-ai="toggle" title="'+L('Помощник','Assistant')+'">'+ni('spark')+'<span class="st">'+L('Помощник','Assistant')+'</span></button>':'')+it('#about',ni('help'),L('Правила и стандарты','Rules and standards'),sec==='about')+'<button class="sl" data-a="lang" title="'+L('Язык','Language')+'">'+ni('globe')+'<span class="st">'+L('English','Русский')+'</span></button><div class="ss" title="'+esc(syncText())+'">'+ic(cloudOn()?'cloud':'down')+'<span class="st">'+esc(syncText())+' · '+VER+'</span></div></div>';
+ s.innerHTML = h;
+ document.body.classList.toggle('navopen',navOpen && window.innerWidth<1000);
+ tabbar(p,sec);
+}
+/* Нижняя панель на телефоне */
+function tabbar(p,sec){
+ let tb = $('#tabbar');
+ if(!tb){ tb = document.createElement('nav'); tb.id = 'tabbar'; tb.setAttribute('aria-label',L('Разделы','Sections')); document.body.appendChild(tb); }
+ if(!p){ tb.innerHTML = ''; document.body.classList.remove('hastab'); return; }
+ const H = '#p-'+p.id, byK = Object.fromEntries(SECS.map(x=>[x[0],x]));
+ const main = ['','plan','reg','cost'];
+ tb.innerHTML = main.map(k=>{ const x = byK[k]; return '<a href="'+H+(k?'-'+k:'')+'" class="'+(sec===k?'on':'')+'">'+ic(x[1])+'<span>'+(k===''?L('Обзор','Overview'):k==='plan'?L('План','Plan'):tx(x[3]))+'</span></a>'; }).join('')+'<button type="button" data-nav="open" class="'+(main.includes(sec)?'':'on')+'">'+ic('list')+'<span>'+L('Ещё','More')+'</span></button>';
+ document.body.classList.add('hastab');
+}
+document.addEventListener('click',e=>{
+ const t = e.target.closest('[data-nav]'); if(!t) return;
+ const a = t.dataset.nav;
+ if(a==='rail'){ S.ui.rail = !S.ui.rail; saveLocal(); side(); if(typeof gFitW!=='undefined'){ gFitW = 0; } rerender(); return; }
+ if(a==='open'){ navOpen = true; side(); return; }
+ if(a==='close'){ navOpen = false; side(); return; }
+ if(a==='sw'){ e.preventDefault(); swOpen = !swOpen; side(); return; }
+ if(a==='swgo'){ swOpen = false; return; }
+ if(a==='grp'){ const g = t.dataset.g; S.ui.col = S.ui.col||{}; S.ui.col[g] = !S.ui.col[g]; saveLocal(); side(); return; }
+});
+document.addEventListener('click',e=>{ if(!navOpen) return; if(e.target.closest('#side a, #side [data-a], #side [data-ui]') || (!e.target.closest('#side') && !e.target.closest('[data-nav]'))){ navOpen = false; document.body.classList.remove('navopen'); } });
+window.addEventListener('hashchange',()=>{ swOpen = false; navOpen = false; });
 
 
 /* ---------- Вычисления ---------- */
@@ -3158,32 +3303,7 @@ function nav(title,back){
  let tb = '<div class="tb"><button class="tbb" data-ui="pal" title="'+L('Поиск','Search')+' ('+KEYK+')">'+ic('search')+'<span class="lbl">'+L('Поиск','Search')+'</span></button>';
  if(p) tb += '<button class="tbb" data-ui="upload" title="'+L('Загрузить документы','Upload documents')+'">'+ic('up')+'<span class="lbl">'+L('Загрузить','Upload')+'</span></button>';
  tb += lb+'</div>';
- $('#nav').innerHTML = (back ? '<button class="back" data-go="'+esc(back[0])+'"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+esc(back[1])+'</button>' : '<span class="sp"></span>')+'<div class="t">'+esc(title)+'</div>'+tb;
-}
-function side(){
- const s = $('#side'); if(!s) return;
- const p = R.pid ? P() : null, sec = R.sec||'';
- const it = (h,icoH,t,on,extra) => '<a class="sl'+(on?' on':'')+'" href="'+h+'">'+icoH+'<span class="st">'+t+'</span>'+(extra||'')+'</a>';
- let h = '<a class="brand" href="#"><span class="logo">'+ic('building')+'</span>Fitova</a>';
- h += '<button class="srch" data-ui="pal">'+ic('search')+L('Поиск','Search')+'<kbd>'+KEYK+'</kbd></button>';
- const inbox = plaudInbox().length;
- h += '<div class="sg">'+L('Проекты','Projects')+'</div>';
- h += it('#','<span class="si" style="background:#8e8e93">'+ic('home')+'</span>',L('Все проекты','All projects'),!p && sec!=='about',inbox?'<span class="bd" title="Plaud">'+inbox+'</span>':'');
- h += S.projects.map(x=>it('#p-'+x.id,avatar(x,'si'),esc(x.name),false)).join('');
- h += '<button class="sl add" data-a="new"><span class="si">'+ic('plus')+'</span><span class="st">'+L('Новый проект','New project')+'</span></button>';
- if(p){
-  const H = '#p-'+p.id, now = today(), dls = deadlines(p), odl = dls.filter(x=>x.d<now), od = odl.length, nd = docsOf(p.id).filter(d=>d.st==='q'||d.st==='w').length;
-  const secOf2 = x => ((x.h.split('#p-'+p.id)[1]||'').split('-')[1]||'');
-  const bySec = {}; odl.forEach(x=>{ const s2 = secOf2(x); bySec[s2] = (bySec[s2]||0)+1; });
-  const fid = dls.filter(x=>x.f && x.d<=addDays(now,7)).length;
-  const badge = k => !k ? (od?'<span class="bd">'+od+'</span>':'') : k==='docs' ? (nd?'<span class="bd" style="background:var(--blueb)">'+nd+'</span>':'') : k==='fidic' ? (fid?'<span class="bd"'+(bySec.fidic?'':' style="background:var(--orangeb,#ff9500)"')+'>'+fid+'</span>':'') : ['reg','plan','meet'].includes(k) && bySec[k] ? '<span class="bd">'+bySec[k]+'</span>' : '';
-  h += '<div class="sg" title="'+esc(p.name)+'">'+esc(p.name)+'</div>';
-  const SG = [[null,['','plan','cost','reg','fidic','meet']],[L('Документы','Documents'),['docs','contract','lay','tpl']],[L('Управление','Governance'),['rep','st','pass','setup','file']]];
-  const byK = Object.fromEntries(SECS.map(x=>[x[0],x]));
-  h += SG.map(g=>(g[0]?'<div class="sg sg2">'+g[0]+'</div>':'')+g[1].filter(k=>byK[k]).map(k=>{ const x = byK[k]; return it(H+(x[0]?'-'+x[0]:''),sico(x[0],'si'),tx(x[3]),sec===x[0],badge(x[0])); }).join('')).join('');
- }
- h += '<div class="sfoot">'+it('#about','<span class="si" style="background:#8e8e93">'+ic('help')+'</span>',L('Правила и стандарты','Rules and standards'),sec==='about')+(AI?'<button class="sl" data-ai="toggle"><span class="si" style="background:linear-gradient(160deg,#2f8bff,#0040c1)">'+ic('spark')+'</span><span class="st">'+L('Помощник','Assistant')+'</span></button>':'')+'<div class="ss">'+ic('cloud')+esc(syncText())+'</div><div class="ss">Fitova '+VER+'</div></div>';
- s.innerHTML = h;
+ $('#nav').innerHTML = '<button class="hmb" data-nav="open" aria-label="'+L('Меню','Menu')+'">'+ic('sidebar')+'</button>'+(back ? '<button class="back" data-go="'+esc(back[0])+'"><svg viewBox="0 0 12 20"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>'+esc(back[1])+'</button>' : '<span class="sp"></span>')+'<div class="t">'+esc(title)+'</div>'+tb;
 }
 document.addEventListener('click',e=>{
  const t = e.target.closest('[data-ui]'); if(!t) return;
@@ -4208,6 +4328,7 @@ function vHome(){
  const all = ps.flatMap(p=>deadlines(p)).sort((a,b)=>a.d<b.d?-1:1);
  const dn = new Date(), wd = EN()?['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']:['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
  let h = '<div class="hero"><div><h1>'+L('Проекты','Projects')+'</h1><p class="lead">'+L('Сегодня ','Today is ')+wd[dn.getDay()]+', '+fd(today())+'</p></div>'+(ps.length?'<button class="tbb pri" data-a="new">'+ic('plus')+L('Новый проект','New project')+'</button>':'')+'</div>';
+ h += draftCard();
  if(!canStore) h += '<div class="note warn">'+L('Браузер не даёт сохранять данные на этом устройстве. Сохраняйте проект в файл после работы.','This browser does not allow saving data on this device. Save the project to a file after each session.')+'</div>';
  if(!ps.length){
   h += '<div class="card" style="text-align:center;padding:34px 20px"><span class="logo" style="width:56px;height:56px;border-radius:14px;margin:0 auto 12px">'+ic('building')+'</span><div class="big">'+L('Пока нет проектов','No projects yet')+'</div><p class="aihello">'+L('Создайте первый проект, опишите его помощнику своими словами или откройте пример.','Create your first project, describe it to the assistant in your own words or open the example.')+'</p><div class="btns" style="max-width:420px;margin:14px auto 0"><button class="btn" data-a="new">'+L('Новый проект','New project')+'</button><button class="btn sec" data-a="demo">'+L('Открыть пример','Open example')+'</button><button class="btn sec" data-a="import">'+L('Загрузить из файла','Load from file')+'</button></div></div>';
