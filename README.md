@@ -6,6 +6,8 @@ Offline project playbook app: from idea to warranty. Based on PMBOK 8 (2025), PM
 
 ## Как запустить
 
+Сайт: https://vitalyv8.github.io/fitova/
+
 Открыть `index.html` в браузере. Данные хранятся на устройстве (localStorage и IndexedDB). Интерфейс на русском и английском, валюта по умолчанию AED.
 
 ## Что внутри
